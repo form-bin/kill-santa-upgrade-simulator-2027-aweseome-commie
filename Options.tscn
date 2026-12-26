@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bpd2d0vw8koqp"]
+
+[ext_resource type="Texture2D" uid="uid://b4b21kqi5kpox" path="res://Textures/santa main OPTIONS.png" id="1_r314q"]
+[ext_resource type="Texture2D" uid="uid://b0hhxj5dyi0ib" path="res://Textures/santa main options exit.png" id="2_ywiuv"]
+[ext_resource type="Script" uid="uid://cnfo4ohkihmjj" path="res://Scripts/exit.gd" id="3_2r1l1"]
+
+[node name="Options" type="Node2D" unique_id=1048996877]
+
+[node name="SantaMainOptions" type="Sprite2D" parent="." unique_id=1951977633]
+position = Vector2(959, 541)
+texture = ExtResource("1_r314q")
+
+[node name="SantaMainOptionsExit" type="Sprite2D" parent="." unique_id=458707355]
+position = Vector2(959, 536)
+texture = ExtResource("2_ywiuv")
+
+[node name="exit" type="TextureButton" parent="." unique_id=1767962198]
+offset_left = 15.0
+offset_top = 920.0
+offset_right = 342.0
+offset_bottom = 1037.0
+script = ExtResource("3_2r1l1")
+
+[connection signal="pressed" from="exit" to="exit" method="_on_pressed"]
