@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cvriww325eoos"]
+
+[ext_resource type="Texture2D" uid="uid://cu0cvglvkqrx1" path="res://Textures/santa main trans.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://8wct3tuiob4o" path="res://Scripts/main_menu.gd" id="1_glbon"]
+[ext_resource type="Texture2D" uid="uid://dvswri1atapkg" path="res://Textures/santa main exit button.png" id="3_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://bp150yry6qh4q" path="res://Textures/santa main options button.png" id="4_qe12f"]
+[ext_resource type="Texture2D" uid="uid://c0hx2wkyq1af2" path="res://Textures/santa main start button.png" id="5_8qtwp"]
+
+[node name="Main Menu" type="Node2D" unique_id=2146942036]
+script = ExtResource("1_glbon")
+
+[node name="SantaMainTrans" type="Sprite2D" parent="." unique_id=73130365]
+position = Vector2(963, 542)
+texture = ExtResource("1_06t4h")
+
+[node name="Button textures" type="Node2D" parent="." unique_id=292136715]
+position = Vector2(963, 542)
+
+[node name="SantaMainExitButton" type="Sprite2D" parent="Button textures" unique_id=544022357]
+position = Vector2(3, 2)
+texture = ExtResource("3_nlkkf")
+
+[node name="SantaMainOptionsButton" type="Sprite2D" parent="Button textures" unique_id=60032742]
+position = Vector2(-2, 2)
+texture = ExtResource("4_qe12f")
+
+[node name="SantaMainStartButton" type="Sprite2D" parent="Button textures" unique_id=2047169940]
+position = Vector2(-8, 0)
+texture = ExtResource("5_8qtwp")
+
+[node name="start" type="TextureButton" parent="Button textures" unique_id=394162284]
+offset_left = -228.0
+offset_top = -20.0
+offset_right = 218.0
+offset_bottom = 130.0
+
+[node name="start2" type="TextureButton" parent="Button textures" unique_id=871180419]
+offset_left = -271.0
+offset_top = 141.0
+offset_right = 276.0
+offset_bottom = 291.0
+
+[node name="start3" type="TextureButton" parent="Button textures" unique_id=60015860]
+offset_left = -147.0
+offset_top = 302.0
+offset_right = 158.0
+offset_bottom = 450.0
+
+[connection signal="pressed" from="Button textures/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Button textures/start2" to="." method="_on_start_2_pressed"]
+[connection signal="pressed" from="Button textures/start3" to="." method="_on_start_3_pressed"]
