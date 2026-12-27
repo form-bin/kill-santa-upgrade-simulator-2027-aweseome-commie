@@ -5,16 +5,16 @@ extends CharacterBody3D
 @export var auto_bhop := true 
 
 
-const HEADBOB_MOVE_AMOUNT = 0.09
-const HEADBOB_FREQ = 3.4
+const HEADBOB_MOVE_AMOUNT = 0.08
+const HEADBOB_FREQ = 3.0
 var headbob_time := 0.0
 
 #ground movement
-@export var walk_speed := 7.0
-@export var sprint_speed := 8.5
-@export var ground_accel := 14.0
-@export var ground_decel := 10.0
-@export var ground_friction := 6.0
+@export var walk_speed := 12.0
+@export var sprint_speed := 15.5
+@export var ground_accel := 20.0
+@export var ground_decel := 15.0
+@export var ground_friction := 9.0
 
 var was_on_floor := false
 
@@ -121,7 +121,6 @@ func _physics_process(delta):
 		_walk_sound(false)
 		_handle_air_physics(delta)
 	
-	move_and_slide()
 
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var moving_on_ground: bool = not jumped and is_on_floor() and horizontal_speed > 0.3 and wish_dir.length_squared() > 0.001
