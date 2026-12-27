@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bilduvmrq1v7h"]
+
+[ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="1_2yv2q"]
+[ext_resource type="Script" uid="uid://bsunjm4711h3n" path="res://Player/overlay/game_timer.gd" id="1_5bo7o"]
+[ext_resource type="Script" uid="uid://bojyvaiuvq71t" path="res://Player/overlay/timer_label.gd" id="1_qycxm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qycxm"]
+font = ExtResource("1_2yv2q")
+font_size = 162
+outline_size = 17
+outline_color = Color(0.32601166, 0.002254264, 0, 1)
+
+[node name="screenOverlay" type="CanvasLayer" unique_id=356785627]
+
+[node name="TimerLabel" type="Label" parent="." unique_id=1211754429 node_paths=PackedStringArray("timer")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 43.305)
+theme_override_colors/font_outline_color = Color(0.047278114, 0.17782602, 0, 1)
+theme_override_constants/outline_size = 8
+text = "test"
+label_settings = SubResource("LabelSettings_qycxm")
+horizontal_alignment = 1
+script = ExtResource("1_qycxm")
+timer = NodePath("../GameTimer")
+sway = 8.705
+sway_speed = 3.385
+cycle_speed = 2.94
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1903663060]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameTimer" type="Timer" parent="." unique_id=558478836]
+autostart = true
+script = ExtResource("1_5bo7o")
