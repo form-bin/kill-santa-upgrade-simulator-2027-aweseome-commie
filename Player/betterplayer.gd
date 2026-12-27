@@ -45,8 +45,8 @@ func _unhandled_input(event):
 	
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
-			rotate_y(-event.relative.x * look_sensitivity)
-			camera.rotate_x(-event.relative.y * look_sensitivity)
+			rotate_y(-event.relative.x * Settings.look_sensitivity)
+			camera.rotate_x(-event.relative.y * Settings.look_sensitivity)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
 func _headbob_effect(delta):
