@@ -10,11 +10,11 @@ const HEADBOB_FREQ = 3.0
 var headbob_time := 0.0
 
 #ground movement
-@export var walk_speed := 12.0
-@export var sprint_speed := 15.5
-@export var ground_accel := 20.0
-@export var ground_decel := 15.0
-@export var ground_friction := 9.0
+@export var walk_speed := 20.0
+@export var sprint_speed := 24.5
+@export var ground_accel := 4.2
+@export var ground_decel := 5.0
+@export var ground_friction := 10.0
 
 var was_on_floor := false
 
@@ -65,6 +65,11 @@ func _walk_sound(is_moving_on_ground: bool) -> void:
 		if move_sound.playing:
 			move_sound.stop()
 
+
+func _jump_sound() -> void:
+	$Boing.pitch_scale = randf_range(0.5, 2.3)
+	$Boing.play()
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
@@ -113,7 +118,7 @@ func _physics_process(delta):
 			self.velocity.y = jump_velocity
 			jumped = true
 			_walk_sound(false)
-			$Boing.play()
+			_jump_sound()
 			_handle_air_physics(delta)
 		else:
 			_handle_ground_physics(delta)
