@@ -35,6 +35,7 @@ pitch_scale = 1.56
 
 [node name="Boing" type="AudioStreamPlayer" parent="." unique_id=679870600]
 stream = ExtResource("4_gwnis")
+volume_db = -2.08
 pitch_scale = 1.24
 
 [node name="Landing" type="AudioStreamPlayer" parent="." unique_id=1865689612]
