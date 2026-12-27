@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://nb6nrj200jwr"]
+
+[ext_resource type="Texture2D" uid="uid://c8pggkfmntgc1" path="res://Enemies/Elf/welfwalk.png" id="1_drl2u"]
+[ext_resource type="Script" uid="uid://ctlj11ax70s8d" path="res://Enemies/Elf/hateElf.gd" id="1_qmu0r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qmu0r"]
+size = Vector3(0.38833618, 1, 0.35940737)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_huvsh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_clm4o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_huvsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_drl2u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Elf1" type="CharacterBody3D" unique_id=319216035]
+transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0, 0, 0)
+script = ExtResource("1_qmu0r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2013181621]
+transform = Transform3D(0.99999696, 0, 0, 0, 0.99999696, 0, 0, 0, 0.99999696, -0.0054781944, 0, 0.0100906035)
+shape = SubResource("BoxShape3D_qmu0r")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1672049995]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0.0036363045, -3.0103354e-08, 0.00027683045)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_clm4o")
+autoplay = "default"
+frame_progress = 0.34989643

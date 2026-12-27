@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://boe1gfiflkgiw"]
+
+[ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="1_fiwlm"]
+[ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="1_iqgn3"]
+[ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
+[ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
+[ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
+[ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_yd758"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
+shader = ExtResource("1_fiwlm")
+shader_parameter/color_levels = 7
+shader_parameter/saturation = 1.106000052535
+shader_parameter/vibrance = 1.1910000565725
+shader_parameter/contrast = 1.270000036575
+shader_parameter/dither_strength = 0.914000043415
+shader_parameter/dither_cell_size = 4.702000175845
+shader_parameter/boil_fps = 3.850000182875
+shader_parameter/boil_amount = 0.8510000404225
+shader_parameter/drift_speed = 0.5250000249375
+shader_parameter/pixel_scale = 4
+shader_parameter/hard_cutoff = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2xnvh"]
+size = Vector3(1.9813232, 0.025, 1.9897461)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbesk"]
+albedo_texture = ExtResource("2_iqgn3")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2xnvh"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_y5ahm"]
+panorama = ExtResource("2_iqgn3")
+
+[sub_resource type="Sky" id="Sky_vtle1"]
+sky_material = SubResource("PanoramaSkyMaterial_y5ahm")
+
+[sub_resource type="Environment" id="Environment_vje5r"]
+background_mode = 2
+sky = SubResource("Sky_vtle1")
+ambient_light_source = 3
+
+[node name="Node3D" type="Node3D" unique_id=1585822529]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1802509824]
+stream = ExtResource("1_iqgn3")
+volume_db = -9.05
+pitch_scale = 1.84
+autoplay = true
+
+[node name="VisualOverlay" type="CanvasLayer" parent="." unique_id=1026191393]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="VisualOverlay" unique_id=1929388654]
+material = SubResource("ShaderMaterial_y5ahm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1974106795]
+transform = Transform3D(20.59, 0, 0, 0, 20.59, 0, 0, 0, 20.59, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1511464176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004272461, 0, -0.00024414063)
+shape = SubResource("BoxShape3D_2xnvh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=946107406]
+material_override = SubResource("StandardMaterial3D_fbesk")
+mesh = SubResource("PlaneMesh_2xnvh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="StaticBody3D/MeshInstance3D" unique_id=1538761564]
+environment = SubResource("Environment_vje5r")
+
+[node name="Player" parent="." unique_id=1368745877 instance=ExtResource("3_yd758")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5494535, 0)
+
+[node name="Elf1" parent="." unique_id=319216035 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0.17994237, 1.5070025, -5.7054644)
+
+[node name="ElfGoreDestroyedFinal" parent="." unique_id=453843739 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, 0.608613, 5.0123, -5.761896)
+
+[node name="ElfGoreDestroyedFinal2" parent="." unique_id=1771310622 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, -5.02413, 5.0123, -5.761896)
+
+[node name="ElfGoreDestroyedFinal3" parent="." unique_id=22955332 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, 4.9229145, 5.0123, -5.761896)
+
+[node name="ElfGoreDestroyedFinal4" parent="." unique_id=167828140 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, -2.5017266, 5.0123, -5.761896)
