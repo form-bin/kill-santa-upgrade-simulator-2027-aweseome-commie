@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var look_sensitivity : float = 0.006
+@export var look_sensitivity : float = 0.004
 @export var jump_velocity := 6.0
 @export var auto_bhop := true 
 
