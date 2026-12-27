@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2fymvus0bmw2"]
 
 [ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/betterplayer.gd" id="1_l8h54"]
+[ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
@@ -20,3 +21,5 @@ mesh = SubResource("CapsuleMesh_fbesk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
+
+[node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
