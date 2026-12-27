@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://boe1gfiflkgiw"]
 
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="1_fiwlm"]
-[ext_resource type="AudioStream" uid="uid://bs66k48rt0y2i" path="res://music/05 Whole Lotta Summer.mp3" id="1_iqgn3"]
+[ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="1_iqgn3"]
 [ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
@@ -43,8 +43,8 @@ ambient_light_source = 3
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1802509824]
 stream = ExtResource("1_iqgn3")
-volume_db = 2.737
-pitch_scale = 1.58
+volume_db = -9.05
+pitch_scale = 1.84
 autoplay = true
 
 [node name="VisualOverlay" type="CanvasLayer" parent="." unique_id=1026191393]

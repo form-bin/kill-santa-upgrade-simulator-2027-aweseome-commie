@@ -5,8 +5,8 @@ extends CharacterBody3D
 @export var auto_bhop := true 
 
 
-const HEADBOB_MOVE_AMOUNT = 0.08
-const HEADBOB_FREQ = 3.0
+const HEADBOB_MOVE_AMOUNT = 0.09
+const HEADBOB_FREQ = 3.4
 var headbob_time := 0.0
 
 #ground movement
@@ -16,6 +16,7 @@ var headbob_time := 0.0
 @export var ground_decel := 10.0
 @export var ground_friction := 6.0
 
+var was_on_floor := false
 
 
 #air movement. tweak these jawns.
@@ -26,7 +27,7 @@ var headbob_time := 0.0
 var wish_dir := Vector3.ZERO
 
 @onready var camera: Camera3D = $Head/Camera3D
-
+@onready var move_sound: AudioStreamPlayer = $AudioStreamPlayer
 
 func get_move_speed() -> float:
 	return sprint_speed if Input.is_action_pressed("sprint") else walk_speed
@@ -55,6 +56,14 @@ func _headbob_effect(delta):
 		sin(headbob_time * HEADBOB_FREQ) * HEADBOB_MOVE_AMOUNT,
 		0
 	)
+
+func _walk_sound(is_moving_on_ground: bool) -> void:
+	if is_moving_on_ground:
+		if not move_sound.playing:
+			move_sound.play()
+	else:
+		if move_sound.playing:
+			move_sound.stop()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -98,11 +107,31 @@ func _physics_process(delta):
 	#may have to negate the imput directions
 	wish_dir = self.global_transform.basis * Vector3(input_dir.x, 0., input_dir.y)
 	
+	var jumped := false
 	if is_on_floor():
 		if Input.is_action_just_pressed("jump") or (auto_bhop and Input.is_action_pressed("jump")):
 			self.velocity.y = jump_velocity
-		_handle_ground_physics(delta)
+			jumped = true
+			_walk_sound(false)
+			$Boing.play()
+			_handle_air_physics(delta)
+		else:
+			_handle_ground_physics(delta)
 	else:
+		_walk_sound(false)
 		_handle_air_physics(delta)
 	
 	move_and_slide()
+
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var moving_on_ground: bool = not jumped and is_on_floor() and horizontal_speed > 0.3 and wish_dir.length_squared() > 0.001
+	_walk_sound(moving_on_ground)
+	
+	
+	
+	var was_on_floor_before_move := was_on_floor
+	move_and_slide()
+	was_on_floor = is_on_floor()
+
+	if not was_on_floor_before_move and is_on_floor():
+		$Landing.play()
