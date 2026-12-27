@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://boe1gfiflkgiw"]
+
+[ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="1_fbesk"]
+[ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="1_tphje"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2xnvh"]
+size = Vector3(1.9813232, 0.025, 1.9897461)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbesk"]
+albedo_texture = ExtResource("1_fbesk")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2xnvh"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_y5ahm"]
+panorama = ExtResource("1_fbesk")
+
+[sub_resource type="Sky" id="Sky_vtle1"]
+sky_material = SubResource("PanoramaSkyMaterial_y5ahm")
+
+[sub_resource type="Environment" id="Environment_vje5r"]
+background_mode = 2
+sky = SubResource("Sky_vtle1")
+ambient_light_source = 3
+
+[node name="Node3D" type="Node3D" unique_id=1585822529]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1974106795]
+transform = Transform3D(20.59, 0, 0, 0, 20.59, 0, 0, 0, 20.59, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1511464176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004272461, 0, -0.00024414063)
+shape = SubResource("BoxShape3D_2xnvh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=946107406]
+material_override = SubResource("StandardMaterial3D_fbesk")
+mesh = SubResource("PlaneMesh_2xnvh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="StaticBody3D/MeshInstance3D" unique_id=1538761564]
+environment = SubResource("Environment_vje5r")
+
+[node name="Player" parent="." unique_id=1368745877 instance=ExtResource("1_tphje")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5494535, 0)
