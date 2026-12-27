@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
+[ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_yd758"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
 shader = ExtResource("1_fiwlm")
@@ -78,3 +79,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5494535, 0)
 
 [node name="Elf1" parent="." unique_id=319216035 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0.17994237, 1.5070025, -5.7054644)
+
+[node name="ElfGoreDestroyedFinal" parent="." unique_id=453843739 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, 0.608613, 5.0123, -5.761896)
+
+[node name="ElfGoreDestroyedFinal2" parent="." unique_id=1771310622 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, -5.02413, 5.0123, -5.761896)
+
+[node name="ElfGoreDestroyedFinal3" parent="." unique_id=22955332 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, 4.9229145, 5.0123, -5.761896)
+
+[node name="ElfGoreDestroyedFinal4" parent="." unique_id=167828140 instance=ExtResource("6_yd758")]
+transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, -2.5017266, 5.0123, -5.761896)

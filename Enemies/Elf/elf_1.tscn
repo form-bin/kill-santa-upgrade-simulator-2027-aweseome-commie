@@ -2,18 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://c8pggkfmntgc1" path="res://Enemies/Elf/welfwalk.png" id="1_drl2u"]
 [ext_resource type="Script" uid="uid://ctlj11ax70s8d" path="res://Enemies/Elf/hateElf.gd" id="1_qmu0r"]
+[ext_resource type="Texture2D" uid="uid://hy4414353m7m" path="res://Enemies/Elf/elfwalk.png" id="2_huvsh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qmu0r"]
 size = Vector3(0.38833618, 1, 0.35940737)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_huvsh"]
-load_path = "res://.godot/imported/elfwalk2.png-c045cf721e5d0fa36f223a39fd3b18c6.s3tc.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_clm4o"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_huvsh")
+"texture": ExtResource("2_huvsh")
 }, {
 "duration": 1.0,
 "texture": ExtResource("1_drl2u")
