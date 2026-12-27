@@ -6,9 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://dvswri1atapkg" path="res://Textures/Menu/santa main exit button.png" id="4_bh4e2"]
 [ext_resource type="Texture2D" uid="uid://bp150yry6qh4q" path="res://Textures/Menu/santa main options button.png" id="5_3w8rc"]
 [ext_resource type="Texture2D" uid="uid://c0hx2wkyq1af2" path="res://Textures/Menu/santa main start button.png" id="6_uxao6"]
+[ext_resource type="AudioStream" uid="uid://wplnxfocjvpm" path="res://sfx/11325622-orchestra-hit-240475.mp3" id="7_88kup"]
+[ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="7_bre17"]
 [ext_resource type="Shader" uid="uid://d1nl6r8agk3r" path="res://scenes/menus/warble.gdshader" id="7_vr0hv"]
+[ext_resource type="AudioStream" uid="uid://duldnkcsqjbea" path="res://sfx/ouuughgghgh.mp3" id="8_3w8rc"]
 [ext_resource type="Texture2D" uid="uid://bb22tmlfg61xb" path="res://Textures/Menu/MainScreen.png" id="8_a3hrp"]
 [ext_resource type="Shader" uid="uid://dfo1i86uyv67u" path="res://scenes/menus/psychedelic.gdshader" id="9_25m6f"]
+[ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/horror-scream-high-quality.mp3" id="9_bh4e2"]
 [ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="10_euy4r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pwbes"]
@@ -37,34 +41,60 @@ script = ExtResource("3_88kup")
 position = Vector2(963, 542)
 
 [node name="SantaMainExitButton" type="Sprite2D" parent="CanvasLayer/Button textures" unique_id=544022357]
+visible = false
 position = Vector2(3, 2)
 texture = ExtResource("4_bh4e2")
 
 [node name="SantaMainOptionsButton" type="Sprite2D" parent="CanvasLayer/Button textures" unique_id=60032742]
+visible = false
 position = Vector2(-2, 2)
 texture = ExtResource("5_3w8rc")
 
 [node name="SantaMainStartButton" type="Sprite2D" parent="CanvasLayer/Button textures" unique_id=2047169940]
+visible = false
 position = Vector2(-8, 0)
 texture = ExtResource("6_uxao6")
 
-[node name="start" type="TextureButton" parent="CanvasLayer/Button textures" unique_id=394162284]
-offset_left = -228.0
-offset_top = -20.0
-offset_right = 218.0
-offset_bottom = 130.0
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Button textures" unique_id=141205123]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -73.5
+offset_top = -27.0
+offset_right = 73.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.07, 2.07)
+pivot_offset = Vector2(197.385, -109.875)
+alignment = 1
 
-[node name="start2" type="TextureButton" parent="CanvasLayer/Button textures" unique_id=871180419]
-offset_left = -271.0
-offset_top = 141.0
-offset_right = 276.0
-offset_bottom = 291.0
+[node name="start" type="Button" parent="CanvasLayer/Button textures/VBoxContainer" unique_id=793367928]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("7_88kup")
+theme_override_sounds/pressed_sound = ExtResource("8_3w8rc")
+theme_override_colors/font_color = Color(0.88, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.22143468, 0.60289913, 3.85046e-07, 1)
+theme_override_fonts/font = ExtResource("7_bre17")
+theme_override_font_sizes/font_size = 37
+text = "START"
 
-[node name="start3" type="TextureButton" parent="CanvasLayer/Button textures" unique_id=60015860]
-offset_left = -147.0
-offset_top = 302.0
-offset_right = 158.0
-offset_bottom = 450.0
+[node name="start2" type="Button" parent="CanvasLayer/Button textures/VBoxContainer" unique_id=400603983]
+layout_mode = 2
+theme_override_sounds/focus_sound = ExtResource("7_88kup")
+theme_override_sounds/hover_sound = ExtResource("7_88kup")
+theme_override_colors/font_color = Color(0.88, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_bre17")
+theme_override_font_sizes/font_size = 37
+text = "OPTIONS"
+
+[node name="start3" type="Button" parent="CanvasLayer/Button textures/VBoxContainer" unique_id=479454109]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("9_bh4e2")
+theme_override_colors/font_color = Color(0.88, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_bre17")
+theme_override_font_sizes/font_size = 37
+text = "DONT KILL SANTA"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer/Button textures" unique_id=601610656]
 layer = 0
@@ -91,6 +121,6 @@ mouse_filter = 2
 stream = ExtResource("10_euy4r")
 autoplay = true
 
-[connection signal="pressed" from="CanvasLayer/Button textures/start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="CanvasLayer/Button textures/start2" to="." method="_on_start_2_pressed"]
-[connection signal="pressed" from="CanvasLayer/Button textures/start3" to="." method="_on_start_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button textures/VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button textures/VBoxContainer/start2" to="." method="_on_start_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button textures/VBoxContainer/start3" to="." method="_on_start_3_pressed"]
