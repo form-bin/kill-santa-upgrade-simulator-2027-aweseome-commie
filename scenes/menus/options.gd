@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 
 func _on_texture_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
-	print("gurt")
+#	print("gurt") commenting this out because its debug right?
