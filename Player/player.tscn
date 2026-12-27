@@ -7,7 +7,7 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fbesk"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1368745877]
+[node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
 script = ExtResource("1_l8h54")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070707927]
@@ -23,3 +23,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
+follow_viewport_enabled = false

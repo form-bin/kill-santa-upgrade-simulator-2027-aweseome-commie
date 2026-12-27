@@ -3,6 +3,21 @@
 [ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="1_2yv2q"]
 [ext_resource type="Script" uid="uid://bsunjm4711h3n" path="res://Player/overlay/game_timer.gd" id="1_5bo7o"]
 [ext_resource type="Script" uid="uid://bojyvaiuvq71t" path="res://Player/overlay/timer_label.gd" id="1_qycxm"]
+[ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="4_gmge8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
+shader = ExtResource("4_gmge8")
+shader_parameter/color_levels = 16
+shader_parameter/saturation = 2.25
+shader_parameter/vibrance = 0.65
+shader_parameter/contrast = 1.55
+shader_parameter/dither_strength = 0.35
+shader_parameter/dither_cell_size = 4.0
+shader_parameter/boil_fps = 8.0
+shader_parameter/boil_amount = 0.55
+shader_parameter/drift_speed = 0.15
+shader_parameter/pixel_scale = 4
+shader_parameter/hard_cutoff = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_qycxm"]
 font = ExtResource("1_2yv2q")
@@ -11,6 +26,21 @@ outline_size = 17
 outline_color = Color(0.32601166, 0.002254264, 0, 1)
 
 [node name="screenOverlay" type="CanvasLayer" unique_id=356785627]
+follow_viewport_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940604940]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1308302716]
+visible = false
+material = SubResource("ShaderMaterial_y5ahm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="TimerLabel" type="Label" parent="." unique_id=1211754429 node_paths=PackedStringArray("timer")]
 anchors_preset = 15

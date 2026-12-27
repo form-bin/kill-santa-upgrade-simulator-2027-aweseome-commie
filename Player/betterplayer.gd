@@ -5,8 +5,8 @@ extends CharacterBody3D
 @export var auto_bhop := true 
 
 
-const HEADBOB_MOVE_AMOUNT = 0.06
-const HEADBOB_FREQ = 2.4
+const HEADBOB_MOVE_AMOUNT = 0.08
+const HEADBOB_FREQ = 3.0
 var headbob_time := 0.0
 
 #ground movement
