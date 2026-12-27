@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpd2d0vw8koqp"]
 
-[ext_resource type="Texture2D" uid="uid://b4b21kqi5kpox" path="res://Textures/santa main OPTIONS.png" id="1_r314q"]
-[ext_resource type="Texture2D" uid="uid://b0hhxj5dyi0ib" path="res://Textures/santa main options exit.png" id="2_ywiuv"]
+[ext_resource type="Texture2D" uid="uid://b4b21kqi5kpox" path="res://Textures/Menu/santa main OPTIONS.png" id="1_r314q"]
+[ext_resource type="Texture2D" uid="uid://b0hhxj5dyi0ib" path="res://Textures/Menu/santa main options exit.png" id="2_ywiuv"]
 [ext_resource type="Script" uid="uid://cnfo4ohkihmjj" path="res://Scripts/exit.gd" id="3_2r1l1"]
 
 [node name="Options" type="Node2D" unique_id=1048996877]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0hhxj5dyi0ib"
-path="res://.godot/imported/santa main options exit.png-0ed4249e13d1bb5035929e9d49e2e3e8.ctex"
+uid="uid://b4b21kqi5kpox"
+path="res://.godot/imported/santa main OPTIONS.png-d8d2e8ce6a33a0b13e1057f237dbdfc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/santa main options exit.png"
-dest_files=["res://.godot/imported/santa main options exit.png-0ed4249e13d1bb5035929e9d49e2e3e8.ctex"]
+source_file="res://Textures/Menu/santa main OPTIONS.png"
+dest_files=["res://.godot/imported/santa main OPTIONS.png-d8d2e8ce6a33a0b13e1057f237dbdfc9.ctex"]
 
 [params]
 
