@@ -31,11 +31,34 @@ size = Vector3(1, 1.9995117, 3.9204102)
 
 [node name="Shop" type="Node3D" unique_id=181151276]
 
+[node name="ShopUI" type="Control" parent="." unique_id=2022300649]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VScrollBar" type="VScrollBar" parent="ShopUI" unique_id=619437905]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 157.0
+offset_right = 388.0
+offset_bottom = 165.0
+min_value = 1.0
+page = 5.19
+value = 1.0
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=116295926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.527976)
 
 [node name="ShopKrampus" type="Sprite3D" parent="." unique_id=621708935]
 transform = Transform3D(1.09, 0, 0, 0, 1.15, 0, 0, 0, 1, 0, 0, 0)
+texture = ExtResource("1_eetfh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1854875314]
+position = Vector2(958, 555)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_eetfh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1152634185]
@@ -68,16 +91,3 @@ shape = SubResource("BoxShape3D_h8rrp")
 
 [node name="ElfGoreDestroyedFinal" parent="Background" unique_id=453843739 instance=ExtResource("6_eetfh")]
 transform = Transform3D(0.041706696, 0, -0.9991299, 0, 1, 0, 0.9991299, 0, 0.041706696, 7.2050066, 0, -8.445033)
-
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1056961547]
-
-[node name="ShopUI" type="Control" parent="SubViewport" unique_id=841935335]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ScrollContainer" type="ScrollContainer" parent="SubViewport/ShopUI" unique_id=962385502]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
