@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bilduvmrq1v7h"]
 
 [ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="1_2yv2q"]
-[ext_resource type="Script" uid="uid://bsunjm4711h3n" path="res://Player/overlay/game_timer.gd" id="1_5bo7o"]
-[ext_resource type="Script" uid="uid://bojyvaiuvq71t" path="res://Player/overlay/timer_label.gd" id="1_qycxm"]
+[ext_resource type="Script" uid="uid://bsunjm4711h3n" path="res://Player/scripts/game_timer.gd" id="1_5bo7o"]
+[ext_resource type="Script" uid="uid://bojyvaiuvq71t" path="res://Player/scripts/timer_label.gd" id="1_qycxm"]
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="4_gmge8"]
-[ext_resource type="Script" uid="uid://bvrw5y7nabafo" path="res://Player/overlay/money_label.gd" id="5_l28me"]
+[ext_resource type="Script" uid="uid://bvrw5y7nabafo" path="res://Player/scripts/money_label.gd" id="5_l28me"]
 [ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="5_yqw4i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]

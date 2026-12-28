@@ -16,6 +16,10 @@ var headbob_time := 0.0
 @export var ground_decel := 5.0
 @export var ground_friction := 10.0
 
+#weapons lord help me
+@onready var pistol := $Head/Camera3D/Pistol
+
+
 var was_on_floor := false
 
 
@@ -114,6 +118,13 @@ func _handle_ground_physics(delta) -> void:
 	_headbob_effect(delta)
 
 func _physics_process(delta):
+	
+	# lord help me see if firing
+	if Input.is_action_pressed("fire") and pistol:
+		pistol.try_fire()
+		#print()
+	
+	
 	var input_dir = Input.get_vector("left", "right", "up", "down").normalized()
 	#may have to negate the imput directions
 	wish_dir = self.global_transform.basis * Vector3(input_dir.x, 0., input_dir.y)

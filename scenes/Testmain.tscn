@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://boe1gfiflkgiw"]
 
+[ext_resource type="AudioStream" uid="uid://dxtgyanowecus" path="res://music/PrototypeSho.wav" id="1_0drm2"]
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="1_fiwlm"]
-[ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="1_iqgn3"]
 [ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
@@ -51,9 +51,9 @@ albedo_texture = ExtResource("2_iqgn3")
 [node name="Node3D" type="Node3D" unique_id=1585822529]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1802509824]
-stream = ExtResource("1_iqgn3")
-volume_db = -9.05
-pitch_scale = 1.84
+stream = ExtResource("1_0drm2")
+volume_db = -9.049
+pitch_scale = 1.26
 autoplay = true
 
 [node name="VisualOverlay" type="CanvasLayer" parent="." unique_id=1026191393]
@@ -115,15 +115,6 @@ environment = SubResource("Environment_vje5r")
 [node name="Player" parent="." unique_id=1368745877 instance=ExtResource("3_yd758")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5494535, 25.018913)
 
-[node name="Elf1" parent="." unique_id=319216035 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -9.227387, 1.5070025, -5.7054644)
-
-[node name="Elf2" parent="." unique_id=221196718 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0.17994237, 1.5070025, -5.7054644)
-
-[node name="Elf3" parent="." unique_id=1523018206 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 14.5656805, 1.5070025, -5.7054644)
-
 [node name="ElfGoreDestroyedFinal" parent="." unique_id=453843739 instance=ExtResource("6_yd758")]
 transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, 40.291813, 5.0123, -5.761896)
 
@@ -157,3 +148,12 @@ offset_bottom = -31.5
 grow_vertical = 2
 theme_override_font_sizes/font_size = 50
 script = ExtResource("8_0drm2")
+
+[node name="Elf1" parent="." unique_id=319216035 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -8.130655, 1.5070025, -1.4233589)
+
+[node name="Elf2" parent="." unique_id=1527266925 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 3.152294, 1.5070027, -1.282856)
+
+[node name="Elf3" parent="." unique_id=431618353 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -22.28555, 1.5070025, 13.391858)
