@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var max_hp: int = 2
 @export var death_scene: PackedScene
 @export var mist_scene: PackedScene
+@export var money_scene: PackedScene
 
 var attack_timer = 1.0
 
@@ -81,5 +82,9 @@ func die():
 		var mist = mist_scene.instantiate()
 		get_parent().add_child(mist)
 		mist.global_position = global_position
+	if money_scene:
+		var money = money_scene.instantiate()
+		get_parent().add_child(money)
+		money.global_position = global_position + Vector3(0, 0.2, 0.3)
 	queue_free()
 		
