@@ -6,6 +6,9 @@ extends Label
 @export var sway: float = 12.0 # Degrees; set to 0.0 if you want a full spin instead
 @export var sway_speed: float = 3.0
 
+var dead := false
+
+
 var _spin_clock: float = 0.0
 
 const WORDS := {
@@ -34,6 +37,10 @@ const OUTLINE_PALETTE: Array[Color] = [
 var _color_clock: float = 0.0
 
 func _process(delta: float) -> void:
+	
+	if dead:
+		return
+	
 	if timer == null:
 		text = "--"
 		return
