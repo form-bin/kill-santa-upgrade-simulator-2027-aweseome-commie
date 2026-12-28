@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://x5lpiomkmbr3"]
+
+[ext_resource type="Texture2D" uid="uid://dbaeswv81pes2" path="res://Textures/Krampus SHop/kramp.png" id="1_eetfh"]
+[ext_resource type="Texture2D" uid="uid://b73vg2aqesk7p" path="res://Textures/Krampus SHop/Elements_11-128x128.png" id="2_1g71r"]
+[ext_resource type="Texture2D" uid="uid://m4fs4aj7tvlm" path="res://Textures/Krampus SHop/charlvera-polar-lights-7016852.jpg" id="2_v0jmt"]
+[ext_resource type="Script" uid="uid://nj7mpw0d7vbu" path="res://scenes/Shop/player_move.gd" id="4_ryl7i"]
+[ext_resource type="PackedScene" uid="uid://dce0gstfxl0uc" path="res://Models/player/Deer by Poly by Google - 3Nv7fblw7oR.glb" id="5_eetfh"]
+[ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_eetfh"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1hecs"]
+panorama = ExtResource("2_v0jmt")
+
+[sub_resource type="Sky" id="Sky_eetfh"]
+sky_material = SubResource("PanoramaSkyMaterial_1hecs")
+
+[sub_resource type="Environment" id="Environment_1hecs"]
+background_mode = 2
+sky = SubResource("Sky_eetfh")
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.40114737, 0.4342246, 0.48568428, 1)
+fog_light_energy = 2.03
+fog_density = 1.27
+fog_sky_affect = 0.147
+fog_depth_curve = 0.46651536
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_1g71r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h8rrp"]
+size = Vector3(1, 1.9995117, 3.9204102)
+
+[node name="Shop" type="Node3D" unique_id=181151276]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=116295926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.527976)
+
+[node name="ShopKrampus" type="Sprite3D" parent="." unique_id=621708935]
+transform = Transform3D(1.09, 0, 0, 0, 1.15, 0, 0, 0, 1, 0, 0, 0)
+texture = ExtResource("1_eetfh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1152634185]
+environment = SubResource("Environment_1hecs")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1740950219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4477768, -21.030268)
+
+[node name="Sprite3D" type="Sprite3D" parent="Floor" unique_id=975095226]
+transform = Transform3D(79.17, 0, 0, 0, -1.5535028e-06, -35.54, 0, 35.54, -1.5535028e-06, 0, 0, 7.566614)
+shaded = true
+texture = ExtResource("2_1g71r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=572265236]
+transform = Transform3D(2.56, 0, 0, 0, 2.56, 0, 0, 0, 2.56, 0, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_1g71r")
+
+[node name="Background" type="Node" parent="." unique_id=1598523934]
+
+[node name="Player Move" type="CharacterBody3D" parent="Background" unique_id=1174673529]
+transform = Transform3D(0.041706696, 0, -0.9991299, 0, 1, 0, 0.9991299, 0, 0.041706696, -7.527648, 0, -8.445033)
+script = ExtResource("4_ryl7i")
+
+[node name="Deer" parent="Background/Player Move" unique_id=1081005089 instance=ExtResource("5_eetfh")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/Player Move" unique_id=1091314284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49975586, -0.15112305)
+shape = SubResource("BoxShape3D_h8rrp")
+
+[node name="ElfGoreDestroyedFinal" parent="Background" unique_id=453843739 instance=ExtResource("6_eetfh")]
+transform = Transform3D(0.041706696, 0, -0.9991299, 0, 1, 0, 0.9991299, 0, 0.041706696, 7.2050066, 0, -8.445033)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1056961547]
+
+[node name="ShopUI" type="Control" parent="SubViewport" unique_id=841935335]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SubViewport/ShopUI" unique_id=962385502]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

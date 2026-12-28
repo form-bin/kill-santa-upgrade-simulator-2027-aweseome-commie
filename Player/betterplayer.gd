@@ -28,6 +28,7 @@ var wish_dir := Vector3.ZERO
 
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var move_sound: AudioStreamPlayer = $AudioStreamPlayer
+@onready var health: PlayerHealth = $PlayerHealth
 
 func get_move_speed() -> float:
 	return sprint_speed if Input.is_action_pressed("sprint") else walk_speed
@@ -36,6 +37,10 @@ func get_move_speed() -> float:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
+
+func _on_player_health_damaged(amount: float) -> void:
+	health.take_damage(amount)
+	print(amount)
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton:

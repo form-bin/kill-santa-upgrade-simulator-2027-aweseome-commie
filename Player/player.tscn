@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/betterplayer.gd" id="1_l8h54"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
+[ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/PlayerHealth.gd" id="2_fhl08"]
 [ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://m7yq4voa0f80" path="res://Player/death.gd" id="3_od3ui"]
+[ext_resource type="Script" uid="uid://c27dn4ar3q1on" path="res://Player/attack.gd" id="3_vtle1"]
+[ext_resource type="PackedScene" uid="uid://b6xi2u7r15h32" path="res://Player/deer.tscn" id="4_00tjw"]
 [ext_resource type="AudioStream" uid="uid://crtvrbp72jt2s" path="res://sfx/humordome-boing-boing-bounce-454474.mp3" id="4_gwnis"]
 [ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
+[ext_resource type="PackedScene" uid="uid://x5lpiomkmbr3" path="res://scenes/Shop/shop.tscn" id="5_x3vf3"]
+[ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/horror-scream-high-quality.mp3" id="11_apopc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
@@ -12,6 +18,30 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
 script = ExtResource("1_l8h54")
+
+[node name="PlayerHealth" type="Node" parent="." unique_id=57063219]
+script = ExtResource("2_fhl08")
+
+[node name="Death" type="Node" parent="." unique_id=13310613 groups=["death"]]
+script = ExtResource("3_od3ui")
+deer_scene = ExtResource("4_00tjw")
+next_scene = ExtResource("5_x3vf3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Death" unique_id=1526818441]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Death/CanvasLayer" unique_id=1369456304]
+self_modulate = Color(0.41, 0.41, 0.41, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Attack" type="Node" parent="." unique_id=1946417017]
+script = ExtResource("3_vtle1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070707927]
 shape = SubResource("CapsuleShape3D_tphje")
@@ -41,3 +71,9 @@ pitch_scale = 1.24
 [node name="Landing" type="AudioStreamPlayer" parent="." unique_id=1865689612]
 stream = ExtResource("5_k53q1")
 pitch_scale = 1.06
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=198563268]
+stream = ExtResource("11_apopc")
+pitch_scale = 0.69
+
+[connection signal="damaged" from="PlayerHealth" to="." method="_on_player_health_damaged"]
