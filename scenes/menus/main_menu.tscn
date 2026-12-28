@@ -6,26 +6,41 @@
 [ext_resource type="Texture2D" uid="uid://dvswri1atapkg" path="res://Textures/Menu/santa main exit button.png" id="4_bh4e2"]
 [ext_resource type="Texture2D" uid="uid://bp150yry6qh4q" path="res://Textures/Menu/santa main options button.png" id="5_3w8rc"]
 [ext_resource type="Texture2D" uid="uid://c0hx2wkyq1af2" path="res://Textures/Menu/santa main start button.png" id="6_uxao6"]
-[ext_resource type="AudioStream" uid="uid://wplnxfocjvpm" path="res://sfx/11325622-orchestra-hit-240475.mp3" id="7_88kup"]
+[ext_resource type="AudioStream" uid="uid://wplnxfocjvpm" path="res://sfx/SoundsOther/11325622-orchestra-hit-240475.mp3" id="7_88kup"]
 [ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="7_bre17"]
 [ext_resource type="Shader" uid="uid://d1nl6r8agk3r" path="res://scenes/menus/warble.gdshader" id="7_vr0hv"]
-[ext_resource type="AudioStream" uid="uid://duldnkcsqjbea" path="res://sfx/ouuughgghgh.mp3" id="8_3w8rc"]
+[ext_resource type="AudioStream" uid="uid://duldnkcsqjbea" path="res://sfx/SoundsOther/ouuughgghgh.mp3" id="8_3w8rc"]
 [ext_resource type="Texture2D" uid="uid://bb22tmlfg61xb" path="res://Textures/Menu/MainScreen.png" id="8_a3hrp"]
 [ext_resource type="Shader" uid="uid://dfo1i86uyv67u" path="res://scenes/menus/psychedelic.gdshader" id="9_25m6f"]
-[ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/horror-scream-high-quality.mp3" id="9_bh4e2"]
+[ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/SoundsOther/horror-scream-high-quality.mp3" id="9_bh4e2"]
 [ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="10_euy4r"]
+[ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="13_3w8rc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pwbes"]
 shader = ExtResource("7_vr0hv")
 shader_parameter/speed = 5.0
-shader_parameter/strength = 0.042000001995
+shader_parameter/strength = 0.00800000038
 shader_parameter/frequency = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmd75"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3w8rc"]
 shader = ExtResource("9_25m6f")
-shader_parameter/effect_mix = 0.4690000222775
-shader_parameter/warp_strength = 0.0070000003325
-shader_parameter/hue_speed = 0.45600002166
+shader_parameter/effect_mix = 0.426000020235
+shader_parameter/warp_strength = 0.006000000285
+shader_parameter/hue_speed = 0.2310000109725
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmd75"]
+shader = ExtResource("13_3w8rc")
+shader_parameter/color_levels = 16
+shader_parameter/saturation = 1.02400004864
+shader_parameter/vibrance = 0.538000025555
+shader_parameter/contrast = 1.15
+shader_parameter/dither_strength = 0.38000001805
+shader_parameter/dither_cell_size = 8.0
+shader_parameter/boil_fps = 8.0
+shader_parameter/boil_amount = 0.4750000225625
+shader_parameter/drift_speed = 0.3450000163875
+shader_parameter/pixel_scale = 2
+shader_parameter/hard_cutoff = true
 
 [node name="Main Menu" type="Node2D" unique_id=2146942036]
 script = ExtResource("1_euy4r")
@@ -69,6 +84,9 @@ scale = Vector2(2.07, 2.07)
 pivot_offset = Vector2(197.385, -109.875)
 alignment = 1
 
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/Button textures/VBoxContainer" unique_id=498997312]
+layout_mode = 2
+
 [node name="start" type="Button" parent="CanvasLayer/Button textures/VBoxContainer" unique_id=793367928]
 layout_mode = 2
 theme_override_sounds/hover_sound = ExtResource("7_88kup")
@@ -108,7 +126,18 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("8_a3hrp")
 
-[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=1465212307]
+[node name="Shader2" type="ColorRect" parent="CanvasLayer" unique_id=412418704]
+material = SubResource("ShaderMaterial_3w8rc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer" unique_id=1102768129]
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer/CanvasLayer" unique_id=1465212307]
 material = SubResource("ShaderMaterial_vmd75")
 anchors_preset = 15
 anchor_right = 1.0

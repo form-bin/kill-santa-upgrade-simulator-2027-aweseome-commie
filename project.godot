@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="kill santa upgrade simulator 2027 aweseome commie"
-run/main_scene="uid://boe1gfiflkgiw"
+run/main_scene="uid://bo8l7la08lyws"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://dya7sncgxoqwq"
 
 GlobalTimer="*uid://bdip66l5rhjyh"
 Settings="*uid://nvbk4ykdv4aw"
+Transition1="*uid://djfqalmuraqw2"
 Globalplayervars="*uid://bcjtj1mh0cvxj"
 
 [display]

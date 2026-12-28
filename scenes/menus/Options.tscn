@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://dr1hurewgmib6" path="res://scenes/menus/options.gd" id="1_vibi5"]
 [ext_resource type="Texture2D" uid="uid://bp150yry6qh4q" path="res://Textures/Menu/santa main options button.png" id="2_s7iwr"]
 [ext_resource type="Shader" uid="uid://dfo1i86uyv67u" path="res://scenes/menus/psychedelic.gdshader" id="4_rl8me"]
-[ext_resource type="AudioStream" uid="uid://tj50kvx8d2b2" path="res://sfx/dragon-studio-bass-drop-3-390300.mp3" id="4_vpf02"]
+[ext_resource type="AudioStream" uid="uid://tj50kvx8d2b2" path="res://sfx/SoundsOther/dragon-studio-bass-drop-3-390300.mp3" id="4_vpf02"]
 [ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="4_ygmge"]
 [ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="5_s7iwr"]
-[ext_resource type="AudioStream" uid="uid://dd1f4ehhb3w5y" path="res://sfx/universfield-crowd-shocked-reaction-352766.mp3" id="5_si88g"]
+[ext_resource type="AudioStream" uid="uid://dd1f4ehhb3w5y" path="res://sfx/SoundsOther/universfield-crowd-shocked-reaction-352766.mp3" id="5_si88g"]
 [ext_resource type="Texture2D" uid="uid://r0h4tl3hi584" path="res://Textures/Menu/NOTMainScreen.jpg" id="5_vibi5"]
 [ext_resource type="PackedScene" uid="uid://befpnco1irbsy" path="res://scenes/menus/sensitivity_settings.tscn" id="9_vpf02"]
 
