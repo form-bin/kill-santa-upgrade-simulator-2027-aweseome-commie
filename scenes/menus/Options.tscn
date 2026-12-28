@@ -16,7 +16,7 @@ shader_parameter/effect_mix = 0.65
 shader_parameter/warp_strength = 0.008
 shader_parameter/hue_speed = 0.35
 
-[node name="Options" type="Node2D" unique_id=1048996877]
+[node name="Options" type="Node2D" unique_id=1048996877 groups=["Settings"]]
 script = ExtResource("1_vibi5")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1433333226]
