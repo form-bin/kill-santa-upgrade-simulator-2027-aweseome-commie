@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://x5lpiomkmbr3"]
 
 [ext_resource type="Texture2D" uid="uid://dbaeswv81pes2" path="res://Textures/Krampus SHop/kramp.png" id="1_eetfh"]
+[ext_resource type="Script" uid="uid://ccjpeq6wn12cv" path="res://scenes/Shop/shop_ui.gd" id="1_jpxio"]
+[ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="1_nj4jc"]
 [ext_resource type="Texture2D" uid="uid://b73vg2aqesk7p" path="res://Textures/Krampus SHop/Elements_11-128x128.png" id="2_1g71r"]
 [ext_resource type="Texture2D" uid="uid://m4fs4aj7tvlm" path="res://Textures/Krampus SHop/charlvera-polar-lights-7016852.jpg" id="2_v0jmt"]
 [ext_resource type="Script" uid="uid://nj7mpw0d7vbu" path="res://scenes/Shop/player_move.gd" id="4_ryl7i"]
@@ -54,16 +56,41 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jpxio")
 
-[node name="VScrollBar" type="VScrollBar" parent="ShopUI" unique_id=619437905]
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopUI" unique_id=53728706]
+z_index = 2
 layout_mode = 0
-offset_left = 380.0
-offset_top = 157.0
-offset_right = 388.0
-offset_bottom = 165.0
-min_value = 1.0
-page = 5.19
-value = 1.0
+offset_left = 362.0
+offset_top = 159.0
+offset_right = 950.0
+offset_bottom = 630.0
+
+[node name="MoneyLabel" type="Label" parent="ShopUI/VBoxContainer" unique_id=321590215]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_nj4jc")
+theme_override_font_sizes/font_size = 30
+
+[node name="SpeedButton" type="Button" parent="ShopUI/VBoxContainer" unique_id=1167189114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Speed"
+
+[node name="HealthButton" type="Button" parent="ShopUI/VBoxContainer" unique_id=1569554112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Health"
+
+[node name="DamageButton" type="Button" parent="ShopUI/VBoxContainer" unique_id=1622973931]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Damage"
+
+[node name="GoagainButton" type="Button" parent="ShopUI/VBoxContainer" unique_id=818745161]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Go Again..."
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=116295926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.527976)
@@ -108,6 +135,12 @@ shape = SubResource("BoxShape3D_h8rrp")
 [node name="ElfGoreDestroyedFinal" parent="Background" unique_id=453843739 instance=ExtResource("6_eetfh")]
 transform = Transform3D(0.041706696, 0, -0.9991299, 0, 1, 0, 0.9991299, 0, 0.041706696, 7.2050066, 0, -8.445033)
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=168009382]
+stream = ExtResource("8_vrtdt")
+volume_db = -4.16
+pitch_scale = 1.22
+autoplay = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=18425121]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1983202171]
@@ -117,9 +150,4 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=168009382]
-stream = ExtResource("8_vrtdt")
-volume_db = -4.16
-pitch_scale = 1.22
-autoplay = true
+mouse_filter = 2

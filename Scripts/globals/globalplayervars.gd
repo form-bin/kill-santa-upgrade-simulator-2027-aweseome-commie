@@ -1,3 +1,6 @@
 extends Node
 
-var money = 9999999999
+var money = 0
+var max_health = 1
+var speed_bonus = 0.0
+var damange_bonus = 0.0
