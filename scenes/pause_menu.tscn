@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bgptt4ltqabkf"]
+
+[ext_resource type="Script" uid="uid://ccgqp5clo3nni" path="res://Scripts/pause_menu.gd" id="1_05uyy"]
+[ext_resource type="PackedScene" uid="uid://befpnco1irbsy" path="res://scenes/menus/sensitivity_settings.tscn" id="1_hdmo1"]
+[ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="2_nwcfo"]
+
+[node name="pauseMenu" type="CanvasLayer" unique_id=1433450945]
+script = ExtResource("1_05uyy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=43842153]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7921569, 1, 0.43137255, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Control2" parent="." unique_id=662959488 instance=ExtResource("1_hdmo1")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_bottom = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=977261224]
+anchors_preset = -1
+anchor_top = 0.82600003
+anchor_right = 0.158
+anchor_bottom = 0.99300003
+offset_left = 32.0
+offset_top = 11.919983
+offset_right = 32.639984
+offset_bottom = 5.5599365
+grow_vertical = 0
+
+[node name="TextureButton" type="Button" parent="VBoxContainer" unique_id=1262623291]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.21960784, 0.6039216, 0, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 60
+text = "RESUME"
+
+[node name="TextureButton2" type="Button" parent="VBoxContainer" unique_id=232036127]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.21960784, 0.6039216, 0, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 60
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/TextureButton2" to="." method="_on_texture_button_2_pressed"]

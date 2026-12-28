@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://c8pggkfmntgc1" path="res://Enemies/Elf/welfwalk.png" id="1_drl2u"]
 [ext_resource type="Script" uid="uid://ctlj11ax70s8d" path="res://Enemies/Elf/hateElf.gd" id="1_qmu0r"]
+[ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="2_1mpct"]
+[ext_resource type="Texture2D" uid="uid://0bcv318lry0i" path="res://Enemies/Elf/elfnidle.png" id="2_clm4o"]
 [ext_resource type="Texture2D" uid="uid://hy4414353m7m" path="res://Enemies/Elf/elfwalk.png" id="2_huvsh"]
+[ext_resource type="PackedScene" uid="uid://o3winx2o5yjl" path="res://Gore/redmist.tscn" id="3_cekmc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qmu0r"]
 size = Vector3(0.38833618, 1, 0.35940737)
@@ -11,19 +14,29 @@ size = Vector3(0.38833618, 1, 0.35940737)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("2_clm4o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("2_huvsh")
 }, {
 "duration": 1.0,
 "texture": ExtResource("1_drl2u")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walk",
 "speed": 5.0
 }]
 
 [node name="Elf1" type="CharacterBody3D" unique_id=319216035]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0, 0, 0)
 script = ExtResource("1_qmu0r")
+death_scene = ExtResource("2_1mpct")
+mist_scene = ExtResource("3_cekmc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2013181621]
 transform = Transform3D(0.99999696, 0, 0, 0, 0.99999696, 0, 0, 0, 0.99999696, -0.0054781944, 0, 0.0100906035)
@@ -33,5 +46,5 @@ shape = SubResource("BoxShape3D_qmu0r")
 transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0.0036363045, -3.0103354e-08, 0.00027683045)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_clm4o")
-autoplay = "default"
-frame_progress = 0.34989643
+animation = &"idle"
+autoplay = "idle"

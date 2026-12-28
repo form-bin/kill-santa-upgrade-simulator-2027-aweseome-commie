@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://befpnco1irbsy"]
+
+[ext_resource type="Script" uid="uid://brt18lfccp5ds" path="res://Scripts/h_slider.gd" id="1_e5q70"]
+[ext_resource type="FontFile" uid="uid://cj33nws6d5hhw" path="res://fonts/New Born Christmas Font by Keithzo.otf" id="2_xni3i"]
+[ext_resource type="FontFile" uid="uid://hvf6i4iwlmh6" path="res://fonts/SantaTime.ttf" id="3_nfir8"]
+[ext_resource type="Script" uid="uid://b74ejlu5643l5" path="res://scenes/menus/check_button.gd" id="4_pr4gm"]
+
+[node name="Control2" type="Control" unique_id=662959488]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSlider" type="HSlider" parent="." unique_id=458981457]
+z_index = 5
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -72.0
+offset_right = 296.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+ticks_position = 3
+script = ExtResource("1_e5q70")
+
+[node name="Label" type="Label" parent="HSlider" unique_id=1498082553]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.36100003
+offset_top = -12.0
+offset_bottom = 10.015995
+theme_override_colors/font_color = Color(1, 0.025458753, 0, 1)
+theme_override_fonts/font = ExtResource("2_xni3i")
+theme_override_font_sizes/font_size = 60
+text = "4.0"
+
+[node name="Label" type="Label" parent="." unique_id=1192667954]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = -140.0
+offset_right = 296.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_nfir8")
+theme_override_font_sizes/font_size = 50
+text = "SENSITIVITY"
+
+[node name="Label2" type="Label" parent="." unique_id=485102334]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = 28.0
+offset_right = 296.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_nfir8")
+theme_override_font_sizes/font_size = 50
+text = "JUMP SOUND"
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=1923702692]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = 92.0
+offset_right = -252.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_pr4gm")
