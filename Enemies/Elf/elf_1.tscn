@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://0bcv318lry0i" path="res://Enemies/Elf/elfnidle.png" id="2_clm4o"]
 [ext_resource type="Texture2D" uid="uid://hy4414353m7m" path="res://Enemies/Elf/elfwalk.png" id="2_huvsh"]
 [ext_resource type="PackedScene" uid="uid://o3winx2o5yjl" path="res://Gore/redmist.tscn" id="3_cekmc"]
+[ext_resource type="PackedScene" uid="uid://dl1s2meiagcw2" path="res://money.tscn" id="4_d5kiq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qmu0r"]
 size = Vector3(0.38833618, 1, 0.35940737)
@@ -37,6 +38,7 @@ transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0, 0, 0)
 script = ExtResource("1_qmu0r")
 death_scene = ExtResource("2_1mpct")
 mist_scene = ExtResource("3_cekmc")
+money_scene = ExtResource("4_d5kiq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2013181621]
 transform = Transform3D(0.99999696, 0, 0, 0, 0.99999696, 0, 0, 0, 0.99999696, -0.0054781944, 0, 0.0100906035)
