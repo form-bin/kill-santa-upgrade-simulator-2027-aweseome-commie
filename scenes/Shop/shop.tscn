@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://nj7mpw0d7vbu" path="res://scenes/Shop/player_move.gd" id="4_ryl7i"]
 [ext_resource type="PackedScene" uid="uid://dce0gstfxl0uc" path="res://Models/player/Deer by Poly by Google - 3Nv7fblw7oR.glb" id="5_eetfh"]
 [ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_eetfh"]
+[ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="7_h8rrp"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1hecs"]
 panorama = ExtResource("2_v0jmt")
@@ -28,6 +29,20 @@ fog_depth_curve = 0.46651536
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8rrp"]
 size = Vector3(1, 1.9995117, 3.9204102)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0drm2"]
+shader = ExtResource("7_h8rrp")
+shader_parameter/color_levels = 9
+shader_parameter/saturation = 1.7350000824125
+shader_parameter/vibrance = 0.670000031825
+shader_parameter/contrast = 1.15
+shader_parameter/dither_strength = 0.578000027455
+shader_parameter/dither_cell_size = 2.21600005776
+shader_parameter/boil_fps = 17.627000837282502
+shader_parameter/boil_amount = 0.882000041895
+shader_parameter/drift_speed = 0.25
+shader_parameter/pixel_scale = 2
+shader_parameter/hard_cutoff = true
 
 [node name="Shop" type="Node3D" unique_id=181151276]
 
@@ -91,3 +106,13 @@ shape = SubResource("BoxShape3D_h8rrp")
 
 [node name="ElfGoreDestroyedFinal" parent="Background" unique_id=453843739 instance=ExtResource("6_eetfh")]
 transform = Transform3D(0.041706696, 0, -0.9991299, 0, 1, 0, 0.9991299, 0, 0.041706696, 7.2050066, 0, -8.445033)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=18425121]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1983202171]
+material = SubResource("ShaderMaterial_0drm2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -11,12 +11,12 @@ shader_parameter/color_levels = 16
 shader_parameter/saturation = 2.25
 shader_parameter/vibrance = 0.65
 shader_parameter/contrast = 1.55
-shader_parameter/dither_strength = 0.35
+shader_parameter/dither_strength = 0.4430000210425
 shader_parameter/dither_cell_size = 4.0
 shader_parameter/boil_fps = 8.0
 shader_parameter/boil_amount = 0.55
 shader_parameter/drift_speed = 0.15
-shader_parameter/pixel_scale = 4
+shader_parameter/pixel_scale = 5
 shader_parameter/hard_cutoff = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_qycxm"]

@@ -49,6 +49,10 @@ func _physics_process(delta):
 		anim.play("idle")
 		
 func attack():
+	get_tree().call_group("death", "_on_died")
+	#figure this out yougrt
+	#var health := body.get_node_or_null("PlayerHealth") as PlayerHealth
+	#health.take_damage(damage)
 	print("yog: hurt :(")
 	attack_timer = attack_cooldown
 # lets him see the player, duh
