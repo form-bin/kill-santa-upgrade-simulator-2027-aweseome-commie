@@ -8,8 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://dg3yuyb05bj1r" path="res://music/ILoveYouSantaGatorSchool.mp3" id="5_s7iwr"]
 [ext_resource type="AudioStream" uid="uid://dd1f4ehhb3w5y" path="res://sfx/universfield-crowd-shocked-reaction-352766.mp3" id="5_si88g"]
 [ext_resource type="Texture2D" uid="uid://r0h4tl3hi584" path="res://Textures/Menu/NOTMainScreen.jpg" id="5_vibi5"]
-[ext_resource type="Script" uid="uid://brt18lfccp5ds" path="res://Scripts/h_slider.gd" id="9_vpf02"]
-[ext_resource type="FontFile" uid="uid://cj33nws6d5hhw" path="res://fonts/New Born Christmas Font by Keithzo.otf" id="10_si88g"]
+[ext_resource type="PackedScene" uid="uid://befpnco1irbsy" path="res://scenes/menus/sensitivity_settings.tscn" id="9_vpf02"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_euy4r"]
 shader = ExtResource("4_rl8me")
@@ -83,43 +82,6 @@ stream = ExtResource("5_s7iwr")
 pitch_scale = 0.72
 autoplay = true
 
-[node name="Control2" type="Control" parent="CanvasLayer" unique_id=951649096]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = -160.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HSlider" type="HSlider" parent="CanvasLayer/Control2" unique_id=2072904662]
-z_index = 5
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -296.0
-offset_top = -72.0
-offset_right = 296.0
-offset_bottom = 72.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
-ticks_position = 3
-script = ExtResource("9_vpf02")
-
-[node name="Label" type="Label" parent="CanvasLayer/Control2/HSlider" unique_id=1317190594]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.36100003
-offset_top = -12.0
-offset_bottom = 10.015995
-theme_override_colors/font_color = Color(1, 0.025458753, 0, 1)
-theme_override_fonts/font = ExtResource("10_si88g")
-theme_override_font_sizes/font_size = 60
-text = "4.0"
+[node name="Control2" parent="CanvasLayer" unique_id=662959488 instance=ExtResource("9_vpf02")]
 
 [connection signal="pressed" from="CanvasLayer/Control/TextureButton" to="." method="_on_texture_button_pressed"]
