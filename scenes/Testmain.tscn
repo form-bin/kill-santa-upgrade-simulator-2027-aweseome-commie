@@ -15,12 +15,12 @@ shader_parameter/color_levels = 7
 shader_parameter/saturation = 1.106000052535
 shader_parameter/vibrance = 1.1910000565725
 shader_parameter/contrast = 1.270000036575
-shader_parameter/dither_strength = 0.97200004617
+shader_parameter/dither_strength = 0.30000001425
 shader_parameter/dither_cell_size = 6.3210002527475
 shader_parameter/boil_fps = 3.850000182875
 shader_parameter/boil_amount = 0.8510000404225
 shader_parameter/drift_speed = 0.5250000249375
-shader_parameter/pixel_scale = 4
+shader_parameter/pixel_scale = 2
 shader_parameter/hard_cutoff = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yd758"]
