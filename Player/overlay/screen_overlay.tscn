@@ -71,3 +71,5 @@ grow_vertical = 2
 [node name="GameTimer" type="Timer" parent="." unique_id=558478836]
 autostart = true
 script = ExtResource("1_5bo7o")
+
+[connection signal="timeout" from="GameTimer" to="GameTimer" method="_on_timeout"]
