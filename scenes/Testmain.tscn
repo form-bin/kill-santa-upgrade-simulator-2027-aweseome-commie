@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
 [ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_yd758"]
-[ext_resource type="PackedScene" uid="uid://jd441ilvnt8n" path="res://Enemies/Spike/spike.tscn" id="7_2d3x8"]
 [ext_resource type="PackedScene" uid="uid://bgptt4ltqabkf" path="res://scenes/pause_menu.tscn" id="7_2d3x8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
@@ -16,8 +15,8 @@ shader_parameter/color_levels = 7
 shader_parameter/saturation = 1.106000052535
 shader_parameter/vibrance = 1.1910000565725
 shader_parameter/contrast = 1.270000036575
-shader_parameter/dither_strength = 0.914000043415
-shader_parameter/dither_cell_size = 4.702000175845
+shader_parameter/dither_strength = 0.97200004617
+shader_parameter/dither_cell_size = 6.3210002527475
 shader_parameter/boil_fps = 3.850000182875
 shader_parameter/boil_amount = 0.8510000404225
 shader_parameter/drift_speed = 0.5250000249375
@@ -138,7 +137,8 @@ transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0
 transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, -2.5017266, 5.0123, -5.761896)
 
 [node name="Spike" parent="." unique_id=1290438072 instance=ExtResource("7_2d3x8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2735348, 0.48451614, -3.7832751)
-transform = Transform3D(0.0054975008, 0, -0.31495202, 0, 0.315, 0, 0.31495202, 0, 0.0054975008, 37.181473, 5.0123, -5.761896)
+offset = Vector2(37.181473, 5.0123)
+scale = Vector2(0.0054975008, 0.315)
+transform = Transform2D(0.0054975008, 0, 0, 0.315, 37.181473, 5.0123)
 
 [node name="pauseMenu" parent="." unique_id=1433450945 instance=ExtResource("7_2d3x8")]
