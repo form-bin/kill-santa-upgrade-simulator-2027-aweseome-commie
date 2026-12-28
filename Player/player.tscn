@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/betterplayer.gd" id="1_l8h54"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/PlayerHealth.gd" id="2_fhl08"]
-[ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
+[ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/SoundsOther/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
 [ext_resource type="Script" uid="uid://m7yq4voa0f80" path="res://Player/death.gd" id="3_od3ui"]
 [ext_resource type="Script" uid="uid://c27dn4ar3q1on" path="res://Player/attack.gd" id="3_vtle1"]
 [ext_resource type="PackedScene" uid="uid://b6xi2u7r15h32" path="res://Player/deer.tscn" id="4_00tjw"]
-[ext_resource type="AudioStream" uid="uid://crtvrbp72jt2s" path="res://sfx/humordome-boing-boing-bounce-454474.mp3" id="4_gwnis"]
-[ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
+[ext_resource type="AudioStream" uid="uid://crtvrbp72jt2s" path="res://sfx/SoundsOther/humordome-boing-boing-bounce-454474.mp3" id="4_gwnis"]
+[ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/SoundsOther/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://x5lpiomkmbr3" path="res://scenes/Shop/shop.tscn" id="5_x3vf3"]
-[ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/horror-scream-high-quality.mp3" id="11_apopc"]
+[ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/SoundsOther/horror-scream-high-quality.mp3" id="11_apopc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
@@ -54,6 +54,7 @@ mesh = SubResource("CapsuleMesh_fbesk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
+fov = 152.9
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
 follow_viewport_enabled = false

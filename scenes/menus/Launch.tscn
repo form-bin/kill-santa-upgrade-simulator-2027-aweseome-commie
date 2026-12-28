@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bo8l7la08lyws"]
+
+[ext_resource type="Script" uid="uid://cfs8031q870l4" path="res://scenes/menus/launch.gd" id="1_ur8iv"]
+[ext_resource type="Texture2D" uid="uid://ii37af70ky4s" path="res://Textures/Logo2.png" id="2_ur8iv"]
+[ext_resource type="AudioStream" uid="uid://b0156obhcjubs" path="res://sfx/Launch/IKilledSanta.wav" id="2_wxty1"]
+[ext_resource type="AudioStream" uid="uid://cdrxk34v47ckx" path="res://sfx/Launch/sys_jig.wav" id="3_58qcd"]
+[ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="3_wxty1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ur8iv"]
+shader = ExtResource("3_wxty1")
+shader_parameter/color_levels = 7
+shader_parameter/saturation = 1.0150000482125
+shader_parameter/vibrance = 0.3130000148675
+shader_parameter/contrast = 1.15
+shader_parameter/dither_strength = 0.3910000185725
+shader_parameter/dither_cell_size = 8.0
+shader_parameter/boil_fps = 8.0
+shader_parameter/boil_amount = 0.55
+shader_parameter/drift_speed = 0.25
+shader_parameter/pixel_scale = 2
+shader_parameter/hard_cutoff = true
+
+[node name="Control" type="Control" unique_id=975011628]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ur8iv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2058404111]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="." unique_id=510565640]
+layout_mode = 0
+offset_left = 552.0
+offset_top = 112.99999
+offset_right = 1752.0
+offset_bottom = 1313.0
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("2_ur8iv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2025888034]
+stream = ExtResource("3_58qcd")
+pitch_scale = 0.97
+
+[node name="IKilledSanta" type="AudioStreamPlayer" parent="." unique_id=1732767347]
+stream = ExtResource("2_wxty1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=56624261]
+root_node = NodePath("../CanvasLayer/ColorRect")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1656360745]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=676112400]
+material = SubResource("ShaderMaterial_ur8iv")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=447476816]
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer2" unique_id=1324399294]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
