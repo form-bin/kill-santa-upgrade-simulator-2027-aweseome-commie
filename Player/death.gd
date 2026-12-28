@@ -36,7 +36,7 @@ func _on_died() -> void:
 
 	var label := $"../Head/screenOverlay/TimerLabel" # adjust path if nested$
 	label.dead = true
-	label.text = "!!!!!!!!!!!!\n!!!!!!!!!!!\nDIED!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!"
+	label.text = "!!!!!!!!!!!!\n!!\nDIED!!!!\n!!!!!"
 
 	$"../DeathSound".play()
 
@@ -56,7 +56,7 @@ func _on_died() -> void:
 	$CanvasLayer/ColorRect.color = Color(0.39, 0.0, 0.0, 1.0)
 	var color_tween := create_tween()
 	color_tween.set_ignore_time_scale()
-	color_tween.tween_property($CanvasLayer/ColorRect, "self_modulate:a", 0.5, 2.5)
+	color_tween.tween_property($CanvasLayer/ColorRect, "self_modulate:a", 0.2, 2.0)
 
 	# momentum
 	var inherited_velocity := player.velocity * velocity_multiplier
