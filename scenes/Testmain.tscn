@@ -229,6 +229,8 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 20
 
 [node name="Elf26" parent="Elves" unique_id=27194700 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 26.45074, 1.1920929e-07, -11.149546)
+speed = 10.0
+sight_range = 34.55
 
 [node name="Elf27" parent="Elves" unique_id=1344837722 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 13.603348, 0, -3.7380729)

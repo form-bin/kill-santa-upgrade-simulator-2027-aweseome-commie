@@ -36,7 +36,7 @@ animations = [{
 [node name="Elf1" type="CharacterBody3D" unique_id=319216035]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0, 0, 0)
 script = ExtResource("1_qmu0r")
-speed = 0.59
+speed = 12.0
 death_scene = ExtResource("2_1mpct")
 mist_scene = ExtResource("3_cekmc")
 money_scene = ExtResource("4_d5kiq")
