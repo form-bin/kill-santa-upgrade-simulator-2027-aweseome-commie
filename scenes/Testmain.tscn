@@ -149,11 +149,113 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 50
 script = ExtResource("8_0drm2")
 
-[node name="Elf1" parent="." unique_id=319216035 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -8.130655, 1.5070025, -1.4233589)
-
-[node name="Elf2" parent="." unique_id=1527266925 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 3.152294, 1.5070027, -1.282856)
-
-[node name="Elf3" parent="." unique_id=431618353 instance=ExtResource("4_2d3x8")]
+[node name="Elves" type="Node3D" parent="." unique_id=1251449653]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -22.28555, 1.5070025, 13.391858)
+
+[node name="Elf1" parent="Elves" unique_id=319216035 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 7.148936, 0, -7.482433)
+
+[node name="Elf2" parent="Elves" unique_id=1527266925 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 12.847395, 1.1920929e-07, -7.4114714)
+
+[node name="Elf3" parent="Elves" unique_id=431618353 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="Elf4" parent="Elves" unique_id=1698190176 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 10.059368, 0, -15.102093)
+
+[node name="Elf5" parent="Elves" unique_id=1539356746 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 15.757825, 1.1920929e-07, -15.031132)
+
+[node name="Elf6" parent="Elves" unique_id=1846229653 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 2.9104328, 0, -7.6196613)
+
+[node name="Elf7" parent="Elves" unique_id=1100106342 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 4.894864, 0, -16.384272)
+
+[node name="Elf8" parent="Elves" unique_id=457493744 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 10.593323, 1.1920929e-07, -16.31331)
+
+[node name="Elf9" parent="Elves" unique_id=245335339 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -2.2540722, 0, -8.901839)
+
+[node name="Elf10" parent="Elves" unique_id=1990273811 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 7.8052964, 0, -24.003931)
+
+[node name="Elf11" parent="Elves" unique_id=890549760 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 13.503753, 1.1920929e-07, -23.93297)
+
+[node name="Elf12" parent="Elves" unique_id=1988314665 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0.6563606, 0, -16.5215)
+
+[node name="Elf13" parent="Elves" unique_id=439440640 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 14.015085, 0, -13.531267)
+
+[node name="Elf14" parent="Elves" unique_id=269888316 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 19.713543, 1.1920929e-07, -13.460306)
+
+[node name="Elf15" parent="Elves" unique_id=988041721 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 6.86615, 0, -6.0488334)
+
+[node name="Elf16" parent="Elves" unique_id=1061029045 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 16.925518, 0, -21.150927)
+
+[node name="Elf17" parent="Elves" unique_id=446949903 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 22.623974, 1.1920929e-07, -21.079966)
+
+[node name="Elf18" parent="Elves" unique_id=1623737686 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 9.776583, 0, -13.668495)
+
+[node name="Elf19" parent="Elves" unique_id=1363057616 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 11.761013, 0, -22.433105)
+
+[node name="Elf20" parent="Elves" unique_id=1767224165 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 17.459473, 1.1920929e-07, -22.362144)
+
+[node name="Elf21" parent="Elves" unique_id=1578770870 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 4.6120787, 0, -14.950674)
+
+[node name="Elf22" parent="Elves" unique_id=1485884581 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 14.671446, 0, -30.052763)
+
+[node name="Elf23" parent="Elves" unique_id=321577545 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 20.369904, 1.1920929e-07, -29.981802)
+
+[node name="Elf24" parent="Elves" unique_id=357992859 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 7.5225105, 0, -22.570335)
+
+[node name="Elf25" parent="Elves" unique_id=517585552 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 20.752281, 0, -11.220507)
+
+[node name="Elf26" parent="Elves" unique_id=27194700 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 26.45074, 1.1920929e-07, -11.149546)
+
+[node name="Elf27" parent="Elves" unique_id=1344837722 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 13.603348, 0, -3.7380729)
+
+[node name="Elf28" parent="Elves" unique_id=88051585 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 23.662716, 0, -18.840166)
+
+[node name="Elf29" parent="Elves" unique_id=2140709562 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 29.36117, 1.1920929e-07, -18.769205)
+
+[node name="Elf30" parent="Elves" unique_id=1339208645 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 16.51378, 0, -11.357735)
+
+[node name="Elf31" parent="Elves" unique_id=189573615 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 18.49821, 0, -20.122345)
+
+[node name="Elf32" parent="Elves" unique_id=812002611 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 24.19667, 1.1920929e-07, -20.051384)
+
+[node name="Elf33" parent="Elves" unique_id=2071222663 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 11.349277, 0, -12.639913)
+
+[node name="Elf34" parent="Elves" unique_id=109216166 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999996, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 21.408644, 0, -27.742002)
+
+[node name="Elf35" parent="Elves" unique_id=930848404 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999996, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 27.107101, 1.1920929e-07, -27.671041)
+
+[node name="Elf36" parent="Elves" unique_id=1537677372 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.9999996, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 14.259708, 0, -20.259575)

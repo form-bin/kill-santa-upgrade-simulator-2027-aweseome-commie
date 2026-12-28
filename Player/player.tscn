@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_l8h54"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/scripts/PlayerHealth.gd" id="2_fhl08"]
+[ext_resource type="Script" uid="uid://bjqmyne4jloh8" path="res://Player/scripts/camera_shake.gd" id="2_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/SoundsOther/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
 [ext_resource type="Script" uid="uid://m7yq4voa0f80" path="res://Player/scripts/death.gd" id="3_od3ui"]
 [ext_resource type="Script" uid="uid://c27dn4ar3q1on" path="res://Player/scripts/attack.gd" id="3_vtle1"]
@@ -19,6 +20,12 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
 script = ExtResource("1_l8h54")
+
+[node name="CameraShake" type="Node" parent="." unique_id=296924795 node_paths=PackedStringArray("camera")]
+script = ExtResource("2_p5o4e")
+camera = NodePath("../Head/Camera3D")
+shake_decay = 3.025
+max_roll_deg = 5.1
 
 [node name="PlayerHealth" type="Node" parent="." unique_id=57063219]
 script = ExtResource("2_fhl08")
@@ -52,13 +59,12 @@ visible = false
 mesh = SubResource("CapsuleMesh_fbesk")
 
 [node name="Head" type="Node3D" parent="." unique_id=493001920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, -0.29743552)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
-fov = 108.9
+fov = 132.7
 
 [node name="Pistol" parent="Head/Camera3D" unique_id=1098244461 instance=ExtResource("8_5htga")]
-transform = Transform3D(0.29, 0, 0, 0, 0.29, 0, 0, 0, 0.145, 0, 0, -0.8238175)
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
 follow_viewport_enabled = false

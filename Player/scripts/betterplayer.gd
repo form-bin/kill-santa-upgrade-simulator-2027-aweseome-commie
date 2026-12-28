@@ -18,6 +18,7 @@ var headbob_time := 0.0
 
 #weapons lord help me
 @onready var pistol := $Head/Camera3D/Pistol
+@onready var camera_shake: CameraShake = $CameraShake
 
 
 var was_on_floor := false
@@ -40,7 +41,13 @@ func get_move_speed() -> float:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	#camera shake
+	if pistol and not pistol.fired.is_connected(_on_weapon_fired):
+		pistol.fired.connect(_on_weapon_fired)
+
+func _on_weapon_fired(_ammo_used:int) -> void:
+	camera_shake.add_trauma(4.0)
+	print("shake")
 
 func _on_player_health_damaged(amount: float) -> void:
 	health.take_damage(amount)
@@ -156,3 +163,4 @@ func _physics_process(delta):
 
 	if not was_on_floor_before_move and is_on_floor():
 		$Landing.play()
+		camera_shake.add_trauma(0.4)

@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dl1s2meiagcw2" path="res://money.tscn" id="4_d5kiq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qmu0r"]
-size = Vector3(0.38833618, 1, 0.35940737)
+size = Vector3(0.388, 1, 0.384)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_clm4o"]
 animations = [{
@@ -36,6 +36,7 @@ animations = [{
 [node name="Elf1" type="CharacterBody3D" unique_id=319216035]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0, 0, 0)
 script = ExtResource("1_qmu0r")
+speed = 0.59
 death_scene = ExtResource("2_1mpct")
 mist_scene = ExtResource("3_cekmc")
 money_scene = ExtResource("4_d5kiq")
