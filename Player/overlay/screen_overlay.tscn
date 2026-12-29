@@ -6,7 +6,6 @@
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="4_gmge8"]
 [ext_resource type="Script" uid="uid://bvrw5y7nabafo" path="res://Player/scripts/money_label.gd" id="5_l28me"]
 [ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="5_yqw4i"]
-[ext_resource type="Texture2D" uid="uid://ch7pry1sm2bj" path="res://Textures/Menu/bag_of_money_mc_sheet.png" id="7_agjuk"]
 [ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="7_agjuk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]

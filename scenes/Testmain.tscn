@@ -66,14 +66,9 @@ material = SubResource("ShaderMaterial_y5ahm")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 11.0
-offset_top = -9.0
-offset_right = 11.0
-offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=601259485]
 environment = SubResource("Environment_vje5r")

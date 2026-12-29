@@ -11,10 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://dce0gstfxl0uc" path="res://Models/player/Deer by Poly by Google - 3Nv7fblw7oR.glb" id="5_eetfh"]
 [ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_eetfh"]
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="7_h8rrp"]
-[ext_resource type="AudioStream" uid="uid://dxtgyanowecus" path="res://music/PrototypeSho.wav" id="8_vrtdt"]
+[ext_resource type="AudioStream" uid="uid://qlriq5xc5xnr" path="res://music/England_Butthole_Grease.wav" id="8_vrtdt"]
 [ext_resource type="Shader" uid="uid://dykvj8mq4dcmv" path="res://scenes/Shop/candle.gdshader" id="11_j512n"]
 [ext_resource type="Texture2D" uid="uid://cakf6vovei7r" path="res://Textures/Menu/2d_lights_and_shadows_neutral_point_light.bBSkWal0-1827410743.webp" id="13_5difm"]
-[ext_resource type="AudioStream" uid="uid://qlriq5xc5xnr" path="res://music/England_Butthole_Grease.wav" id="8_vrtdt"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1hecs"]
 panorama = ExtResource("2_v0jmt")
@@ -220,7 +219,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 47
 text = "DEBUG ONLY PRESS SPACE TO GET BACK INTO LEVEL"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=168009382]
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1328833550]
 stream = ExtResource("8_vrtdt")
 volume_db = -14.56
 pitch_scale = 0.82
