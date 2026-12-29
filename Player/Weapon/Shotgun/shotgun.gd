@@ -186,6 +186,7 @@ func try_fire() -> bool:
 	_apply_hitscan_3d()
 	fired.emit(ammo_cost)
 	return true
+	
 
 func _apply_hitscan_3d() -> void:
 	if muzzle_ray == null:

@@ -155,6 +155,8 @@ func try_fire() -> bool:
 	_apply_hitscan_3d()
 	fired.emit(ammo_cost)
 	return true
+	
+
 
 #muzzle flash
 func _trigger_muzzle_flash() -> void:

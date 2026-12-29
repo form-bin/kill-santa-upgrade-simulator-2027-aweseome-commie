@@ -137,6 +137,9 @@ func _handle_ground_physics(delta) -> void:
 
 func _physics_process(delta):
 	
+	if Input.is_action_pressed("fire"):
+		print("PLAYER FIRE | wm=", weapon_manager, " has_try=", weapon_manager and weapon_manager.has_method("try_fire"))
+	
 	# lord help me see if firing
 	if Input.is_action_pressed("fire") and weapon_manager:
 		weapon_manager.try_fire()
