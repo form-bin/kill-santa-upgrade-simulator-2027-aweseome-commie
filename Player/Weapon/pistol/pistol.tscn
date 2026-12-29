@@ -1,0 +1,293 @@
+[gd_scene format=3 uid="uid://cqllhywewcc08"]
+
+[ext_resource type="Texture2D" uid="uid://brwd4e2xq2yca" path="res://Textures/LePistol/pistol_firing_animation.png" id="1_b8k3w"]
+[ext_resource type="Script" uid="uid://drui04tqcdiw4" path="res://Player/Weapon/pistol/pistol.gd" id="1_d1bq5"]
+[ext_resource type="Shader" uid="uid://byagh854ln0jl" path="res://Player/Weapon/pistol/chromatticbarrel_fire.gdshader" id="2_fw4l7"]
+[ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="3_4r5t6"]
+[ext_resource type="AudioStream" uid="uid://cisj3gfvcboru" path="res://sfx/gun/freesound_community-explosion-80108.mp3" id="3_d1g88"]
+[ext_resource type="AudioStream" uid="uid://bn158ag4fu7gr" path="res://sfx/gun/beetpro-fart-sound-effect-16-11093.mp3" id="5_sdnu2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdnu2"]
+shader = ExtResource("2_fw4l7")
+shader_parameter/intensity = 0.0
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/aspect_ratio = 0.873
+shader_parameter/barrel_strength = 0.1250000059375
+shader_parameter/falloff_radius = 0.95
+shader_parameter/split_strength = 0.01200000057
+
+[sub_resource type="Gradient" id="Gradient_sdnu2"]
+offsets = PackedFloat32Array(0.003968254, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sj35a"]
+gradient = SubResource("Gradient_sdnu2")
+fill = 1
+fill_from = Vector2(0.517094, 0.51282054)
+fill_to = Vector2(0.7606838, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1bq5"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(0, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbffy"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(0, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1g88"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(0, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5t6"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(64, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdnu2"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(128, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw4l7"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(192, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wuw2"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(256, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj35a"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(320, 400, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtnba"]
+atlas = ExtResource("1_b8k3w")
+region = Rect2(0, 400, 64, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbffy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1bq5")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbffy")
+}],
+"loop": 0,
+"name": &"equip",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1g88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5t6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdnu2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fw4l7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wuw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj35a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtnba")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 20.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpxwo"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(0, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytbka"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd55u"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ket0c"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qq2h"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5r1l"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(0, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmaua"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(40, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t51a"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(120, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e135w"]
+atlas = ExtResource("3_4r5t6")
+region = Rect2(160, 60, 40, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d1g88"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpxwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytbka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd55u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ket0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qq2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5r1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmaua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t51a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e135w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 11.0
+}]
+
+[node name="Pistol" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "tear_rect", "crosshair")]
+script = ExtResource("1_d1bq5")
+fire_rate = 0.1
+ammo = 70
+sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
+muzzle_light = NodePath("Muzzle Flash")
+muzzle_flash_duration = 0.1
+muzzle_light2d = NodePath("Control/CanvasLayer/MuzzleFlash2")
+muzzle_flash_2d_energy = 17.955
+tear_rect = NodePath("Control/ShaderLayer/ShaderRect")
+tear_strength = 5.08
+crosshair = NodePath("Control/CanvasLayer/Crosshair")
+
+[node name="Control" type="Control" parent="." unique_id=1619735114]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShaderLayer" type="CanvasLayer" parent="Control" unique_id=1139883942]
+layer = 6
+
+[node name="ShaderRect" type="ColorRect" parent="Control/ShaderLayer" unique_id=1640137641]
+visible = false
+material = SubResource("ShaderMaterial_sdnu2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Control" unique_id=643642131]
+
+[node name="MuzzleFlash2" type="PointLight2D" parent="Control/CanvasLayer" unique_id=507733827]
+position = Vector2(940, 851)
+color = Color(1, 0.48333335, 0, 1)
+energy = 0.0
+range_layer_max = 1
+texture = SubResource("GradientTexture2D_sj35a")
+texture_scale = 11.8
+
+[node name="Control" type="Control" parent="Control/CanvasLayer" unique_id=772241243]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -176.45502
+offset_right = 20.0
+offset_bottom = -136.45483
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3.585, 3.585)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Control" unique_id=749730114]
+texture_filter = 1
+position = Vector2(0, -12.415)
+scale = Vector2(1.24, 1.24)
+sprite_frames = SubResource("SpriteFrames_pbffy")
+animation = &"fire"
+frame = 6
+frame_progress = 1.0
+
+[node name="Crosshair" type="Control" parent="Control/CanvasLayer" unique_id=213508643]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Crosshair" unique_id=1709421501]
+modulate = Color(1, 1, 1, 0.8509804)
+scale = Vector2(0.93, 0.93)
+sprite_frames = SubResource("SpriteFrames_d1g88")
+autoplay = "default"
+frame_progress = 0.36348242
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1886414852]
+transform = Transform3D(1, 0, 4.371139e-08, 4.371139e-08, 1.9106853e-15, -1, 0, 0.99999994, 1.9106855e-15, 0, -0.21919107, -0.44471234)
+target_position = Vector3(0, -9000, 0)
+collision_mask = 513
+hit_from_inside = true
+debug_shape_custom_color = Color(0, 0.4666667, 1, 1)
+debug_shape_thickness = 5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542536358]
+stream = ExtResource("3_d1g88")
+volume_db = -6.753
+pitch_scale = 1.65
+
+[node name="OutOfAmmo" type="AudioStreamPlayer" parent="." unique_id=260350889]
+stream = ExtResource("5_sdnu2")
+volume_db = 5.995
+pitch_scale = 1.71
+
+[node name="Muzzle Flash" type="OmniLight3D" parent="." unique_id=938790680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2592235)
+light_color = Color(0.9999998, 0.9028147, 0.47849226, 1)
+light_energy = 0.0
+omni_range = 35.635

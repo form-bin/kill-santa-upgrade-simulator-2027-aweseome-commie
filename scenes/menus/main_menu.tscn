@@ -39,7 +39,7 @@ shader_parameter/dither_cell_size = 8.0
 shader_parameter/boil_fps = 8.0
 shader_parameter/boil_amount = 0.4750000225625
 shader_parameter/drift_speed = 0.3450000163875
-shader_parameter/pixel_scale = 2
+shader_parameter/pixel_scale = 1
 shader_parameter/hard_cutoff = true
 
 [node name="Main Menu" type="Node2D" unique_id=2146942036]

@@ -3,7 +3,26 @@
 [sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_j3pel"]
 resource_name = "PitchShift"
 
+[sub_resource type="AudioEffectEQ10" id="AudioEffectEQ10_j3pel"]
+resource_name = "EQ10"
+band_db/31_hz = -24.4
+band_db/62_hz = 2.3
+band_db/125_hz = 4.0
+
+[sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_j3pel"]
+resource_name = "Distortion"
+mode = 1
+
 [resource]
-bus/0/send = &"DeathSound"
 bus/0/effect/0/effect = SubResource("AudioEffectPitchShift_j3pel")
 bus/0/effect/0/enabled = true
+bus/1/name = &"UltraSound"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -3.1173582
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectEQ10_j3pel")
+bus/1/effect/0/enabled = true
+bus/1/effect/1/effect = SubResource("AudioEffectDistortion_j3pel")
+bus/1/effect/1/enabled = true
