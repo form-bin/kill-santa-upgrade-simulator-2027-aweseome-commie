@@ -1,31 +1,50 @@
 extends Control
 
+@export var list: VBoxContainer
+@export var price_label: Label
+@export var money_label: Label
+@export var growth = 1.5
+
+# stat = variable name in globalplayervars, amount = how much each purchase adds
+var upgrades = {
+	"Speed": {"price": 5, "stat": "speed_bonus", "amount": 0.5},
+	"Health": {"price": 3, "stat": "max_health", "amount": 25},
+	"Damage": {"price": 8, "stat": "damage_bonus", "amount": 5},
+	"Time": {"price": 10, "stat": "time_limit", "amount": 5}
+}
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	$VBoxContainer/SpeedButton.pressed.connect(buy_speed)
-	$VBoxContainer/HealthButton.pressed.connect(buy_health)
-	$VBoxContainer/DamageButton.pressed.connect(buy_damage)
-	$VBoxContainer/GoagainButton.pressed.connect(leave)
+	for item in upgrades:
+		var button = list.get_node(item + "Button")
+		button.pressed.connect(buy.bind(item))
+		button.mouse_entered.connect(show_price.bind(item))
+		button.mouse_exited.connect(price_label.set_text.bind(""))
+	list.get_node("GoagainButton").pressed.connect(leave)
+	price_label.text = ""
+	update_money()
 
-func _process(_delta):
-	$VBoxContainer/MoneyLabel.text = "Money: %d" % Globalplayervars.money
+func get_price(item):
+	return ceili(upgrades[item].price * pow(growth, Globalplayervars.levels.get(item, 0)))
 
-func spend(price):
-	if Globalplayervars.money < price:
-		return false
-	Globalplayervars.money -= price
-	return true
-func buy_health():
-	if spend(3):
-		Globalplayervars.max_health += 25
+func show_price(item):
+	price_label.text = "Price: %d" % get_price(item)
 
-func buy_speed():
-	if spend(5):
-		Globalplayervars.speed_bonus += 0.5
+func update_money():
+	money_label.text = "Money: %d" % Globalplayervars.money
 
-func buy_damage():
-	if spend(7):
-		Globalplayervars.damange_bonus += 0.5
+func buy(item):
+	var cost = get_price(item)
+	if Globalplayervars.money < cost:
+		return
+	Globalplayervars.money -= cost
+
+	var stat = upgrades[item].stat
+	Globalplayervars.set(stat, Globalplayervars.get(stat) + upgrades[item].amount)
+	Globalplayervars.levels[item] = Globalplayervars.levels.get(item, 0) + 1
+
+	update_money()
+	show_price(item)
 
 func leave():
 	get_tree().change_scene_to_file("res://scenes/Testmain.tscn")
