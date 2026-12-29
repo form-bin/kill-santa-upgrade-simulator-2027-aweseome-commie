@@ -75,6 +75,11 @@ func _unhandled_input(event):
 			die()
 
 func die():
+	
+	var climbing := get_tree().get_first_node_in_group("climbing_controller")
+	if climbing and climbing.has_method("register_enemy_kill"):
+		climbing.call("register_enemy_kill")
+	
 	var origin = global_position + Vector3.UP * 0.6
 
 	if death_scene:

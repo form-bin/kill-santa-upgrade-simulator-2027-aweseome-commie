@@ -18,17 +18,91 @@
 [ext_resource type="PackedScene" uid="uid://cqllhywewcc08" path="res://Player/Weapon/pistol/pistol.tscn" id="8_5htga"]
 [ext_resource type="Script" uid="uid://cidfxjh6m35rx" path="res://Player/weapon_manager.gd" id="8_gu6f8"]
 [ext_resource type="PackedScene" uid="uid://drymuros46vix" path="res://Player/Weapon/fist/fist.tscn" id="8_p5o4e"]
+[ext_resource type="Texture2D" uid="uid://c2glqvhl6bion" path="res://Textures/sticker/ready.png" id="11_7emwf"]
 [ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/SoundsOther/horror-scream-high-quality.mp3" id="11_apopc"]
+[ext_resource type="Script" uid="uid://dqlgdyaa7w8u3" path="res://Player/weapon_info.gd" id="11_hshwv"]
+[ext_resource type="AudioStream" uid="uid://b01mp5fldrvwq" path="res://sfx/sticker/van_wiese-bing-298405.mp3" id="13_gpjlu"]
 [ext_resource type="PackedScene" uid="uid://nlcyty10odki" path="res://Player/Weapon/Shotgun/Shotgun.tscn" id="15_n471f"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fbesk"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hshwv"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(0, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpjlu"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mwp6"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qemgg"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8viyr"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm0op"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(0, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76lrf"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(40, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efx54"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(80, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_755ss"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(120, 60, 40, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bbimk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hshwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpjlu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mwp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qemgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8viyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm0op")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76lrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efx54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_755ss")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
 script = ExtResource("1_n471f")
 
-[node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker")]
+[node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker") groups=["climbing_controller"]]
 script = ExtResource("2_b1ygp")
 player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
@@ -40,6 +114,7 @@ grapple_body_scene = ExtResource("3_n471f")
 grapple_anchor_texture = ExtResource("4_n471f")
 grapple_marker = NodePath("../Head/Camera3D/WeaponManager/IcePick/Sprite3D")
 grapple_stick_layers = 512
+hud_path = NodePath("../Head/WeaponInfo")
 
 [node name="CameraShake" type="Node" parent="." unique_id=296924795 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_p5o4e")
@@ -80,6 +155,27 @@ mesh = SubResource("CapsuleMesh_fbesk")
 
 [node name="Head" type="Node3D" parent="." unique_id=493001920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, -0.29743552)
+
+[node name="WeaponInfo" type="CanvasLayer" parent="Head" unique_id=1432021070 node_paths=PackedStringArray("ready_icon")]
+script = ExtResource("11_hshwv")
+ready_icon = NodePath("Control/Go")
+
+[node name="Control" type="Control" parent="Head/WeaponInfo" unique_id=1770326138]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2.24, 2.24)
+
+[node name="Go" type="AnimatedSprite2D" parent="Head/WeaponInfo/Control" unique_id=705645863]
+visible = false
+position = Vector2(33.035713, 38.39286)
+sprite_frames = SubResource("SpriteFrames_bbimk")
+frame_progress = 0.7037455
+
+[node name="bing" type="AudioStreamPlayer" parent="Head/WeaponInfo/Control" unique_id=1595426924]
+stream = ExtResource("13_gpjlu")
+volume_db = 17.34
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
 fov = 150.5

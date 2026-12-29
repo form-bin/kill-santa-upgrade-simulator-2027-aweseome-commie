@@ -54,7 +54,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"punch",
-"speed": 14.0
+"speed": 19.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qpxwo"]
@@ -169,6 +169,8 @@ scale = Vector2(1.24, 1.24)
 sprite_frames = SubResource("SpriteFrames_pbffy")
 animation = &"punch"
 autoplay = "default"
+frame = 4
+frame_progress = 1.0
 
 [node name="Crosshair" type="Control" parent="Control/CanvasLayer" unique_id=213508643]
 visible = false

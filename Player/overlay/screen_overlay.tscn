@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bvrw5y7nabafo" path="res://Player/scripts/money_label.gd" id="5_l28me"]
 [ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="5_yqw4i"]
 [ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="7_agjuk"]
+[ext_resource type="Texture2D" uid="uid://bmkbrfx2fdlju" path="res://Textures/penny.png" id="8_a4655"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
 shader = ExtResource("4_gmge8")
@@ -186,5 +187,14 @@ grow_vertical = 2
 sprite_frames = SubResource("SpriteFrames_46npr")
 autoplay = "default"
 frame_progress = 0.88174754
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=988675604]
+modulate = Color(1, 1, 1, 0.20392157)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_a4655")
 
 [connection signal="timeout" from="GameTimer" to="GameTimer" method="_on_timeout"]
