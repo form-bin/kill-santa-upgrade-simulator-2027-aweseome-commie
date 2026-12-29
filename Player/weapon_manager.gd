@@ -45,6 +45,7 @@ func current_weapon() -> Node3D:
 	return weapons[current_index] if not weapons.is_empty() else null
 
 func try_fire() -> bool:
+	print("CLICK")
 	if weapons.is_empty():
 		return false
 	var w := weapons[current_index]

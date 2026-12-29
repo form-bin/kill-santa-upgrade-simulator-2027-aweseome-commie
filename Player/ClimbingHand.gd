@@ -13,15 +13,20 @@ var gripping := false
 var hold_point := Vector3.ZERO
 var hold_normal := Vector3.UP
 var _cd := 0.0
+var _setting_active := false
 
 func _ready() -> void:
 	_sync()
 
 func set_active(enabled: bool) -> void:
+	if _setting_active:
+		return
+	_setting_active = true
 	if not enabled:
 		force_reset()
 	if sprite:
 		sprite.visible = enabled
+	_setting_active = false
 
 func _process(delta: float) -> void:
 	_cd = maxf(0.0, _cd - delta)

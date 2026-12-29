@@ -80,6 +80,8 @@ environment = SubResource("Environment_vje5r")
 
 [node name="wall1" type="StaticBody3D" parent="." unique_id=17292109]
 transform = Transform3D(20.59, 0, 0, 0, 20.59, 0, 0, 0, 20.59, -18.041378, 0, 0)
+collision_layer = 513
+collision_mask = 513
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall1" unique_id=851875112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018798847, 0.35214233)
@@ -91,6 +93,8 @@ mesh = SubResource("BoxMesh_2d3x8")
 
 [node name="wall2" type="StaticBody3D" parent="." unique_id=317031379]
 transform = Transform3D(20.59, 0, 0, 0, 156.67427, 0, 0, 0, 20.59, 16.027435, 0, 0)
+collision_layer = 513
+collision_mask = 513
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall2" unique_id=1501837670 groups=["cimbable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018798847, 0.35214233)
@@ -146,6 +150,8 @@ mesh = SubResource("BoxMesh_2d3x8")
 
 [node name="wall3" type="StaticBody3D" parent="." unique_id=2027099055]
 transform = Transform3D(-1.0600317, 0, 20.562695, 0, 156.67427, 0, -20.562695, 0, -1.0600317, -20.801271, -9.536743e-07, 29.199867)
+collision_layer = 513
+collision_mask = 513
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall3" unique_id=271192440 groups=["cimbable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018798847, 0.35214233)
@@ -157,6 +163,8 @@ mesh = SubResource("BoxMesh_2d3x8")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1974106795]
 transform = Transform3D(69.84, 0, 0, 0, 69.84, 0, 0, 0, 69.84, 0, 0, 0)
+collision_layer = 513
+collision_mask = 513
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1511464176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030059963, 0, -0.0018310639)

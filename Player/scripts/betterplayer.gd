@@ -37,6 +37,8 @@ var wish_dir := Vector3.ZERO
 @onready var move_sound: AudioStreamPlayer = $AudioStreamPlayer
 @onready var health: PlayerHealth = $PlayerHealth
 
+
+
 func get_move_speed() -> float:
 	return sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 

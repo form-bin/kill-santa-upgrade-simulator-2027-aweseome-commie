@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bkvn4kekbntsk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r77u8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6nr15"]
+albedo_color = Color(0.76666665, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jkeuy"]
+material = SubResource("StandardMaterial3D_6nr15")
+
+[node name="GrappleProjectile" type="RigidBody3D" unique_id=1549830139]
+collision_layer = 513
+collision_mask = 513
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1913662242]
+shape = SubResource("SphereShape3D_r77u8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1646552299]
+mesh = SubResource("SphereMesh_jkeuy")

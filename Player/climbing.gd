@@ -2,8 +2,8 @@ extends Node
 
 @export var player: CharacterBody3D
 @export var camera: Camera3D
-@export var left_hand: ClimbingHand
-@export var right_hand: ClimbingHand
+@export var left_hand: Node3D
+@export var right_hand: Node3D
 @export var pull_speed := 6.0
 @export var climb_speed := 4.5
 @export var dual_mult := 1.4
@@ -13,56 +13,122 @@ extends Node
 @export var fling_gravity_mult := 7.2
 @export var fling_gravity_time := 0.45
 
+@export var grapple_body_scene: PackedScene
+@export var grapple_anchor_texture: Texture2D
+@export var grapple_anchor_pixel_size := 0.01
+@export var grapple_marker: Node3D
+@export_flags_3d_physics var grapple_stick_layers := 1
+@export var grapple_throw_speed := 28.0
+@export var grapple_throw_dist := 1.6
+@export var grapple_pull_speed := 28.0
+@export var grapple_pull_accel := 24.0
+@export var grapple_hold_time := 15.0
+
 var active := false
 var _jcd := 0.0
 var _fling_t := 0.0
+var _g_body: RigidBody3D
+var _g_anchor: Sprite3D
+var _g_pt := Vector3.ZERO
+var _g_norm := Vector3.UP
+var _g_t := 0.0
+var _g_locked := false
 
 func set_active(enabled: bool) -> void:
 	active = enabled
+	if not enabled and is_instance_valid(_g_body):
+		_g_body.queue_free()
+		_g_body = null
 	for h in [left_hand, right_hand]:
 		if h: h.set_active(enabled)
 
 func is_climbing() -> bool:
-	return active and player != null and ((left_hand and left_hand.gripping) or (right_hand and right_hand.gripping))
+	if not player: return false
+	if _g_t > 0.0: return true
+	return active and ((left_hand and left_hand.gripping) or (right_hand and right_hand.gripping))
 
 func get_gravity_mult() -> float:
+	if _g_t > 0.0 and _g_locked: return 0.0
 	return fling_gravity_mult if _fling_t > 0.0 else 1.0
+
+func _clear_grapple() -> void:
+	_g_t = 0.0; _g_locked = false
+	for n in [_g_body, _g_anchor]:
+		if is_instance_valid(n): n.queue_free()
+	_g_body = null; _g_anchor = null
+	if grapple_marker: grapple_marker.visible = false
+
+func _on_body_hit(other: Node) -> void:
+	if not is_instance_valid(_g_body) or other == player: return
+	if not (other is CollisionObject3D) or (other.collision_layer & grapple_stick_layers) == 0: return
+	_g_pt = _g_body.global_position
+	_g_norm = -_g_body.linear_velocity.normalized() if _g_body.linear_velocity.length_squared() > 0.01 else Vector3.UP
+	_g_body.queue_free(); _g_body = null
+	_g_t = grapple_hold_time
+	var pos := _g_pt + _g_norm * 0.05
+	if grapple_anchor_texture:
+		var s := Sprite3D.new()
+		s.texture = grapple_anchor_texture
+		s.pixel_size = grapple_anchor_pixel_size
+		s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		get_tree().current_scene.add_child(s)
+		s.global_position = pos
+		_g_anchor = s
+	elif grapple_marker:
+		grapple_marker.global_position = pos; grapple_marker.visible = true
 
 func _physics_process(delta: float) -> void:
 	_fling_t = maxf(0.0, _fling_t - delta)
-	if not active or not player or not camera: return
 	_jcd = maxf(0.0, _jcd - delta)
+	if not player: return
+
+	if active and camera and Input.is_action_just_pressed("g_grapple"):
+		if is_instance_valid(_g_body) or _g_t > 0.0:
+			_clear_grapple()
+		elif grapple_body_scene:
+			var dir := camera.project_ray_normal(get_viewport().get_visible_rect().size * 0.5)
+			_g_body = grapple_body_scene.instantiate() as RigidBody3D
+			_g_body.contact_monitor = true; _g_body.max_contacts_reported = 1
+			_g_body.add_collision_exception_with(player)
+			_g_body.body_entered.connect(_on_body_hit)
+			get_tree().current_scene.add_child(_g_body)
+			_g_body.global_position = player.global_position + Vector3.UP * 1.3 + Vector3(dir.x, 0.0, dir.z).normalized() * grapple_throw_dist
+			_g_body.linear_velocity = dir * grapple_throw_speed + Vector3.UP * 3.0
+
+	if _g_t > 0.0:
+		_g_t = maxf(0.0, _g_t - delta)
+		if _g_t == 0.0: _clear_grapple(); return
+		var anchor := _g_anchor.global_position if is_instance_valid(_g_anchor) else (_g_pt + _g_norm * 0.05)
+		var off := (anchor + _g_norm * 1.1) - (player.global_position + Vector3.UP * 1.1)
+		_g_locked = off.length() <= 1.25
+		var target := Vector3.ZERO if _g_locked else off.normalized() * minf(grapple_pull_speed * 1.6, grapple_pull_speed + off.length() * 1.4)
+		player.velocity = player.velocity.lerp(target, minf(1.0, delta * grapple_pull_accel))
+		return
+
+	if not active or not camera: return
 
 	if is_climbing() and _jcd <= 0.0 and Input.is_action_just_pressed("jump"):
-		var norm := Vector3.ZERO
-		var n := 0
+		var norm := Vector3.ZERO; var n := 0
 		for h in [left_hand, right_hand]:
 			if h and h.gripping:
-				norm += h.hold_normal
-				n += 1
-				h.force_reset()
+				norm += h.hold_normal; n += 1
+				if h.has_method("force_reset"): h.force_reset()
 		norm = norm.normalized() if norm.length_squared() > 0.0001 else -camera.global_transform.basis.z
-		_jcd = jump_cd
-		_fling_t = fling_gravity_time
+		_jcd = jump_cd; _fling_t = fling_gravity_time
 		player.velocity = Vector3(norm.x * fling_back, fling_up * (dual_mult if n == 2 else 1.0), norm.z * fling_back)
 		return
 
 	for a in [["climb_left", left_hand], ["climb_right", right_hand]]:
-		var h: ClimbingHand = a[1]
+		var h = a[1]
 		if not h or _jcd > 0.0: continue
 		if Input.is_action_just_released(a[0]): h.release()
 		elif not h.gripping and Input.is_action_pressed(a[0]): h.try_grab(camera, player.get_rid())
-
 	if not is_climbing(): return
 
-	var pt := Vector3.ZERO
-	var norm := Vector3.ZERO
-	var n := 0
+	var pt := Vector3.ZERO; var norm := Vector3.ZERO; var n := 0
 	for h in [left_hand, right_hand]:
 		if h and h.gripping:
-			pt += h.hold_point + h.hold_normal * 0.15
-			norm += h.hold_normal
-			n += 1
+			pt += h.hold_point + h.hold_normal * 0.15; norm += h.hold_normal; n += 1
 	pt /= n
 	norm = norm.normalized() if norm.length_squared() > 0.0001 else Vector3.UP
 
@@ -72,6 +138,4 @@ func _physics_process(delta: float) -> void:
 	var vel := (pt - (player.global_position + Vector3.UP * 1.1)) * pull_speed * mult + Vector3(right.x * move.x * climb_speed, move.y * climb_speed * mult, right.z * move.x * climb_speed)
 	var into := vel.dot(-norm)
 	if into > 0.0 and player.is_on_wall(): vel += norm * into
-
 	player.velocity = player.velocity.lerp(vel, delta * 12.0)
-	player.move_and_slide()
