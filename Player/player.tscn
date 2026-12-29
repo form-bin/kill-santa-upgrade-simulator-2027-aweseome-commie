@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2fymvus0bmw2"]
 
-[ext_resource type="Script" path="res://Player/betterplayer.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_n471f"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://n3u7lxc7hbi4" path="res://Player/climbing.gd" id="2_b1ygp"]
 [ext_resource type="Script" uid="uid://bjqmyne4jloh8" path="res://Player/scripts/camera_shake.gd" id="2_p5o4e"]
@@ -26,7 +26,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fbesk"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
-script = ExtResource("1_l8h54")
+script = ExtResource("1_n471f")
 
 [node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker")]
 script = ExtResource("2_b1ygp")
@@ -138,3 +138,4 @@ stream = ExtResource("11_apopc")
 pitch_scale = 0.69
 
 [connection signal="damaged" from="PlayerHealth" to="." method="_on_player_health_damaged"]
+[connection signal="died" from="PlayerHealth" to="Death" method="_on_player_health_died"]

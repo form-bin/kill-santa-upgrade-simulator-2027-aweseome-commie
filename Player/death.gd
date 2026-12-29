@@ -8,7 +8,7 @@ extends Node
 
 @onready var player := get_parent() as CharacterBody3D
 @onready var camera: Camera3D = $"../Head/Camera3D"
-@onready var health: PlayerHealth = $"../PlayerHealth"
+@onready var health := $"../PlayerHealth"
 
 var pitch: AudioEffectPitchShift
 var _bus_idx := -1
