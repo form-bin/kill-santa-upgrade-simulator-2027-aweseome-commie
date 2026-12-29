@@ -11,7 +11,10 @@
 [ext_resource type="AudioStream" uid="uid://crtvrbp72jt2s" path="res://sfx/SoundsOther/humordome-boing-boing-bounce-454474.mp3" id="4_gwnis"]
 [ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/SoundsOther/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://x5lpiomkmbr3" path="res://scenes/Shop/shop.tscn" id="5_x3vf3"]
-[ext_resource type="PackedScene" uid="uid://cqllhywewcc08" path="res://Player/Weapon/pistol.tscn" id="8_5htga"]
+[ext_resource type="PackedScene" uid="uid://o3winx2o5yjl" path="res://Gore/redmist.tscn" id="7_lfmf2"]
+[ext_resource type="PackedScene" uid="uid://cqllhywewcc08" path="res://Player/Weapon/pistol/pistol.tscn" id="8_5htga"]
+[ext_resource type="Script" uid="uid://cidfxjh6m35rx" path="res://Player/weapon_manager.gd" id="8_gu6f8"]
+[ext_resource type="PackedScene" uid="uid://drymuros46vix" path="res://Player/Weapon/fist/fist.tscn" id="8_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/SoundsOther/horror-scream-high-quality.mp3" id="11_apopc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
@@ -34,6 +37,7 @@ script = ExtResource("2_fhl08")
 script = ExtResource("3_od3ui")
 deer_scene = ExtResource("4_00tjw")
 next_scene = ExtResource("5_x3vf3")
+mist_scene = ExtResource("7_lfmf2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Death" unique_id=1526818441]
 layer = -1
@@ -62,9 +66,14 @@ mesh = SubResource("CapsuleMesh_fbesk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, -0.29743552)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
-fov = 132.7
+fov = 150.5
 
-[node name="Pistol" parent="Head/Camera3D" unique_id=1098244461 instance=ExtResource("8_5htga")]
+[node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=591810196]
+script = ExtResource("8_gu6f8")
+
+[node name="fist" parent="Head/Camera3D/WeaponManager" unique_id=1098244461 instance=ExtResource("8_p5o4e")]
+
+[node name="Pistol" parent="Head/Camera3D/WeaponManager" unique_id=971479962 instance=ExtResource("8_5htga")]
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
 follow_viewport_enabled = false

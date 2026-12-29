@@ -1,3 +1,3 @@
 extends Node
 
-var money = 9999999999
+var money = 12

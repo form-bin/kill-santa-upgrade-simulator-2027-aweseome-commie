@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://x5lpiomkmbr3"]
 
+[ext_resource type="Script" uid="uid://cwgdep55wjibo" path="res://scenes/Shop/shop.gd" id="1_35ukv"]
 [ext_resource type="Texture2D" uid="uid://dbaeswv81pes2" path="res://Textures/Krampus SHop/kramp.png" id="1_eetfh"]
 [ext_resource type="Texture2D" uid="uid://b73vg2aqesk7p" path="res://Textures/Krampus SHop/Elements_11-128x128.png" id="2_1g71r"]
 [ext_resource type="Texture2D" uid="uid://m4fs4aj7tvlm" path="res://Textures/Krampus SHop/charlvera-polar-lights-7016852.jpg" id="2_v0jmt"]
@@ -46,6 +47,7 @@ shader_parameter/pixel_scale = 2
 shader_parameter/hard_cutoff = true
 
 [node name="Shop" type="Node3D" unique_id=181151276]
+script = ExtResource("1_35ukv")
 
 [node name="ShopUI" type="Control" parent="." unique_id=2022300649]
 layout_mode = 3
@@ -117,6 +119,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=854268580]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -202.0
+offset_top = -11.5
+offset_right = 202.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 47
+text = "DEBUG ONLY PRESS SPACE TO GET BACK INTO LEVEL"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=168009382]
 stream = ExtResource("8_vrtdt")

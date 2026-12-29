@@ -17,7 +17,7 @@ var headbob_time := 0.0
 @export var ground_friction := 10.0
 
 #weapons lord help me
-@onready var pistol := $Head/Camera3D/Pistol
+@onready var weapon_manager: WeaponManager = $Head/Camera3D/WeaponManager
 @onready var camera_shake: CameraShake = $CameraShake
 
 
@@ -42,11 +42,11 @@ func get_move_speed() -> float:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#camera shake
-	if pistol and not pistol.fired.is_connected(_on_weapon_fired):
-		pistol.fired.connect(_on_weapon_fired)
+	if weapon_manager and not weapon_manager.weapon_fired.is_connected(_on_weapon_fired):
+		weapon_manager.weapon_fired.connect(_on_weapon_fired)
 
 func _on_weapon_fired(_ammo_used:int) -> void:
-	camera_shake.add_trauma(4.0)
+	camera_shake.add_trauma(5.0)
 	print("shake")
 
 func _on_player_health_damaged(amount: float) -> void:
@@ -127,8 +127,8 @@ func _handle_ground_physics(delta) -> void:
 func _physics_process(delta):
 	
 	# lord help me see if firing
-	if Input.is_action_pressed("fire") and pistol:
-		pistol.try_fire()
+	if Input.is_action_pressed("fire") and weapon_manager:
+		weapon_manager.try_fire()
 		#print()
 	
 	

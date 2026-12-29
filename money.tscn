@@ -149,6 +149,7 @@ script = ExtResource("1_rx0qk")
 shape = SubResource("SphereShape3D_0drm2")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=115882611]
+modulate = Color(1, 1, 1, 0.2627451)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_eugb2")
 autoplay = "default"

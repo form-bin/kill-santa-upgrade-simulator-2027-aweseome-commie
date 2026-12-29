@@ -5,6 +5,7 @@ extends Node
 @export var velocity_multiplier := 1.0
 @export var audio_bus := "Master"
 @export var min_pitch_scale := 0.08
+@export var mist_scene: PackedScene
 
 @onready var player := get_parent() as CharacterBody3D
 @onready var camera: Camera3D = $"../Head/Camera3D"
@@ -39,6 +40,21 @@ func _on_died() -> void:
 	label.text = "!!!!!!!!!!!!\n!!\nDIED!!!!\n!!!!!"
 
 	$"../DeathSound".play()
+	
+	$"../CameraShake".add_trauma(5.0)
+	
+	var mist = mist_scene.instantiate()
+	get_parent().add_child(mist)
+	#mist.global_position = global_position
+	
+
+
+	#remove hud
+	#FIX THIS PISTOL/WEAPON HELP ME
+	#$"../Head/Camera3D/Pistol/Control/CanvasLayer".visible = false
+	$"../Head/screenOverlay/MoneyLabel".visible = false
+	$"../Head/Camera3D/WeaponManager/fist/Control/CanvasLayer".visible = false
+	$"../Head/Camera3D/WeaponManager/Pistol/Control/CanvasLayer".visible = false
 
 	if pitch != null:
 		pitch.pitch_scale = 1.0

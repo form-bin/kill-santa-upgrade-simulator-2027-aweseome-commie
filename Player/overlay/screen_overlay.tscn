@@ -110,6 +110,7 @@ animations = [{
 follow_viewport_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940604940]
+layer = 9
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1308302716]

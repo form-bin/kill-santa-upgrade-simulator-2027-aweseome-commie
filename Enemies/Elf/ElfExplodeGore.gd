@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var INTENSITY:float = 60.0;
+@export var INTENSITY:float = 9.0;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,7 +15,7 @@ func _explode() -> void:
 		pieces.apply_impulse( pieces.get_child(0).position *INTENSITY, self.global_position );
 	
 	
-	await get_tree().create_timer(15).timeout;
+	await get_tree().create_timer(10).timeout;
 	queue_free();
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

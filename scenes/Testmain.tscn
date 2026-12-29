@@ -2,6 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://dxtgyanowecus" path="res://music/PrototypeSho.wav" id="1_0drm2"]
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="1_fiwlm"]
+[ext_resource type="Script" uid="uid://b7vj2og7l6v1i" path="res://scenes/testmain.gd" id="1_ny4h2"]
 [ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
@@ -23,12 +24,6 @@ shader_parameter/drift_speed = 0.5250000249375
 shader_parameter/pixel_scale = 2
 shader_parameter/hard_cutoff = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_yd758"]
-size = Vector3(1, 0.057128906, 0.23382568)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2d3x8"]
-size = Vector3(0.9848938, 0.050048828, 0.22546972)
-
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_y5ahm"]
 panorama = ExtResource("2_iqgn3")
 
@@ -39,6 +34,13 @@ sky_material = SubResource("PanoramaSkyMaterial_y5ahm")
 background_mode = 2
 sky = SubResource("Sky_vtle1")
 ambient_light_source = 3
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yd758"]
+size = Vector3(1, 0.057128906, 0.23382568)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2d3x8"]
+size = Vector3(0.9848938, 0.050048828, 0.22546972)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2xnvh"]
 size = Vector3(4.8717957, 0.025, 4.8532715)
@@ -49,6 +51,7 @@ albedo_texture = ExtResource("2_iqgn3")
 [sub_resource type="PlaneMesh" id="PlaneMesh_2xnvh"]
 
 [node name="Node3D" type="Node3D" unique_id=1585822529]
+script = ExtResource("1_ny4h2")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1802509824]
 stream = ExtResource("1_0drm2")
@@ -57,17 +60,24 @@ pitch_scale = 1.26
 autoplay = true
 
 [node name="VisualOverlay" type="CanvasLayer" parent="." unique_id=1026191393]
-layer = 2
+layer = 10
 
 [node name="ColorRect" type="ColorRect" parent="VisualOverlay" unique_id=1929388654]
 material = SubResource("ShaderMaterial_y5ahm")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -9.0
+offset_right = 11.0
+offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=601259485]
+environment = SubResource("Environment_vje5r")
 
 [node name="wall1" type="StaticBody3D" parent="." unique_id=17292109]
 transform = Transform3D(20.59, 0, 0, 0, 20.59, 0, 0, 0, 20.59, -18.041378, 0, 0)
@@ -80,9 +90,6 @@ shape = SubResource("BoxShape3D_yd758")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0075530997, 0.020629864, 0.34953958)
 mesh = SubResource("BoxMesh_2d3x8")
 
-[node name="WorldEnvironment2" type="WorldEnvironment" parent="wall1/MeshInstance3D" unique_id=601259485]
-environment = SubResource("Environment_vje5r")
-
 [node name="wall2" type="StaticBody3D" parent="." unique_id=317031379]
 transform = Transform3D(20.59, 0, 0, 0, 156.67427, 0, 0, 0, 20.59, 16.027435, 0, 0)
 
@@ -93,9 +100,6 @@ shape = SubResource("BoxShape3D_yd758")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="wall2" unique_id=1984915318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0075530997, 0.020629864, 0.34953958)
 mesh = SubResource("BoxMesh_2d3x8")
-
-[node name="WorldEnvironment2" type="WorldEnvironment" parent="wall2/MeshInstance3D" unique_id=146583227]
-environment = SubResource("Environment_vje5r")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1974106795]
 transform = Transform3D(20.59, 0, 0, 0, 20.59, 0, 0, 0, 20.59, 0, 0, 0)
@@ -108,9 +112,6 @@ shape = SubResource("BoxShape3D_2xnvh")
 transform = Transform3D(2.4480581, 0, 0, 0, 1.0145427, 0, 0, 0, 2.437573, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_fbesk")
 mesh = SubResource("PlaneMesh_2xnvh")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="StaticBody3D/MeshInstance3D" unique_id=1538761564]
-environment = SubResource("Environment_vje5r")
 
 [node name="Player" parent="." unique_id=1368745877 instance=ExtResource("3_yd758")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5494535, 25.018913)
@@ -157,9 +158,6 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 7.
 
 [node name="Elf2" parent="Elves" unique_id=1527266925 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 12.847395, 1.1920929e-07, -7.4114714)
-
-[node name="Elf3" parent="Elves" unique_id=431618353 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="Elf4" parent="Elves" unique_id=1698190176 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 10.059368, 0, -15.102093)
@@ -231,9 +229,6 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 20
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 26.45074, 1.1920929e-07, -11.149546)
 speed = 10.0
 sight_range = 34.55
-
-[node name="Elf27" parent="Elves" unique_id=1344837722 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 13.603348, 0, -3.7380729)
 
 [node name="Elf28" parent="Elves" unique_id=88051585 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 23.662716, 0, -18.840166)
