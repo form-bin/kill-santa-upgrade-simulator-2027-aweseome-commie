@@ -1,4 +1,4 @@
 extends Label
 
 func _process(_delta):
-	text = "%d" % Globalplayervars.money
+	text = "MONEY: %d" % Globalplayervars.money
