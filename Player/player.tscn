@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://b2fymvus0bmw2"]
 
-[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_n471f"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://n3u7lxc7hbi4" path="res://Player/climbing.gd" id="2_b1ygp"]
-[ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/scripts/PlayerHealth.gd" id="2_fhl08"]
 [ext_resource type="Script" uid="uid://bjqmyne4jloh8" path="res://Player/scripts/camera_shake.gd" id="2_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/SoundsOther/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://bkvn4kekbntsk" path="res://Player/Weapon/IcePick/grapple_projectile.tscn" id="3_n471f"]
@@ -15,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://ii37af70ky4s" path="res://Textures/Logo2.png" id="4_n471f"]
 [ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/SoundsOther/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://x5lpiomkmbr3" path="res://scenes/Shop/shop.tscn" id="5_x3vf3"]
+[ext_resource type="Script" uid="uid://oha7yaul1yav" path="res://Player/player_health.gd" id="6_n471f"]
 [ext_resource type="PackedScene" uid="uid://cqllhywewcc08" path="res://Player/Weapon/pistol/pistol.tscn" id="8_5htga"]
 [ext_resource type="Script" uid="uid://cidfxjh6m35rx" path="res://Player/weapon_manager.gd" id="8_gu6f8"]
 [ext_resource type="PackedScene" uid="uid://drymuros46vix" path="res://Player/Weapon/fist/fist.tscn" id="8_p5o4e"]
@@ -26,7 +26,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fbesk"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
-script = ExtResource("1_l8h54")
+script = ExtResource("1_n471f")
 
 [node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker")]
 script = ExtResource("2_b1ygp")
@@ -48,7 +48,7 @@ shake_decay = 3.025
 max_roll_deg = 5.1
 
 [node name="PlayerHealth" type="Node" parent="." unique_id=57063219]
-script = ExtResource("2_fhl08")
+script = ExtResource("6_n471f")
 
 [node name="Death" type="Node" parent="." unique_id=13310613 groups=["death"]]
 script = ExtResource("3_od3ui")
