@@ -96,7 +96,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 9.0
 }]
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
@@ -168,10 +168,11 @@ offset_bottom = 40.0
 scale = Vector2(2.24, 2.24)
 
 [node name="Go" type="AnimatedSprite2D" parent="Head/WeaponInfo/Control" unique_id=705645863]
-visible = false
-position = Vector2(33.035713, 38.39286)
+position = Vector2(45.535713, 54.46429)
+scale = Vector2(1.235, 1.235)
 sprite_frames = SubResource("SpriteFrames_bbimk")
-frame_progress = 0.7037455
+autoplay = "default"
+frame_progress = 0.70247096
 
 [node name="bing" type="AudioStreamPlayer" parent="Head/WeaponInfo/Control" unique_id=1595426924]
 stream = ExtResource("13_gpjlu")

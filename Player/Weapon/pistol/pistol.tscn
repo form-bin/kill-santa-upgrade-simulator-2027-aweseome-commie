@@ -262,7 +262,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Crosshair" unique_id=1709421501]
-modulate = Color(1, 1, 1, 0.8509804)
+modulate = Color(1, 1, 1, 0.6784314)
 scale = Vector2(0.93, 0.93)
 sprite_frames = SubResource("SpriteFrames_d1g88")
 autoplay = "default"

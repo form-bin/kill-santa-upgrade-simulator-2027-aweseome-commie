@@ -13,6 +13,7 @@ extends Node
 @export var fling_gravity_mult := 7.2
 @export var fling_gravity_time := 0.45
 
+# grapple rig stuff
 @export var grapple_body_scene: PackedScene
 @export var grapple_anchor_texture: Texture2D
 @export var grapple_anchor_pixel_size := 0.01
@@ -31,7 +32,9 @@ signal grapple_charge_changed(kills: int, required: int, can_throw: bool)
 var grapple_kills := 0
 var can_throw_grapple := false
 
+# runtime state, try not to touch unless yo debugging weirdness
 var active := false
+var _h_prev := false # edge detector so H acts like just-pressed even when swapped off icepick
 var _jcd := 0.0; var _fling_t := 0.0
 var _g_body: RigidBody3D; var _g_anchor: Sprite3D
 var _g_pt := Vector3.ZERO; var _g_norm := Vector3.UP
@@ -39,20 +42,23 @@ var _g_t := 0.0; var _g_locked := false
 
 func set_active(enabled: bool) -> void:
 	active = enabled
-	if not enabled and is_instance_valid(_g_body): _g_body.queue_free(); _g_body = null
+	# 
 	for h in [left_hand, right_hand]:
 		if h: h.set_active(enabled)
 
 func is_climbing() -> bool:
 	if not player: return false
+	# anchored grapple counts as climbing too so gravity/pull stays consistent
 	if _g_t > 0.0: return true
 	return active and ((left_hand and left_hand.gripping) or (right_hand and right_hand.gripping))
 
 func get_gravity_mult() -> float:
+	# float once you actually reach the anchor
 	if _g_t > 0.0 and _g_locked: return 0.0
 	return fling_gravity_mult if _fling_t > 0.0 else 1.0
 
 func _clear_grapple() -> void:
+	# wipe both the flying rock and whatever sprite/marker marks the hit
 	_g_t = 0.0; _g_locked = false
 	for n in [_g_body, _g_anchor]:
 		if is_instance_valid(n): n.queue_free()
@@ -60,6 +66,7 @@ func _clear_grapple() -> void:
 	if grapple_marker: grapple_marker.visible = false
 
 func _ready() -> void:
+	# push initial state so the hud isn't lying on frame 1
 	_emit_grapple_state()
 	var hud := get_node_or_null(hud_path) if hud_path != NodePath() else null
 	if hud and hud.has_method("bind_grapple_source"): hud.call("bind_grapple_source", self)
@@ -81,13 +88,16 @@ func _emit_grapple_state() -> void:
 #code friggin sucks claude make me a game
 
 func _on_body_hit(other: Node) -> void:
+	# ignore self or random non-stick layers
 	if not is_instance_valid(_g_body) or other == player: return
 	if not (other is CollisionObject3D) or (other.collision_layer & grapple_stick_layers) == 0: return
 	_g_pt = _g_body.global_position
+	# fake a surface normal from reverse velocity if it barely moved
 	_g_norm = -_g_body.linear_velocity.normalized() if _g_body.linear_velocity.length_squared() > 0.01 else Vector3.UP
 	_g_body.queue_free(); _g_body = null; _g_t = grapple_hold_time
 	var pos := _g_pt + _g_norm * 0.05
 	if grapple_anchor_texture:
+		# billboarded sprite anchor because it's easy to spot in 3d
 		var s := Sprite3D.new()
 		s.texture = grapple_anchor_texture; s.pixel_size = grapple_anchor_pixel_size
 		s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -96,6 +106,7 @@ func _on_body_hit(other: Node) -> void:
 		grapple_marker.global_position = pos; grapple_marker.visible = true
 
 func _throw_grapple() -> void:
+	# yeet the rigidbody from camera center and spend the 5-kill charge
 	var dir := camera.project_ray_normal(get_viewport().get_visible_rect().size * 0.5)
 	_g_body = grapple_body_scene.instantiate() as RigidBody3D
 	_g_body.contact_monitor = true; _g_body.max_contacts_reported = 1
@@ -106,13 +117,19 @@ func _throw_grapple() -> void:
 	can_throw_grapple = false; grapple_kills = 0; _emit_grapple_state()
 
 func _physics_process(delta: float) -> void:
+	# tick timers even while swapped off the climbing weapon
 	_fling_t = maxf(0.0, _fling_t - delta); _jcd = maxf(0.0, _jcd - delta)
 	if not player: return
 
-	if active and camera and Input.is_action_just_pressed("g_grapple"):
+	# allow grapple toggle/throw from g_grapple OR raw H even when switched to another gun
+	var h_down := Input.is_key_pressed(KEY_H)
+	var h_just := h_down and not _h_prev
+	_h_prev = h_down
+	if camera and (Input.is_action_just_pressed("g_grapple") or h_just):
 		if is_instance_valid(_g_body) or _g_t > 0.0: _clear_grapple()
 		elif grapple_body_scene and can_throw_grapple: _throw_grapple()
 
+	# keep reeling the player in even if they swapped weapons mid-flight
 	if _g_t > 0.0:
 		_g_t = maxf(0.0, _g_t - delta)
 		if _g_t == 0.0: _clear_grapple(); return
@@ -122,8 +139,10 @@ func _physics_process(delta: float) -> void:
 		var target := Vector3.ZERO if _g_locked else off.normalized() * minf(grapple_pull_speed * 1.6, grapple_pull_speed + off.length() * 1.4)
 		player.velocity = player.velocity.lerp(target, minf(1.0, delta * grapple_pull_accel)); return
 
+	# everything below needs the climbing setup actually active
 	if not active or not camera: return
 	if is_climbing() and _jcd <= 0.0 and Input.is_action_just_pressed("jump"):
+		# drop both hands and launch off the wall
 		var norm := Vector3.ZERO; var n := 0
 		for h in [left_hand, right_hand]:
 			if h and h.gripping: norm += h.hold_normal; n += 1; if h.has_method("force_reset"): h.force_reset()
@@ -131,6 +150,7 @@ func _physics_process(delta: float) -> void:
 		_jcd = jump_cd; _fling_t = fling_gravity_time
 		player.velocity = Vector3(norm.x * fling_back, fling_up * (dual_mult if n == 2 else 1.0), norm.z * fling_back); return
 
+	# poll left/right hand inputs
 	for a in [["climb_left", left_hand], ["climb_right", right_hand]]:
 		var h = a[1]
 		if not h or _jcd > 0.0: continue
@@ -138,6 +158,7 @@ func _physics_process(delta: float) -> void:
 		elif not h.gripping and Input.is_action_pressed(a[0]): h.try_grab(camera, player.get_rid())
 	if not is_climbing(): return
 
+	# average held points/normals and cancel velocity pushing straight into the wall
 	var pt := Vector3.ZERO; var norm := Vector3.ZERO; var n := 0
 	for h in [left_hand, right_hand]:
 		if h and h.gripping: pt += h.hold_point + h.hold_normal * 0.15; norm += h.hold_normal; n += 1
