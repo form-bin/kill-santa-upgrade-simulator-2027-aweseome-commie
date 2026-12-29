@@ -1,4 +1,4 @@
 [gd_scene format=3 uid="uid://dsysgvhynwisy"]
 
 [node name="BloodSplatter" type="Decal" unique_id=1529235825]
-modulate = Color(10.133781, 0, 0, 1)
+modulate = Color(12.316166, 0, 0, 0.57254905)

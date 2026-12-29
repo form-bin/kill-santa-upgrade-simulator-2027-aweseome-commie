@@ -269,7 +269,7 @@ autoplay = "default"
 frame_progress = 0.36348242
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1886414852]
-transform = Transform3D(1, 0, 4.371139e-08, 4.371139e-08, 1.9106853e-15, -1, 0, 0.99999994, 1.9106855e-15, 0, -0.21919107, -0.9711115)
+transform = Transform3D(1, 0, 4.371139e-08, 4.371139e-08, 1.9106853e-15, -1, 0, 0.99999994, 1.9106855e-15, 0, -0.21919107, -0.44471234)
 target_position = Vector3(0, -9000, 0)
 collision_mask = 513
 hit_from_inside = true

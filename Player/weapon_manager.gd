@@ -2,16 +2,17 @@ class_name WeaponManager
 extends Node3D
 
 signal weapon_fired(ammo_used: int)
+signal weapon_changed(weapon: Node3D)
 
 var weapons: Array[Node3D] = []
 var current_index := 0
 
 func _ready() -> void:
-	for child in get_children():
-		if child is Node3D:
-			weapons.append(child)
-			if child.has_signal("fired"):
-				child.fired.connect(weapon_fired.emit)
+	for c in get_children():
+		if c is Node3D:
+			weapons.append(c)
+			if c.has_signal("fired"):
+				c.fired.connect(weapon_fired.emit)
 	if not weapons.is_empty():
 		equip(0)
 
@@ -32,16 +33,16 @@ func equip(index: int) -> void:
 	current_index = index
 	for i in range(weapons.size()):
 		var w := weapons[i]
-		if i == index:
-			if w.has_method("equip"):
-				w.equip()
-			else:
-				w.visible = true
-		else:
-			if w.has_method("unequip"):
-				w.unequip()
-			else:
-				w.visible = false
+		var active := i == index
+		w.visible = active
+		if active and w.has_method("equip"):
+			w.equip()
+		elif not active and w.has_method("unequip"):
+			w.unequip()
+	weapon_changed.emit(weapons[current_index])
+
+func current_weapon() -> Node3D:
+	return weapons[current_index] if not weapons.is_empty() else null
 
 func try_fire() -> bool:
 	if weapons.is_empty():
