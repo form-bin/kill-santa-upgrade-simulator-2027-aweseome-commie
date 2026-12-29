@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
+[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/betterplayer.gd" id="6_ny4h2"]
 [ext_resource type="PackedScene" uid="uid://bgptt4ltqabkf" path="res://scenes/pause_menu.tscn" id="7_2d3x8"]
 [ext_resource type="Script" uid="uid://bqh07k2mik8mb" path="res://scenes/fpscount.gd" id="8_0drm2"]
 
@@ -177,6 +178,7 @@ mesh = SubResource("PlaneMesh_2xnvh")
 
 [node name="Player" parent="." unique_id=1368745877 instance=ExtResource("3_yd758")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5494535, 25.018913)
+script = ExtResource("6_ny4h2")
 
 [node name="Spike" parent="." unique_id=1290438072 instance=ExtResource("7_2d3x8")]
 offset = Vector2(37.181473, 5.0123)
