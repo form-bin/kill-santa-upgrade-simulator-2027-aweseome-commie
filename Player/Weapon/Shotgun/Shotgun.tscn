@@ -19,6 +19,7 @@ shader_parameter/crush = 0.0
 shader_parameter/min_blocks = 12.0
 shader_parameter/color_steps = 5.0
 shader_parameter/jitter = 0.02
+shader_parameter/grid_edge_flash = 0.35
 
 [sub_resource type="Gradient" id="Gradient_sdnu2"]
 offsets = PackedFloat32Array(0.003968254, 1)
@@ -182,7 +183,7 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="Shotgun" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "solar_rect", "crush_rect", "crosshair")]
+[node name="NuclearFun" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "solar_rect", "crush_rect", "crosshair")]
 script = ExtResource("1_qkcqc")
 pellets = 56
 spread = 0.15
