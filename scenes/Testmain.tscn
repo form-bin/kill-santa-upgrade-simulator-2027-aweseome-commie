@@ -566,3 +566,6 @@ transform = Transform3D(0.61570936, 0, 0.7879725, 0, 0.99999917, 0, -0.7879725, 
 
 [node name="Elf128" parent="Elves" unique_id=1562063290 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.61570936, 0, 0.7879725, 0, 0.99999917, 0, -0.7879725, 0, 0.61570936, 29.320011, 1.1920929e-07, -45.22517)
+
+[node name="Elf129" parent="Elves" unique_id=1204989020 instance=ExtResource("4_2d3x8")]
+transform = Transform3D(0.61570936, 0, 0.7879725, 0, 0.99999917, 0, -0.7879725, 0, 0.61570936, 29.320011, 1.1920929e-07, -45.22517)
