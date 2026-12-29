@@ -150,6 +150,7 @@ func try_fire() -> bool:
 	_play_anim(["fire"])
 	if has_node("AudioStreamPlayer"):
 		$AudioStreamPlayer.play()
+		
 
 	_apply_hitscan_3d()
 	fired.emit(ammo_cost)

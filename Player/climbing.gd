@@ -36,20 +36,14 @@ var _g_locked := false
 
 func set_active(enabled: bool) -> void:
 	active = enabled
-	if not enabled and is_instance_valid(_g_body):
-		_g_body.queue_free()
-		_g_body = null
 	for h in [left_hand, right_hand]:
 		if h: h.set_active(enabled)
 
 func is_climbing() -> bool:
-	if not player: return false
-	if _g_t > 0.0: return true
-	return active and ((left_hand and left_hand.gripping) or (right_hand and right_hand.gripping))
+	return player != null and (_g_t > 0.0 or (active and ((left_hand and left_hand.gripping) or (right_hand and right_hand.gripping))))
 
 func get_gravity_mult() -> float:
-	if _g_t > 0.0 and _g_locked: return 0.0
-	return fling_gravity_mult if _fling_t > 0.0 else 1.0
+	return 0.0 if (_g_t > 0.0 and _g_locked) else (fling_gravity_mult if _fling_t > 0.0 else 1.0)
 
 func _clear_grapple() -> void:
 	_g_t = 0.0; _g_locked = false
@@ -68,29 +62,23 @@ func _on_body_hit(other: Node) -> void:
 	var pos := _g_pt + _g_norm * 0.05
 	if grapple_anchor_texture:
 		var s := Sprite3D.new()
-		s.texture = grapple_anchor_texture
-		s.pixel_size = grapple_anchor_pixel_size
-		s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		get_tree().current_scene.add_child(s)
-		s.global_position = pos
-		_g_anchor = s
+		s.texture = grapple_anchor_texture; s.pixel_size = grapple_anchor_pixel_size; s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		get_tree().current_scene.add_child(s); s.global_position = pos; _g_anchor = s
 	elif grapple_marker:
 		grapple_marker.global_position = pos; grapple_marker.visible = true
 
 func _physics_process(delta: float) -> void:
-	_fling_t = maxf(0.0, _fling_t - delta)
-	_jcd = maxf(0.0, _jcd - delta)
+	_fling_t = maxf(0.0, _fling_t - delta); _jcd = maxf(0.0, _jcd - delta)
 	if not player: return
 
-	if active and camera and Input.is_action_just_pressed("g_grapple"):
-		if is_instance_valid(_g_body) or _g_t > 0.0:
-			_clear_grapple()
-		elif grapple_body_scene:
+	if Input.is_action_just_pressed("g_grapple"):
+		if is_instance_valid(_g_body) or _g_t > 0.0 or is_instance_valid(_g_anchor):
+			_clear_grapple(); return
+		if active and camera and grapple_body_scene:
 			var dir := camera.project_ray_normal(get_viewport().get_visible_rect().size * 0.5)
 			_g_body = grapple_body_scene.instantiate() as RigidBody3D
 			_g_body.contact_monitor = true; _g_body.max_contacts_reported = 1
-			_g_body.add_collision_exception_with(player)
-			_g_body.body_entered.connect(_on_body_hit)
+			_g_body.add_collision_exception_with(player); _g_body.body_entered.connect(_on_body_hit)
 			get_tree().current_scene.add_child(_g_body)
 			_g_body.global_position = player.global_position + Vector3.UP * 1.3 + Vector3(dir.x, 0.0, dir.z).normalized() * grapple_throw_dist
 			_g_body.linear_velocity = dir * grapple_throw_speed + Vector3.UP * 3.0

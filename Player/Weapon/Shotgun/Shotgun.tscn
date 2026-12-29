@@ -2,14 +2,23 @@
 
 [ext_resource type="Script" uid="uid://pr1kowqrltad" path="res://Player/Weapon/Shotgun/shotgun.gd" id="1_qkcqc"]
 [ext_resource type="Shader" uid="uid://d2l5uk6pk5fp5" path="res://Player/Weapon/Shotgun/WarpFart.gdshader" id="2_qkcqc"]
+[ext_resource type="Shader" uid="uid://b220bmxy8fr6b" path="res://Player/Weapon/Shotgun/beefpixel.gdshader" id="2_x3yor"]
 [ext_resource type="Texture2D" uid="uid://brwd4e2xq2yca" path="res://Textures/LePistol/pistol_firing_animation.png" id="3_lf0ua"]
 [ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="4_4t4jx"]
 [ext_resource type="AudioStream" uid="uid://cisj3gfvcboru" path="res://sfx/gun/freesound_community-explosion-80108.mp3" id="5_0h8os"]
 [ext_resource type="AudioStream" uid="uid://bn158ag4fu7gr" path="res://sfx/gun/beetpro-fart-sound-effect-16-11093.mp3" id="6_frk7j"]
+[ext_resource type="AudioStream" uid="uid://dvw242ro5lb3t" path="res://sfx/fist/MEGAPunch.wav" id="6_x3yor"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7emwf"]
 shader = ExtResource("2_qkcqc")
 shader_parameter/flash = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0drm2"]
+shader = ExtResource("2_x3yor")
+shader_parameter/crush = 0.0
+shader_parameter/min_blocks = 12.0
+shader_parameter/color_steps = 5.0
+shader_parameter/jitter = 0.02
 
 [sub_resource type="Gradient" id="Gradient_sdnu2"]
 offsets = PackedFloat32Array(0.003968254, 1)
@@ -173,8 +182,19 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="Shotgun" type="Node3D" unique_id=1098244461]
+[node name="Shotgun" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "solar_rect", "crush_rect", "crosshair")]
 script = ExtResource("1_qkcqc")
+pellets = 56
+spread = 0.15
+fire_rate = 2.41
+sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
+muzzle_light = NodePath("Muzzle Flash")
+muzzle_light2d = NodePath("Control/CanvasLayer/MuzzleFlash2")
+solar_rect = NodePath("Control/ShaderLayer/ShaderRect")
+solar_strength = 0.83
+solar_hold_frames = 7
+crush_rect = NodePath("Control/CanvasLayer2/ShaderRect2")
+crosshair = NodePath("Control/CanvasLayer/Crosshair")
 
 [node name="Control" type="Control" parent="." unique_id=1619735114]
 layout_mode = 3
@@ -191,6 +211,19 @@ layer = 6
 [node name="ShaderRect" type="ColorRect" parent="Control/ShaderLayer" unique_id=1640137641]
 visible = false
 material = SubResource("ShaderMaterial_7emwf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="Control" unique_id=365075230]
+layer = 9
+
+[node name="ShaderRect2" type="ColorRect" parent="Control/CanvasLayer2" unique_id=113371125]
+visible = false
+material = SubResource("ShaderMaterial_0drm2")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -264,8 +297,18 @@ debug_shape_thickness = 5
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1542536358]
 stream = ExtResource("5_0h8os")
-volume_db = -6.753
-pitch_scale = 1.65
+volume_db = 4.417
+pitch_scale = 1.18
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1248568043]
+stream = ExtResource("6_x3yor")
+volume_db = 24.0
+pitch_scale = 0.64
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=290175152]
+stream = ExtResource("5_0h8os")
+volume_db = 15.533
+pitch_scale = 0.82
 
 [node name="OutOfAmmo" type="AudioStreamPlayer" parent="." unique_id=260350889]
 stream = ExtResource("6_frk7j")
