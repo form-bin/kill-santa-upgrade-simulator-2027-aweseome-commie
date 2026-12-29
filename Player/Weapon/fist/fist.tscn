@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://drymuros46vix"]
+
+[ext_resource type="Script" uid="uid://cicnbvnoxa4b6" path="res://Player/Weapon/fist/fist.gd" id="1_ybpx7"]
+[ext_resource type="Texture2D" uid="uid://p0fcufdj3tui" path="res://Textures/fist/Punch.png" id="2_ybpx7"]
+[ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="3_18y6x"]
+[ext_resource type="AudioStream" uid="uid://cux2hwlkv3aj" path="res://sfx/fist/softPunch.mp3" id="4_1d4ap"]
+[ext_resource type="AudioStream" uid="uid://dvw242ro5lb3t" path="res://sfx/fist/MEGAPunch.wav" id="5_1d4ap"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1d4ap"]
+atlas = ExtResource("2_ybpx7")
+region = Rect2(0, 0, 95, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18y6x"]
+atlas = ExtResource("2_ybpx7")
+region = Rect2(0, 0, 95, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s24n"]
+atlas = ExtResource("2_ybpx7")
+region = Rect2(95, 0, 95, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r07e2"]
+atlas = ExtResource("2_ybpx7")
+region = Rect2(190, 0, 95, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scr63"]
+atlas = ExtResource("2_ybpx7")
+region = Rect2(285, 0, 95, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbffy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1d4ap")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18y6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5s24n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r07e2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scr63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18y6x")
+}],
+"loop": 0,
+"name": &"punch",
+"speed": 14.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpxwo"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(0, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytbka"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd55u"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ket0c"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qq2h"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5r1l"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(0, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmaua"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(40, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t51a"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(120, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e135w"]
+atlas = ExtResource("3_18y6x")
+region = Rect2(160, 60, 40, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d1g88"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpxwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytbka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd55u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ket0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qq2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5r1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmaua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t51a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e135w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 11.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dkpta"]
+size = Vector3(3.93, 3, 3.457957)
+
+[node name="fist" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "punch_area")]
+script = ExtResource("1_ybpx7")
+sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
+punch_area = NodePath("Area3D")
+
+[node name="Control" type="Control" parent="." unique_id=1619735114]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Control" unique_id=643642131]
+
+[node name="Control" type="Control" parent="Control/CanvasLayer" unique_id=772241243]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -176.45502
+offset_right = 20.0
+offset_bottom = -136.45483
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3.585, 3.585)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Control" unique_id=749730114]
+texture_filter = 1
+position = Vector2(0, -63.245)
+scale = Vector2(1.24, 1.24)
+sprite_frames = SubResource("SpriteFrames_pbffy")
+animation = &"punch"
+autoplay = "default"
+
+[node name="Crosshair" type="Control" parent="Control/CanvasLayer" unique_id=213508643]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Crosshair" unique_id=1709421501]
+visible = false
+modulate = Color(1, 1, 1, 0.8509804)
+scale = Vector2(0.93, 0.93)
+sprite_frames = SubResource("SpriteFrames_d1g88")
+autoplay = "default"
+frame_progress = 0.36348242
+
+[node name="NormalPunch" type="AudioStreamPlayer" parent="." unique_id=1542536358]
+stream = ExtResource("4_1d4ap")
+volume_db = 7.429
+pitch_scale = 1.28
+bus = &"UltraSound"
+
+[node name="MegaPunch" type="AudioStreamPlayer" parent="." unique_id=1242720133]
+stream = ExtResource("5_1d4ap")
+volume_db = -2.005
+pitch_scale = 0.96
+bus = &"UltraSound"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=677701080]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1980092215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.838085)
+shape = SubResource("BoxShape3D_dkpta")
