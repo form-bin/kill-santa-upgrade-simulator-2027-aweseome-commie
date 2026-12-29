@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b2fymvus0bmw2"]
 
-[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/betterplayer.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_l8h54"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://n3u7lxc7hbi4" path="res://Player/climbing.gd" id="2_b1ygp"]
-[ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/PlayerHealth.gd" id="2_fhl08"]
+[ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/scripts/PlayerHealth.gd" id="2_fhl08"]
 [ext_resource type="Script" uid="uid://bjqmyne4jloh8" path="res://Player/scripts/camera_shake.gd" id="2_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/SoundsOther/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://bkvn4kekbntsk" path="res://Player/Weapon/IcePick/grapple_projectile.tscn" id="3_n471f"]
@@ -68,15 +68,14 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0, 0, 1)
 
-[node name="Attack" type="Node" parent="." unique_id=1946417017]
-script = ExtResource("3_vtle1")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070707927]
 shape = SubResource("CapsuleShape3D_tphje")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977010804]
-visible = false
 mesh = SubResource("CapsuleMesh_fbesk")
+
+[node name="Attack" type="Node" parent="." unique_id=309978688]
+script = ExtResource("3_vtle1")
 
 [node name="Head" type="Node3D" parent="." unique_id=493001920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, -0.29743552)

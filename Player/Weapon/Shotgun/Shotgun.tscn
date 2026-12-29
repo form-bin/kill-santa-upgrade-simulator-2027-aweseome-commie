@@ -199,6 +199,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Control" unique_id=643642131]
+visible = false
 
 [node name="MuzzleFlash2" type="PointLight2D" parent="Control/CanvasLayer" unique_id=507733827]
 position = Vector2(940, 851)

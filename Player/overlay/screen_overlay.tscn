@@ -6,7 +6,6 @@
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="4_gmge8"]
 [ext_resource type="Script" uid="uid://bvrw5y7nabafo" path="res://Player/scripts/money_label.gd" id="5_l28me"]
 [ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="5_yqw4i"]
-[ext_resource type="Texture2D" uid="uid://ch7pry1sm2bj" path="res://Textures/Menu/bag_of_money_mc_sheet.png" id="7_agjuk"]
 [ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="7_agjuk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
@@ -159,10 +158,9 @@ script = ExtResource("1_5bo7o")
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 192.0
-offset_top = 52.0
-offset_right = 700.0
-offset_bottom = 302.5
+offset_top = -11.5
+offset_right = 1260.0
+offset_bottom = 402.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_yqw4i")
@@ -185,6 +183,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=1116944902]
+visible = false
 sprite_frames = SubResource("SpriteFrames_46npr")
 autoplay = "default"
 frame_progress = 0.88174754
