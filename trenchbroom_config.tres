@@ -10,5 +10,7 @@
 [resource]
 script = ExtResource("6_o66e7")
 game_name = "kill-santa-upgrade-simulator-2027-aweseome-commie"
+textures_root_folder = "assets/textures"
+palette_path = ""
 fgd_file = ExtResource("4_j2vid")
 metadata/_custom_type_script = "uid://cx44c4vnq8bt5"
