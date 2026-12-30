@@ -3,14 +3,15 @@
 [ext_resource type="Script" uid="uid://cwgdep55wjibo" path="res://scenes/Shop/shop.gd" id="1_35ukv"]
 [ext_resource type="Texture2D" uid="uid://dbaeswv81pes2" path="res://Textures/Krampus SHop/kramp.png" id="1_eetfh"]
 [ext_resource type="Texture2D" uid="uid://b73vg2aqesk7p" path="res://Textures/Krampus SHop/Elements_11-128x128.png" id="2_1g71r"]
+[ext_resource type="Script" uid="uid://ccjpeq6wn12cv" path="res://scenes/Shop/shop_ui.gd" id="2_nj4jc"]
 [ext_resource type="Texture2D" uid="uid://m4fs4aj7tvlm" path="res://Textures/Krampus SHop/charlvera-polar-lights-7016852.jpg" id="2_v0jmt"]
+[ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="3_jpxio"]
 [ext_resource type="Script" uid="uid://nj7mpw0d7vbu" path="res://scenes/Shop/player_move.gd" id="4_ryl7i"]
 [ext_resource type="PackedScene" uid="uid://dce0gstfxl0uc" path="res://Models/player/Deer by Poly by Google - 3Nv7fblw7oR.glb" id="5_eetfh"]
 [ext_resource type="PackedScene" uid="uid://c336pf3plmylb" path="res://Enemies/Elf/elf_gore_destroyed_final.tscn" id="6_eetfh"]
 [ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="7_h8rrp"]
 [ext_resource type="AudioStream" uid="uid://qlriq5xc5xnr" path="res://music/England_Butthole_Grease.wav" id="8_vrtdt"]
-[ext_resource type="Shader" uid="uid://dykvj8mq4dcmv" path="res://scenes/Shop/candle.gdshader" id="11_j512n"]
-[ext_resource type="Texture2D" uid="uid://cakf6vovei7r" path="res://Textures/Menu/2d_lights_and_shadows_neutral_point_light.bBSkWal0-1827410743.webp" id="13_5difm"]
+[ext_resource type="Texture2D" uid="uid://cnbg33maskugb" path="res://Textures/2d_lights_and_shadows_neutral_point_light.bBSkWal0-1827410743.webp" id="10_wri3e"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1hecs"]
 panorama = ExtResource("2_v0jmt")
@@ -51,29 +52,79 @@ shader_parameter/hard_cutoff = true
 [node name="Shop" type="Node3D" unique_id=181151276]
 script = ExtResource("1_35ukv")
 
-[node name="ShopUI" type="Control" parent="." unique_id=2022300649]
+[node name="ShopUI" type="Control" parent="." unique_id=2022300649 node_paths=PackedStringArray("list", "price_label", "money_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_nj4jc")
+list = NodePath("ScrollContainer/VBoxContainer")
+price_label = NodePath("PriceLabel")
+money_label = NodePath("ScrollContainer/VBoxContainer/MoneyLabel")
 
-[node name="VScrollBar" type="VScrollBar" parent="ShopUI" unique_id=619437905]
+[node name="ScrollContainer" type="ScrollContainer" parent="ShopUI" unique_id=324890649]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 354.0
+offset_top = 149.0
+offset_right = -958.0
+offset_bottom = -434.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopUI/ScrollContainer" unique_id=1107956328]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoneyLabel" type="Label" parent="ShopUI/ScrollContainer/VBoxContainer" unique_id=30850552]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_jpxio")
+theme_override_font_sizes/font_size = 40
+
+[node name="SpeedButton" type="Button" parent="ShopUI/ScrollContainer/VBoxContainer" unique_id=488048240]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Speed"
+
+[node name="HealthButton" type="Button" parent="ShopUI/ScrollContainer/VBoxContainer" unique_id=391204442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Health"
+
+[node name="DamageButton" type="Button" parent="ShopUI/ScrollContainer/VBoxContainer" unique_id=1487882452]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Damage"
+
+[node name="TimeButton" type="Button" parent="ShopUI/ScrollContainer/VBoxContainer" unique_id=1130555179]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Time Limit"
+
+[node name="LeaveButton" type="Button" parent="ShopUI/ScrollContainer/VBoxContainer" unique_id=2050931907]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Go Again..."
+
+[node name="PriceLabel" type="Label" parent="ShopUI" unique_id=1663458875]
 layout_mode = 0
-offset_left = 380.0
-offset_top = 157.0
-offset_right = 388.0
-offset_bottom = 165.0
-min_value = 1.0
-page = 5.19
-value = 1.0
+offset_left = 1097.0
+offset_top = 158.0
+offset_right = 1526.0
+offset_bottom = 250.0
+theme_override_fonts/font = ExtResource("3_jpxio")
+theme_override_font_sizes/font_size = 60
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=116295926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.527976)
 
 [node name="ShopKrampus" type="Sprite3D" parent="." unique_id=621708935]
 transform = Transform3D(1.09, 0, 0, 0, 1.15, 0, 0, 0, 1, 0, 0, 0)
+visible = false
 texture = ExtResource("1_eetfh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1854875314]
@@ -114,6 +165,13 @@ transform = Transform3D(0.041706696, 0, -0.9991299, 0, 1, 0, 0.9991299, 0, 0.041
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=18425121]
 
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer" unique_id=737806141]
+position = Vector2(1425.5, 612)
+scale = Vector2(14.457032, 6.632812)
+energy = 1.62
+blend_mode = 2
+texture = ExtResource("10_wri3e")
+
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1983202171]
 material = SubResource("ShaderMaterial_0drm2")
 anchors_preset = 15
@@ -121,8 +179,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=854268580]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
