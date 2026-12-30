@@ -4,6 +4,11 @@ extends CharacterBody3D
 @export var speed: float = 4.2
 @export var sight_range: float = 25
 @export var attack_range: float = 1.5
+#this is new#
+@export var attack_height: float = 2.0
+@export var attack_windup: float = 1.0
+var windup_timer := 0.0
+#newthing
 @export var attack_damage: int = 20
 @export var attack_cooldown: float = 2.0
 @export var max_hp: int = 2
@@ -39,11 +44,19 @@ func _physics_process(delta):
 		if direction != Vector3.ZERO:
 			look_at(global_position + direction)
 
-		if distance > attack_range:
-			velocity.x = direction.x * speed
-			velocity.z = direction.z * speed
-		elif attack_timer <= 0:
-			attack()
+#new thing
+		if distance > attack_range or absf(player.global_position.y - global_position.y) > attack_height:
+			windup_timer = 0.0
+			if distance > attack_range:
+				velocity.x = direction.x * speed
+				velocity.z = direction.z * speed
+		else:
+			windup_timer += delta
+			if windup_timer >= attack_windup and attack_timer <= 0:
+				windup_timer = 0.0
+				attack()
+		# attack windup too
+			#new thing vertical attack check that is le fixed
 
 	move_and_slide()
 
@@ -53,6 +66,7 @@ func _physics_process(delta):
 		anim.play("idle")
 
 func attack():
+	#sad
 	get_tree().call_group("death", "_on_died")
 	print("yog: hurt :(")
 	attack_timer = attack_cooldown
@@ -69,12 +83,18 @@ func can_see_player():
 
 	return hit and hit.collider == player
 
-func _unhandled_input(event):
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_G:
-			die()
+func _unhandled_input(_event):
+	#if event is InputEventKey and event.pressed and not event.echo:
+		#if event.keycode == KEY_G:
+			#die()
+			pass
 
 func die():
+	
+	var climbing := get_tree().get_first_node_in_group("climbing_controller")
+	if climbing and climbing.has_method("register_enemy_kill"):
+		climbing.call("register_enemy_kill")
+	
 	var origin = global_position + Vector3.UP * 0.6
 
 	if death_scene:

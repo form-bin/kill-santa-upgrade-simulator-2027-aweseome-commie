@@ -99,7 +99,7 @@ func _jump_sound() -> void:
 		$Boing.play()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	pass
 
 func _handle_air_physics(delta) -> void:
@@ -182,7 +182,7 @@ func _physics_process(delta):
 		var moving_on_ground: bool = not jumped and is_on_floor() and horizontal_speed > 0.3 and wish_dir.length_squared() > 0.001
 		_walk_sound(moving_on_ground)
 	
-	# --- single move_and_slide pass (updated) ---
+	#single move_and_slide pass (updated)
 	# previously a second move_and_slide() + early return ran after landing checks,
 	# which fought normal physics and skipped was_on_floor / landing audio updates.
 	var was_on_floor_before_move := was_on_floor

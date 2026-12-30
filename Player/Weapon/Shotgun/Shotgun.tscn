@@ -173,8 +173,15 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="Shotgun" type="Node3D" unique_id=1098244461]
+[node name="Shotgun" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "tear_rect", "crosshair")]
 script = ExtResource("1_qkcqc")
+pellets = 28
+spread = 0.3
+sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
+muzzle_light = NodePath("Muzzle Flash")
+muzzle_light2d = NodePath("Control/CanvasLayer/MuzzleFlash2")
+tear_rect = NodePath("Control/ShaderLayer/ShaderRect")
+crosshair = NodePath("Control/CanvasLayer/Crosshair")
 
 [node name="Control" type="Control" parent="." unique_id=1619735114]
 layout_mode = 3
@@ -248,7 +255,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Crosshair" unique_id=1709421501]
-modulate = Color(1, 1, 1, 0.8509804)
+modulate = Color(1, 1, 1, 0.654902)
 scale = Vector2(0.93, 0.93)
 sprite_frames = SubResource("SpriteFrames_d1g88")
 autoplay = "default"
