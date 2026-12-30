@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://dpcsyn3cmnxtp"
+path="res://.godot/imported/Workshop.map-00b9ca1f225d1825a28b538210d48851.tres"
+
+[deps]
+
+source_file="res://trenchbroom/maps/Workshop.map"
+dest_files=["res://.godot/imported/Workshop.map-00b9ca1f225d1825a28b538210d48851.tres"]
+
+[params]
+

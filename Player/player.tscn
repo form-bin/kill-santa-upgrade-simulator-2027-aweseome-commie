@@ -175,6 +175,7 @@ script = ExtResource("3_vtle1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070707927]
 shape = SubResource("CapsuleShape3D_tphje")
+debug_color = Color(18.610441, 0, 6.98966, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977010804]
 visible = false
@@ -219,10 +220,12 @@ color_rect = NodePath("../../../BehindMessage/CanvasLayer/ColorRect")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1724458347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1712594, 0.15587616, 0.20822942)
 shape = SubResource("BoxShape3D_8mwp6")
+debug_fill = false
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1805355909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055645466, 0.7630539, 3.9305387)
 shape = SubResource("BoxShape3D_gpjlu")
+debug_fill = false
 
 [node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=591810196]
 script = ExtResource("8_gu6f8")
