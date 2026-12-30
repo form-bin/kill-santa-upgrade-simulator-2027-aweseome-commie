@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://b2fymvus0bmw2"]
 
-[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_n471f"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://n3u7lxc7hbi4" path="res://Player/climbing.gd" id="2_b1ygp"]
-[ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/scripts/PlayerHealth.gd" id="2_fhl08"]
 [ext_resource type="Script" uid="uid://bjqmyne4jloh8" path="res://Player/scripts/camera_shake.gd" id="2_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/SoundsOther/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://bkvn4kekbntsk" path="res://Player/Weapon/IcePick/grapple_projectile.tscn" id="3_n471f"]
@@ -15,20 +14,120 @@
 [ext_resource type="Texture2D" uid="uid://ii37af70ky4s" path="res://Textures/Logo2.png" id="4_n471f"]
 [ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/SoundsOther/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://x5lpiomkmbr3" path="res://scenes/Shop/shop.tscn" id="5_x3vf3"]
+[ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/scripts/PlayerHealth.gd" id="6_n471f"]
 [ext_resource type="PackedScene" uid="uid://cqllhywewcc08" path="res://Player/Weapon/pistol/pistol.tscn" id="8_5htga"]
 [ext_resource type="Script" uid="uid://cidfxjh6m35rx" path="res://Player/weapon_manager.gd" id="8_gu6f8"]
 [ext_resource type="PackedScene" uid="uid://drymuros46vix" path="res://Player/Weapon/fist/fist.tscn" id="8_p5o4e"]
+[ext_resource type="Texture2D" uid="uid://c2glqvhl6bion" path="res://Textures/sticker/ready.png" id="11_7emwf"]
 [ext_resource type="AudioStream" uid="uid://ckgogfbdrctv8" path="res://sfx/SoundsOther/horror-scream-high-quality.mp3" id="11_apopc"]
+[ext_resource type="Script" uid="uid://dqlgdyaa7w8u3" path="res://Player/weapon_info.gd" id="11_hshwv"]
+[ext_resource type="AudioStream" uid="uid://b01mp5fldrvwq" path="res://sfx/sticker/van_wiese-bing-298405.mp3" id="13_gpjlu"]
 [ext_resource type="PackedScene" uid="uid://nlcyty10odki" path="res://Player/Weapon/Shotgun/Shotgun.tscn" id="15_n471f"]
+[ext_resource type="Script" uid="uid://cvgulorq7xojh" path="res://Player/BehindMessage.gd" id="24_8mwp6"]
+[ext_resource type="Shader" uid="uid://cf0tq80yywpmb" path="res://Player/trailfeedback.gdshader" id="25_qemgg"]
+[ext_resource type="Shader" uid="uid://cuc1p44pstxxu" path="res://Player/fadefarttrail.gdshader" id="26_8viyr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fbesk"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
-script = ExtResource("1_l8h54")
+[sub_resource type="AtlasTexture" id="AtlasTexture_hshwv"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(0, 0, 40, 60)
 
-[node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpjlu"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mwp6"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qemgg"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8viyr"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm0op"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(0, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76lrf"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(40, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efx54"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(80, 60, 40, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_755ss"]
+atlas = ExtResource("11_7emwf")
+region = Rect2(120, 60, 40, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bbimk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hshwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpjlu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mwp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qemgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8viyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm0op")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76lrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efx54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_755ss")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8mwp6"]
+size = Vector3(3.6640625, 3.3657227, 1.4471588)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gpjlu"]
+size = Vector3(6.829794, 4.0265656, 6.142062)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8viyr"]
+shader = ExtResource("25_qemgg")
+shader_parameter/decay = 0.86
+shader_parameter/drift = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8mwp6"]
+shader = ExtResource("25_qemgg")
+shader_parameter/decay = 0.86
+shader_parameter/drift = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sm0op"]
+shader = ExtResource("26_8viyr")
+shader_parameter/fade = 0.0
+shader_parameter/echo_strength = 0.65
+shader_parameter/drift = Vector2(0.012, -0.006)
+
+[node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
+script = ExtResource("1_n471f")
+
+[node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker") groups=["climbing_controller"]]
 script = ExtResource("2_b1ygp")
 player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
@@ -36,10 +135,13 @@ left_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/LeftHand")
 right_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/RightHand")
 pull_speed = 5.775
 climb_speed = 6.92
+fling_up = 22.11
+fling_gravity_mult = 3.485
 grapple_body_scene = ExtResource("3_n471f")
 grapple_anchor_texture = ExtResource("4_n471f")
 grapple_marker = NodePath("../Head/Camera3D/WeaponManager/IcePick/Sprite3D")
 grapple_stick_layers = 512
+hud_path = NodePath("../Head/WeaponInfo")
 
 [node name="CameraShake" type="Node" parent="." unique_id=296924795 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_p5o4e")
@@ -48,7 +150,7 @@ shake_decay = 3.025
 max_roll_deg = 5.1
 
 [node name="PlayerHealth" type="Node" parent="." unique_id=57063219]
-script = ExtResource("2_fhl08")
+script = ExtResource("6_n471f")
 
 [node name="Death" type="Node" parent="." unique_id=13310613 groups=["death"]]
 script = ExtResource("3_od3ui")
@@ -68,20 +170,59 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0, 0, 1)
 
+[node name="Attack" type="Node" parent="." unique_id=1946417017]
+script = ExtResource("3_vtle1")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070707927]
 shape = SubResource("CapsuleShape3D_tphje")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977010804]
+visible = false
 mesh = SubResource("CapsuleMesh_fbesk")
-
-[node name="Attack" type="Node" parent="." unique_id=309978688]
-script = ExtResource("3_vtle1")
 
 [node name="Head" type="Node3D" parent="." unique_id=493001920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6847043, -0.29743552)
 
+[node name="WeaponInfo" type="CanvasLayer" parent="Head" unique_id=1432021070 node_paths=PackedStringArray("ready_icon")]
+script = ExtResource("11_hshwv")
+ready_icon = NodePath("Control/Go")
+
+[node name="Control" type="Control" parent="Head/WeaponInfo" unique_id=1770326138]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2.24, 2.24)
+
+[node name="Go" type="AnimatedSprite2D" parent="Head/WeaponInfo/Control" unique_id=705645863]
+position = Vector2(45.535713, 54.46429)
+scale = Vector2(1.235, 1.235)
+sprite_frames = SubResource("SpriteFrames_bbimk")
+autoplay = "default"
+frame_progress = 0.70247096
+
+[node name="bing" type="AudioStreamPlayer" parent="Head/WeaponInfo/Control" unique_id=1595426924]
+stream = ExtResource("13_gpjlu")
+volume_db = 17.34
+
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
 fov = 150.5
+
+[node name="Area3D" type="Area3D" parent="Head/Camera3D" unique_id=1829353099 node_paths=PackedStringArray("color_rect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6847043, -0.53499734)
+collision_layer = 16
+collision_mask = 16
+priority = 2
+script = ExtResource("24_8mwp6")
+color_rect = NodePath("../../../BehindMessage/CanvasLayer/ColorRect")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1724458347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1712594, 0.15587616, 0.20822942)
+shape = SubResource("BoxShape3D_8mwp6")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1805355909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055645466, 0.7630539, 3.9305387)
+shape = SubResource("BoxShape3D_gpjlu")
 
 [node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=591810196]
 script = ExtResource("8_gu6f8")
@@ -99,6 +240,7 @@ sprite = NodePath("Sprite3D")
 
 [node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/WeaponManager/IcePick/LeftHand" unique_id=563566346]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+visible = false
 texture = ExtResource("4_n471f")
 
 [node name="RightHand" type="Node3D" parent="Head/Camera3D/WeaponManager/IcePick" unique_id=420149387 node_paths=PackedStringArray("sprite")]
@@ -107,13 +249,15 @@ sprite = NodePath("Sprite3D")
 
 [node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/WeaponManager/IcePick/RightHand" unique_id=1424958178]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+visible = false
 texture = ExtResource("4_n471f")
 
 [node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/WeaponManager/IcePick" unique_id=1241715392]
 transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 0, 0, 0)
+visible = false
 texture = ExtResource("4_n471f")
 
-[node name="Shotgun" parent="Head/Camera3D/WeaponManager" unique_id=1098244461 instance=ExtResource("15_n471f")]
+[node name="Shotgun" parent="Head/Camera3D/WeaponManager" unique_id=1663623540 instance=ExtResource("15_n471f")]
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
 follow_viewport_enabled = false
@@ -136,4 +280,43 @@ pitch_scale = 1.06
 stream = ExtResource("11_apopc")
 pitch_scale = 0.69
 
+[node name="BehindMessage" type="Node" parent="." unique_id=857481384]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="BehindMessage" unique_id=1648625113]
+layer = 21
+
+[node name="Trail A" type="SubViewport" parent="BehindMessage/CanvasLayer" unique_id=1176841510]
+size = Vector2i(1920, 1080)
+
+[node name="ColorRect" type="ColorRect" parent="BehindMessage/CanvasLayer/Trail A" unique_id=1500081931]
+material = SubResource("ShaderMaterial_8viyr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Trail B" type="SubViewport" parent="BehindMessage/CanvasLayer" unique_id=1742157956]
+size = Vector2i(1920, 1080)
+
+[node name="ColorRect" type="ColorRect" parent="BehindMessage/CanvasLayer/Trail B" unique_id=831484649]
+material = SubResource("ShaderMaterial_8mwp6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="BehindMessage/CanvasLayer" unique_id=994789604]
+material = SubResource("ShaderMaterial_sm0op")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [connection signal="damaged" from="PlayerHealth" to="." method="_on_player_health_damaged"]
+[connection signal="died" from="PlayerHealth" to="Death" method="_on_player_health_died"]

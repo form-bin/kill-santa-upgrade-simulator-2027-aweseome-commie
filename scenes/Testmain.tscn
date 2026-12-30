@@ -42,7 +42,7 @@ size = Vector3(1, 0.057128906, 0.23382568)
 size = Vector3(0.9848938, 0.050048828, 0.22546972)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2xnvh"]
-size = Vector3(4.8717957, 0.025, 4.8532715)
+size = Vector3(4.8717957, 0.0128417965, 4.8532715)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbesk"]
 albedo_texture = ExtResource("2_iqgn3")
@@ -162,7 +162,7 @@ collision_layer = 513
 collision_mask = 513
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1511464176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030059963, 0, -0.0018310639)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030059963, -0.006079102, -0.0018310639)
 shape = SubResource("BoxShape3D_2xnvh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=946107406]
