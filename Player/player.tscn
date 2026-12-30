@@ -23,6 +23,9 @@
 [ext_resource type="Script" uid="uid://dqlgdyaa7w8u3" path="res://Player/weapon_info.gd" id="11_hshwv"]
 [ext_resource type="AudioStream" uid="uid://b01mp5fldrvwq" path="res://sfx/sticker/van_wiese-bing-298405.mp3" id="13_gpjlu"]
 [ext_resource type="PackedScene" uid="uid://nlcyty10odki" path="res://Player/Weapon/Shotgun/Shotgun.tscn" id="15_n471f"]
+[ext_resource type="Script" uid="uid://cvgulorq7xojh" path="res://Player/BehindMessage.gd" id="24_8mwp6"]
+[ext_resource type="Shader" uid="uid://cf0tq80yywpmb" path="res://Player/trailfeedback.gdshader" id="25_qemgg"]
+[ext_resource type="Shader" uid="uid://cuc1p44pstxxu" path="res://Player/fadefarttrail.gdshader" id="26_8viyr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
@@ -99,6 +102,28 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8mwp6"]
+size = Vector3(3.6640625, 3.3657227, 1.4471588)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gpjlu"]
+size = Vector3(6.829794, 4.0265656, 6.142062)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8viyr"]
+shader = ExtResource("25_qemgg")
+shader_parameter/decay = 0.86
+shader_parameter/drift = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8mwp6"]
+shader = ExtResource("25_qemgg")
+shader_parameter/decay = 0.86
+shader_parameter/drift = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sm0op"]
+shader = ExtResource("26_8viyr")
+shader_parameter/fade = 0.0
+shader_parameter/echo_strength = 0.65
+shader_parameter/drift = Vector2(0.012, -0.006)
+
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
 script = ExtResource("1_n471f")
 
@@ -112,7 +137,6 @@ pull_speed = 5.775
 climb_speed = 6.92
 fling_up = 22.11
 fling_gravity_mult = 3.485
-fling_gravity_time = 0.62
 grapple_body_scene = ExtResource("3_n471f")
 grapple_anchor_texture = ExtResource("4_n471f")
 grapple_marker = NodePath("../Head/Camera3D/WeaponManager/IcePick/Sprite3D")
@@ -184,6 +208,22 @@ volume_db = 17.34
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=647343532]
 fov = 150.5
 
+[node name="Area3D" type="Area3D" parent="Head/Camera3D" unique_id=1829353099 node_paths=PackedStringArray("color_rect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6847043, -0.53499734)
+collision_layer = 16
+collision_mask = 16
+priority = 2
+script = ExtResource("24_8mwp6")
+color_rect = NodePath("../../../BehindMessage/CanvasLayer/ColorRect")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1724458347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1712594, 0.15587616, 0.20822942)
+shape = SubResource("BoxShape3D_8mwp6")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1805355909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055645466, 0.7630539, 3.9305387)
+shape = SubResource("BoxShape3D_gpjlu")
+
 [node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=591810196]
 script = ExtResource("8_gu6f8")
 
@@ -200,6 +240,7 @@ sprite = NodePath("Sprite3D")
 
 [node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/WeaponManager/IcePick/LeftHand" unique_id=563566346]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+visible = false
 texture = ExtResource("4_n471f")
 
 [node name="RightHand" type="Node3D" parent="Head/Camera3D/WeaponManager/IcePick" unique_id=420149387 node_paths=PackedStringArray("sprite")]
@@ -208,13 +249,15 @@ sprite = NodePath("Sprite3D")
 
 [node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/WeaponManager/IcePick/RightHand" unique_id=1424958178]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+visible = false
 texture = ExtResource("4_n471f")
 
 [node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/WeaponManager/IcePick" unique_id=1241715392]
 transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 0, 0, 0)
+visible = false
 texture = ExtResource("4_n471f")
 
-[node name="Shotgun" parent="Head/Camera3D/WeaponManager" unique_id=1098244461 instance=ExtResource("15_n471f")]
+[node name="Shotgun" parent="Head/Camera3D/WeaponManager" unique_id=1663623540 instance=ExtResource("15_n471f")]
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
 follow_viewport_enabled = false
@@ -236,6 +279,44 @@ pitch_scale = 1.06
 [node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=198563268]
 stream = ExtResource("11_apopc")
 pitch_scale = 0.69
+
+[node name="BehindMessage" type="Node" parent="." unique_id=857481384]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="BehindMessage" unique_id=1648625113]
+layer = 21
+
+[node name="Trail A" type="SubViewport" parent="BehindMessage/CanvasLayer" unique_id=1176841510]
+size = Vector2i(1920, 1080)
+
+[node name="ColorRect" type="ColorRect" parent="BehindMessage/CanvasLayer/Trail A" unique_id=1500081931]
+material = SubResource("ShaderMaterial_8viyr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Trail B" type="SubViewport" parent="BehindMessage/CanvasLayer" unique_id=1742157956]
+size = Vector2i(1920, 1080)
+
+[node name="ColorRect" type="ColorRect" parent="BehindMessage/CanvasLayer/Trail B" unique_id=831484649]
+material = SubResource("ShaderMaterial_8mwp6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="BehindMessage/CanvasLayer" unique_id=994789604]
+material = SubResource("ShaderMaterial_sm0op")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="damaged" from="PlayerHealth" to="." method="_on_player_health_damaged"]
 [connection signal="died" from="PlayerHealth" to="Death" method="_on_player_health_died"]

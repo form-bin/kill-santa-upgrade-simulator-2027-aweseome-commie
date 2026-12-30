@@ -37,7 +37,6 @@ func _physics_process(delta):
 
 	if player and can_see_player():
 		var direction = player.global_position - global_position
-		var vertical_diff = absf(direction.y)
 		direction.y = 0
 		var distance = direction.length()
 		direction = direction.normalized()
@@ -67,6 +66,7 @@ func _physics_process(delta):
 		anim.play("idle")
 
 func attack():
+	#sad
 	get_tree().call_group("death", "_on_died")
 	print("yog: hurt :(")
 	attack_timer = attack_cooldown
@@ -83,7 +83,7 @@ func can_see_player():
 
 	return hit and hit.collider == player
 
-func _unhandled_input(event):
+func _unhandled_input(_event):
 	#if event is InputEventKey and event.pressed and not event.echo:
 		#if event.keycode == KEY_G:
 			#die()

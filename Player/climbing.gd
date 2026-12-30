@@ -36,6 +36,7 @@ var can_throw_grapple := false
 var active := false
 var _h_prev := false # edge detector so h key throw acts like just-pressed even when swapped off sticker
 var _jcd := 0.0; var _fling_t := 0.0
+var _default_gravity := float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var _g_body: RigidBody3D; var _g_anchor: Sprite3D
 var _g_pt := Vector3.ZERO; var _g_norm := Vector3.UP
 var _g_t := 0.0; var _g_locked := false
@@ -120,6 +121,14 @@ func _physics_process(delta: float) -> void:
 	# tick timers even while swapped off the climbing weapon
 	_fling_t = maxf(0.0, _fling_t - delta); _jcd = maxf(0.0, _jcd - delta)
 	if not player: return
+
+	# only boost gravity after a wall-jump (compensating for player.gd's 1x gravity)
+	var grapple_locked := _g_t > 0.0 and _g_locked
+	if player.is_on_floor() or is_climbing() or grapple_locked:
+		_fling_t = 0.0
+	elif _fling_t > 0.0:
+		var extra_mult := maxf(fling_gravity_mult - 1.0, 0.0)
+		player.velocity.y -= _default_gravity * extra_mult * delta
 
 	# allow grapple toggle/throw from g_grapple OR raw H even when switched to another gun
 	var h_down := Input.is_key_pressed(KEY_H)
