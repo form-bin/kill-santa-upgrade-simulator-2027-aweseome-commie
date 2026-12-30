@@ -73,8 +73,10 @@ func _unhandled_input(event):
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
 			rotate_y(-event.relative.x * Settings.look_sensitivity)
-			camera.rotate_x(-event.relative.y * Settings.look_sensitivity)
-			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+			#this is supposed to fix funny error where player looses camera restrictions after leaving the shop
+			camera.rotation.x = clamp(camera.rotation.x - event.relative.y * Settings.look_sensitivity, deg_to_rad(-90), deg_to_rad(90))
+			#camera.rotate_x(-event.relative.y * Settings.look_sensitivity)
+			#camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
 func _headbob_effect(delta):
 	headbob_time += delta * self.velocity.length()
