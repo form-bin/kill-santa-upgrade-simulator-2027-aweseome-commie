@@ -8,10 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://o3winx2o5yjl" path="res://Gore/redmist.tscn" id="3_cekmc"]
 [ext_resource type="PackedScene" uid="uid://dl1s2meiagcw2" path="res://money.tscn" id="4_d5kiq"]
 [ext_resource type="PackedScene" uid="uid://dsysgvhynwisy" path="res://Enemies/gore/blood_splatter.tscn" id="5_r42h1"]
-[ext_resource type="Texture2D" uid="uid://dbxhuh6sbc5nc" path="res://Textures/gore/splat_1.png" id="6_ielt8"]
-[ext_resource type="Texture2D" uid="uid://bfqwte4r7564" path="res://Textures/gore/splat_2.png" id="7_62irc"]
-[ext_resource type="Texture2D" uid="uid://c01afvq5wbrw4" path="res://Textures/gore/splat_3.png" id="8_miwmu"]
-[ext_resource type="Texture2D" uid="uid://cdux0svs0201d" path="res://Textures/gore/splat_4.png" id="9_6ab6i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qmu0r"]
 size = Vector3(0.388, 1, 0.384)
@@ -50,7 +46,9 @@ death_scene = ExtResource("2_1mpct")
 mist_scene = ExtResource("3_cekmc")
 money_scene = ExtResource("4_d5kiq")
 blood_decal_scene = ExtResource("5_r42h1")
-blood_textures = Array[Texture2D]([ExtResource("6_ielt8"), ExtResource("7_62irc"), ExtResource("8_miwmu"), ExtResource("9_6ab6i")])
+
+[node name="Head" type="Node3D" parent="." unique_id=1245058373]
+transform = Transform3D(0.5050505, 0, 0, 0, 0.5050505, 0, 0, 0, 0.5050505, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2013181621 groups=["enemy"]]
 transform = Transform3D(0.99999696, 0, 0, 0, 0.99999696, 0, 0, 0, 0.99999696, -0.0054781944, 0, 0.0100906035)
@@ -62,3 +60,13 @@ billboard = 2
 sprite_frames = SubResource("SpriteFrames_clm4o")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1605909085]
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1424856953]
+
+[node name="AlertCooldown" type="Timer" parent="." unique_id=502017426]
+
+[node name="WanderTimer" type="Timer" parent="." unique_id=1142904173]
+
+[node name="StrafeTimer" type="Timer" parent="." unique_id=890601897]
