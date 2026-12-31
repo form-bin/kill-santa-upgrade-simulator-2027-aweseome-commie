@@ -126,8 +126,10 @@ shader_parameter/echo_strength = 0.65
 shader_parameter/drift = Vector2(0.012, -0.006)
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, 0, 0)
 collision_layer = 2
 script = ExtResource("1_n471f")
+jump_velocity = 8.08
 dash_speed = 37.325
 dash_duration = 0.51
 dash_cooldown = 1.185
@@ -141,7 +143,7 @@ left_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/LeftHand")
 right_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/RightHand")
 pull_speed = 5.775
 climb_speed = 6.92
-fling_up = 22.11
+fling_up = 18.49
 fling_gravity_mult = 3.485
 grapple_body_scene = ExtResource("3_n471f")
 grapple_anchor_texture = ExtResource("4_n471f")

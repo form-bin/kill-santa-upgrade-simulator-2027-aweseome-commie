@@ -150,14 +150,22 @@ func _process(_delta):
 func _handle_air_physics(delta) -> void:
 	self.velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity") * delta
 	
+	#new chunk for climb air stuff
+	var m: float = climbing.get_air_control_mult() if climbing and climbing.has_method("get_air_control_mult") else 1.0
+	# changes endd
+	
 	#yeahhhhhh
 	var cur_speed_in_wish_dir = self.velocity.dot(wish_dir)
 	#wish speed (if wish_dir > 0 length) capped to air.cap
 	#commenting this because it seems important knowledge even though i dont really know what it means
-	var capped_speed = min((air_move_speed * wish_dir).length(), air_cap)
+	#new chunk for climb air stuff 
+	var capped_speed = min((air_move_speed * wish_dir).length(), air_cap * m)
+	# changes endd
 	var add_speed_till_cap = capped_speed - cur_speed_in_wish_dir
 	if add_speed_till_cap > 0:
-		var accel_speed = air_accel * air_move_speed * delta
+		#new chunk for climb air stuff 
+		var accel_speed = air_accel * air_move_speed * m * delta
+		# changes end
 		accel_speed = min(accel_speed, add_speed_till_cap)
 		self.velocity += accel_speed * wish_dir
 
