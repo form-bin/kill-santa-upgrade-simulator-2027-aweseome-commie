@@ -32,6 +32,9 @@ func _ready() -> void:
 func _on_died() -> void:
 	if dead:
 		return
+	#if dashing invulnreble
+	if player != null and player.has_method("is_dashing") and bool(player.call("is_dashing")):
+		return
 	dead = true
 
 	var label := $"../Head/screenOverlay/TimerLabel" # adjust path if nested$

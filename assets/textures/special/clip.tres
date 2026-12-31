@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://1txje77a47hm"]
+
+[ext_resource type="Texture2D" uid="uid://c0roem2ysdx7e" path="res://assets/textures/special/clip.png" id="1_lmp4h"]
+
+[resource]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.16862746)
+albedo_texture = ExtResource("1_lmp4h")
+metallic_specular = 0.0
+texture_filter = 2

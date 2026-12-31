@@ -1737,6 +1737,7 @@ points = PackedVector3Array(0.17344901, 0.5048642, 0.70015377, 0.39428905, 0.841
 script = ExtResource("1_wejy8")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=481684857]
+collision_layer = 4
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="RigidBody3D" unique_id=2036016774]
 stream = ExtResource("6_grck4")
@@ -1753,6 +1754,7 @@ shape = SubResource("ConvexPolygonShape3D_08ksd")
 
 [node name="RigidBody3D2" type="RigidBody3D" parent="." unique_id=1700031944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014068969, -0.18072194, 1.7883277)
+collision_layer = 4
 
 [node name="Arml_cell_001" type="MeshInstance3D" parent="RigidBody3D2" unique_id=609628974]
 mesh = SubResource("ArrayMesh_awssf")
@@ -1762,6 +1764,7 @@ shape = SubResource("ConvexPolygonShape3D_wejy8")
 
 [node name="RigidBody3D3" type="RigidBody3D" parent="." unique_id=98485828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014068969, -0.18072194, 1.7883277)
+collision_layer = 4
 
 [node name="Arml_cell_002" type="MeshInstance3D" parent="RigidBody3D3" unique_id=2112442971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048579715, 0.13386467, 0.13657522)
@@ -1773,6 +1776,7 @@ shape = SubResource("ConvexPolygonShape3D_grck4")
 
 [node name="RigidBody3D4" type="RigidBody3D" parent="." unique_id=942351787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014068969, -0.18072194, 1.7883277)
+collision_layer = 4
 
 [node name="Arml_cell_003" type="MeshInstance3D" parent="RigidBody3D4" unique_id=1682089598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.039916318, 0.075185835, -0.7097111)
@@ -1784,6 +1788,7 @@ shape = SubResource("ConvexPolygonShape3D_xbc2v")
 
 [node name="RigidBody3D5" type="RigidBody3D" parent="." unique_id=154420045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014068969, -0.18072194, 1.7883277)
+collision_layer = 4
 
 [node name="ArmR_cell" type="MeshInstance3D" parent="RigidBody3D5" unique_id=1771211429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03519027, 0.13360804, -2.6748588)
@@ -1795,6 +1800,7 @@ shape = SubResource("ConvexPolygonShape3D_3jqke")
 
 [node name="RigidBody3D6" type="RigidBody3D" parent="." unique_id=304557354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028137937, -0.36144388, 3.5766554)
+collision_layer = 4
 
 [node name="ArmR_cell_001" type="MeshInstance3D" parent="RigidBody3D6" unique_id=719122926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06884946, 0.22838889, -5.3899736)
@@ -1806,6 +1812,7 @@ shape = SubResource("ConvexPolygonShape3D_eriyq")
 
 [node name="RigidBody3D7" type="RigidBody3D" parent="." unique_id=754792523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042206906, -0.5421658, 5.364983)
+collision_layer = 4
 
 [node name="ArmR_cell_002" type="MeshInstance3D" parent="RigidBody3D7" unique_id=384511415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0984005, 0.6395581, -7.1678505)
@@ -1817,6 +1824,7 @@ shape = SubResource("ConvexPolygonShape3D_e8sh1")
 
 [node name="RigidBody3D8" type="RigidBody3D" parent="." unique_id=304344913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.056275874, -0.72288775, 7.153311)
+collision_layer = 4
 
 [node name="ArmR_cell_003" type="MeshInstance3D" parent="RigidBody3D8" unique_id=818675594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10999718, 0.6436479, -9.274803)
@@ -1828,6 +1836,7 @@ shape = SubResource("ConvexPolygonShape3D_727an")
 
 [node name="RigidBody3D9" type="RigidBody3D" parent="." unique_id=527249014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07034484, -0.9036097, 8.941639)
+collision_layer = 4
 
 [node name="Cone" type="MeshInstance3D" parent="RigidBody3D9" unique_id=472456744]
 transform = Transform3D(0.5092483, 0, 0, 0, 1, 0, 0, 0, 1.6298254, -0.07034484, 3.7600248, -8.941639)
@@ -1839,6 +1848,7 @@ shape = SubResource("BoxShape3D_e8sh1")
 
 [node name="RigidBody3D10" type="RigidBody3D" parent="." unique_id=10451627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08441381, -1.0843316, 10.729967)
+collision_layer = 4
 
 [node name="Cube_001_cell" type="MeshInstance3D" parent="RigidBody3D10" unique_id=844131947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07130037, -0.6312064, -11.088048)
@@ -1850,6 +1860,7 @@ shape = SubResource("ConvexPolygonShape3D_s2bm3")
 
 [node name="RigidBody3D11" type="RigidBody3D" parent="." unique_id=855105857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_001_cell_002" type="MeshInstance3D" parent="RigidBody3D11" unique_id=1933089618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16054603, -3.4819999, -1.0459007)
@@ -1861,6 +1872,7 @@ shape = SubResource("ConvexPolygonShape3D_r5wsq")
 
 [node name="RigidBody3D12" type="RigidBody3D" parent="." unique_id=1842849490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_002_cell" type="MeshInstance3D" parent="RigidBody3D12" unique_id=596704491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09008522, -3.4959445, -0.106061876)
@@ -1872,6 +1884,7 @@ shape = SubResource("ConvexPolygonShape3D_utd6o")
 
 [node name="RigidBody3D13" type="RigidBody3D" parent="." unique_id=1233415018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_002_cell_001" type="MeshInstance3D" parent="RigidBody3D13" unique_id=1356573225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17587626, -2.9744568, -0.1474989)
@@ -1883,6 +1896,7 @@ shape = SubResource("ConvexPolygonShape3D_ylqiw")
 
 [node name="RigidBody3D14" type="RigidBody3D" parent="." unique_id=2097928236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_002_cell_002" type="MeshInstance3D" parent="RigidBody3D14" unique_id=1295780391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20079832, -3.601798, -0.19914043)
@@ -1894,6 +1908,7 @@ shape = SubResource("ConvexPolygonShape3D_3xrqu")
 
 [node name="RigidBody3D15" type="RigidBody3D" parent="." unique_id=37552631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_cell" type="MeshInstance3D" parent="RigidBody3D15" unique_id=1929124301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3214924, -1.7125535, -0.1141783)
@@ -1905,6 +1920,7 @@ shape = SubResource("ConvexPolygonShape3D_h04o4")
 
 [node name="RigidBody3D16" type="RigidBody3D" parent="." unique_id=1550112235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_cell_001" type="MeshInstance3D" parent="RigidBody3D16" unique_id=877286555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14780387, -2.1219857, -1.3681192)
@@ -1916,6 +1932,7 @@ shape = SubResource("ConvexPolygonShape3D_wisdn")
 
 [node name="RigidBody3D17" type="RigidBody3D" parent="." unique_id=890599615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_cell_002" type="MeshInstance3D" parent="RigidBody3D17" unique_id=2137347568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5925385, -2.592327, -1.5196255)
@@ -1927,6 +1944,7 @@ shape = SubResource("ConvexPolygonShape3D_y4y4k")
 
 [node name="RigidBody3D18" type="RigidBody3D" parent="." unique_id=228218712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_cell_003" type="MeshInstance3D" parent="RigidBody3D18" unique_id=1505355340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13823149, -2.4404268, -0.58106375)
@@ -1938,6 +1956,7 @@ shape = SubResource("ConvexPolygonShape3D_j0tpg")
 
 [node name="RigidBody3D19" type="RigidBody3D" parent="." unique_id=10613227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Cube_cell_004" type="MeshInstance3D" parent="RigidBody3D19" unique_id=1259041843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34233883, -1.6100535, -0.90779877)
@@ -1949,6 +1968,7 @@ shape = SubResource("ConvexPolygonShape3D_pqt8d")
 
 [node name="RigidBody3D20" type="RigidBody3D" parent="." unique_id=1709751064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Icosphere" type="MeshInstance3D" parent="RigidBody3D20" unique_id=735621533]
 transform = Transform3D(0.20111799, 0, 0, 0, 0.20111799, 0, 0, 0, 0.20111799, 0.17348367, 3.006081, -0.6838107)
@@ -1960,6 +1980,7 @@ shape = SubResource("ConvexPolygonShape3D_c3xdl")
 
 [node name="RigidBody3D21" type="RigidBody3D" parent="." unique_id=1174640684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_001" type="MeshInstance3D" parent="RigidBody3D21" unique_id=1018378591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07653725, 0.7327323, -1.0089626)
@@ -1971,6 +1992,7 @@ shape = SubResource("ConvexPolygonShape3D_v40ar")
 
 [node name="RigidBody3D22" type="RigidBody3D" parent="." unique_id=1253254191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_002" type="MeshInstance3D" parent="RigidBody3D22" unique_id=1019458669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24190667, -0.4758013, 0.3888526)
@@ -1982,6 +2004,7 @@ shape = SubResource("ConvexPolygonShape3D_2kkfq")
 
 [node name="RigidBody3D23" type="RigidBody3D" parent="." unique_id=167177215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_003" type="MeshInstance3D" parent="RigidBody3D23" unique_id=43383252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18810074, -0.2499826, -1.3933759)
@@ -1993,6 +2016,7 @@ shape = SubResource("ConvexPolygonShape3D_vnehf")
 
 [node name="RigidBody3D24" type="RigidBody3D" parent="." unique_id=1046525845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_004" type="MeshInstance3D" parent="RigidBody3D24" unique_id=476673975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6330982, 0.14250553, -0.3117702)
@@ -2004,6 +2028,7 @@ shape = SubResource("ConvexPolygonShape3D_5hg4q")
 
 [node name="RigidBody3D25" type="RigidBody3D" parent="." unique_id=736474541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_005" type="MeshInstance3D" parent="RigidBody3D25" unique_id=358845229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.048224628, -0.020212531, 0.5889034)
@@ -2015,6 +2040,7 @@ shape = SubResource("ConvexPolygonShape3D_iskuc")
 
 [node name="RigidBody3D26" type="RigidBody3D" parent="." unique_id=336461842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_006" type="MeshInstance3D" parent="RigidBody3D26" unique_id=1586430738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28975827, -0.94263995, -0.30632144)
@@ -2026,6 +2052,7 @@ shape = SubResource("ConvexPolygonShape3D_xurig")
 
 [node name="RigidBody3D27" type="RigidBody3D" parent="." unique_id=1217319096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17348367, 1.2412273, 0.6838107)
+collision_layer = 4
 
 [node name="Quadsphere_cell_008" type="MeshInstance3D" parent="RigidBody3D27" unique_id=1749209958]
 mesh = SubResource("ArrayMesh_d75vf")

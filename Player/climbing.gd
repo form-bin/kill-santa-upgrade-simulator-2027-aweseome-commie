@@ -12,6 +12,9 @@ extends Node
 @export var jump_cd := 0.15
 @export var fling_gravity_mult := 7.2
 @export var fling_gravity_time := 0.45
+#new chunk for climb air stuff (changes here)
+@export var climb_air_boost := 0.85
+# changes endd
 
 # grapple rig stuff
 @export var grapple_body_scene: PackedScene
@@ -36,6 +39,9 @@ var can_throw_grapple := false
 var active := false
 var _h_prev := false # edge detector so h key throw acts like just-pressed even when swapped off sticker
 var _jcd := 0.0; var _fling_t := 0.0
+#new chunk for climb air stuff (changes here)
+var _air_boost_t := 0.0
+# changes endd
 var _default_gravity := float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var _g_body: RigidBody3D; var _g_anchor: Sprite3D
 var _g_pt := Vector3.ZERO; var _g_norm := Vector3.UP
@@ -57,6 +63,11 @@ func get_gravity_mult() -> float:
 	# float once you reach anchor
 	if _g_t > 0.0 and _g_locked: return 0.0
 	return fling_gravity_mult if _fling_t > 0.0 else 1.0
+
+#new chunk for climb air stuff (changes here)
+func get_air_control_mult() -> float:
+	return 2.0 if _air_boost_t > 0.0 else 1.0
+# changes endd
 
 func _clear_grapple() -> void:
 	# kill the flying sticker and whatever markerry thing marks the hit
@@ -119,7 +130,9 @@ func _throw_grapple() -> void:
 
 func _physics_process(delta: float) -> void:
 	# tick timers even while swapped off the climbing weapon
-	_fling_t = maxf(0.0, _fling_t - delta); _jcd = maxf(0.0, _jcd - delta)
+	#new chunk for climb air stuff (changes here)
+	_fling_t = maxf(0.0, _fling_t - delta); _jcd = maxf(0.0, _jcd - delta); _air_boost_t = maxf(0.0, _air_boost_t - delta)
+	# changes endd
 	if not player: return
 
 	# only boost gravity after a wall-jump (compensating for player.gd's 1x gravity)
@@ -152,12 +165,14 @@ func _physics_process(delta: float) -> void:
 	if not active or not camera: return
 	if is_climbing() and _jcd <= 0.0 and Input.is_action_just_pressed("jump"):
 		# drop both hands and launch off the wall
-		var norm := Vector3.ZERO; var n := 0
+		var jump_norm := Vector3.ZERO; var hands := 0
 		for h in [left_hand, right_hand]:
-			if h and h.gripping: norm += h.hold_normal; n += 1; if h.has_method("force_reset"): h.force_reset()
-		norm = norm.normalized() if norm.length_squared() > 0.0001 else -camera.global_transform.basis.z
-		_jcd = jump_cd; _fling_t = fling_gravity_time
-		player.velocity = Vector3(norm.x * fling_back, fling_up * (dual_mult if n == 2 else 1.0), norm.z * fling_back); return
+			if h and h.gripping: jump_norm += h.hold_normal; hands += 1; if h.has_method("force_reset"): h.force_reset()
+		jump_norm = jump_norm.normalized() if jump_norm.length_squared() > 0.0001 else -camera.global_transform.basis.z
+		#new chunk for climb air stuff (changes here)
+		_jcd = jump_cd; _fling_t = fling_gravity_time; _air_boost_t = climb_air_boost
+		# changes endd
+		player.velocity = Vector3(jump_norm.x * fling_back, fling_up * (dual_mult if hands == 2 else 1.0), jump_norm.z * fling_back); return
 
 	# poll left/right hand inputs
 	for a in [["climb_left", left_hand], ["climb_right", right_hand]]:
