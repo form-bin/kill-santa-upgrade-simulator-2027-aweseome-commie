@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://e6fjs8manbhb"]
+
+[ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="4_buyjy"]
+
+[node name="ManIDon\'tEvenCareAtThisPointIWantYouDeadTbh" type="Node3D" unique_id=1558286382]
+
+[node name="Player" parent="." unique_id=1368745877 instance=ExtResource("4_buyjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95814896, 17.770248, 0.70117235)
