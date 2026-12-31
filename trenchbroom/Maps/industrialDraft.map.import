@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://dyvjrubw7so7e"
+path="res://.godot/imported/industrialDraft.map-788ed5b65ce5ffc522a70edc1a164104.tres"
+
+[deps]
+
+source_file="res://trenchbroom/Maps/industrialDraft.map"
+dest_files=["res://.godot/imported/industrialDraft.map-788ed5b65ce5ffc522a70edc1a164104.tres"]
+
+[params]
+
