@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://nlcyty10odki" path="res://Player/Weapon/Shotgun/Shotgun.tscn" id="15_n471f"]
 [ext_resource type="Script" uid="uid://cvgulorq7xojh" path="res://Player/BehindMessage.gd" id="24_8mwp6"]
 [ext_resource type="Shader" uid="uid://cf0tq80yywpmb" path="res://Player/trailfeedback.gdshader" id="25_qemgg"]
+[ext_resource type="AudioStream" uid="uid://du7pgdtl5fc5b" path="res://sfx/player/stereogenicstudio-swish-swoosh-woosh-sfx-07-357187.mp3" id="25_sm0op"]
 [ext_resource type="Shader" uid="uid://cuc1p44pstxxu" path="res://Player/fadefarttrail.gdshader" id="26_8viyr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
@@ -125,7 +126,14 @@ shader_parameter/echo_strength = 0.65
 shader_parameter/drift = Vector2(0.012, -0.006)
 
 [node name="Player" type="CharacterBody3D" unique_id=1368745877 groups=["player"]]
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, 0, 0)
+collision_layer = 2
 script = ExtResource("1_n471f")
+jump_velocity = 8.08
+dash_speed = 37.325
+dash_duration = 0.51
+dash_cooldown = 1.185
+dash_charges = 1
 
 [node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker") groups=["climbing_controller"]]
 script = ExtResource("2_b1ygp")
@@ -135,7 +143,7 @@ left_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/LeftHand")
 right_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/RightHand")
 pull_speed = 5.775
 climb_speed = 6.92
-fling_up = 22.11
+fling_up = 18.49
 fling_gravity_mult = 3.485
 grapple_body_scene = ExtResource("3_n471f")
 grapple_anchor_texture = ExtResource("4_n471f")
@@ -175,6 +183,7 @@ script = ExtResource("3_vtle1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070707927]
 shape = SubResource("CapsuleShape3D_tphje")
+debug_color = Color(18.610441, 0, 6.98966, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977010804]
 visible = false
@@ -219,10 +228,12 @@ color_rect = NodePath("../../../BehindMessage/CanvasLayer/ColorRect")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1724458347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1712594, 0.15587616, 0.20822942)
 shape = SubResource("BoxShape3D_8mwp6")
+debug_fill = false
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Head/Camera3D/Area3D" unique_id=1805355909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055645466, 0.7630539, 3.9305387)
 shape = SubResource("BoxShape3D_gpjlu")
+debug_fill = false
 
 [node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=591810196]
 script = ExtResource("8_gu6f8")
@@ -280,6 +291,12 @@ pitch_scale = 1.06
 stream = ExtResource("11_apopc")
 pitch_scale = 0.69
 
+[node name="DashSound" type="AudioStreamPlayer" parent="." unique_id=914163073]
+stream = ExtResource("25_sm0op")
+pitch_scale = 4.0
+mix_target = 2
+bus = &"UltraSound"
+
 [node name="BehindMessage" type="Node" parent="." unique_id=857481384]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="BehindMessage" unique_id=1648625113]
@@ -317,6 +334,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="StairsBelowRayCast3D" type="RayCast3D" parent="." unique_id=821119532]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0256839, 0)
+target_position = Vector3(0, -0.75, 0)
+
+[node name="StairsAheadRayCast3D" type="RayCast3D" parent="." unique_id=1334155683]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51954454, -0.52521706)
+target_position = Vector3(0, -0.55, 0)
 
 [connection signal="damaged" from="PlayerHealth" to="." method="_on_player_health_damaged"]
 [connection signal="died" from="PlayerHealth" to="Death" method="_on_player_health_died"]

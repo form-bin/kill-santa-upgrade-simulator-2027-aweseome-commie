@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://duktgwrsu53pm"]
+
+[ext_resource type="Script" uid="uid://bqh07k2mik8mb" path="res://scenes/fpscount.gd" id="1_k34ab"]
+
+[node name="fps count" type="CanvasLayer" unique_id=2102728234]
+
+[node name="Label" type="Label" parent="." unique_id=1369260295]
+z_index = 10
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 136.0
+offset_top = -104.0
+offset_right = 319.0
+offset_bottom = -31.5
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+script = ExtResource("1_k34ab")
