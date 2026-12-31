@@ -11,7 +11,10 @@ band_db/125_hz = 4.0
 
 [sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_j3pel"]
 resource_name = "Distortion"
-mode = 1
+mode = 2
+pre_gain = 5.46
+keep_hf_hz = 5623.0
+drive = 1.0
 
 [resource]
 bus/0/effect/0/effect = SubResource("AudioEffectPitchShift_j3pel")
