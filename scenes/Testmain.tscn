@@ -1,27 +1,13 @@
 [gd_scene format=3 uid="uid://boe1gfiflkgiw"]
 
 [ext_resource type="AudioStream" uid="uid://dxtgyanowecus" path="res://music/PrototypeSho.wav" id="1_0drm2"]
-[ext_resource type="Shader" uid="uid://cbnfij3gghs1h" path="res://Player/overlay/screen_overlay.gdshader" id="1_fiwlm"]
 [ext_resource type="Script" uid="uid://b7vj2og7l6v1i" path="res://scenes/testmain.gd" id="1_ny4h2"]
 [ext_resource type="Texture2D" uid="uid://vccpf1e7h6b4" path="res://Textures/Sky/sayori.png" id="2_iqgn3"]
+[ext_resource type="PackedScene" uid="uid://dglvvs45ctimg" path="res://scenes/visual_overlay.tscn" id="3_0drm2"]
 [ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_yd758"]
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
 [ext_resource type="PackedScene" uid="uid://duktgwrsu53pm" path="res://scenes/fps_count.tscn" id="7_0drm2"]
 [ext_resource type="PackedScene" uid="uid://bgptt4ltqabkf" path="res://scenes/pause_menu.tscn" id="7_2d3x8"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5ahm"]
-shader = ExtResource("1_fiwlm")
-shader_parameter/color_levels = 7
-shader_parameter/saturation = 1.106000052535
-shader_parameter/vibrance = 1.1910000565725
-shader_parameter/contrast = 1.270000036575
-shader_parameter/dither_strength = 0.30000001425
-shader_parameter/dither_cell_size = 6.3210002527475
-shader_parameter/boil_fps = 3.850000182875
-shader_parameter/boil_amount = 0.8510000404225
-shader_parameter/drift_speed = 0.5250000249375
-shader_parameter/pixel_scale = 2
-shader_parameter/hard_cutoff = true
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_y5ahm"]
 panorama = ExtResource("2_iqgn3")
@@ -58,17 +44,7 @@ volume_db = -9.049
 pitch_scale = 1.26
 autoplay = true
 
-[node name="VisualOverlay" type="CanvasLayer" parent="." unique_id=1026191393]
-layer = 10
-
-[node name="ColorRect" type="ColorRect" parent="VisualOverlay" unique_id=1929388654]
-material = SubResource("ShaderMaterial_y5ahm")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="VisualOverlay" parent="." unique_id=1392776971 instance=ExtResource("3_0drm2")]
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=601259485]
 environment = SubResource("Environment_vje5r")
