@@ -2067,15 +2067,13 @@ shape = SubResource("ConvexPolygonShape3D_pum2v")
 [node name="entity_0_brush_283_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1311869823]
 shape = SubResource("ConvexPolygonShape3D_xkuc4")
 
-[node name="fps count" parent="." unique_id=2102728234 instance=ExtResource("1_6i0dp")]
-
-[node name="screenOverlay" parent="." unique_id=356785627 instance=ExtResource("3_q74ym")]
-layer = 23
-
 [node name="Player" parent="." unique_id=1368745877 instance=ExtResource("4_wqliq")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=900117134]
 environment = SubResource("Environment_sk1h5")
 
+[node name="screenOverlay" parent="." unique_id=356785627 instance=ExtResource("3_q74ym")]
+
 [node name="VisualOverlay" parent="." unique_id=1392776971 instance=ExtResource("2_pgnb3")]
-layer = 22
+
+[node name="fps count" parent="." unique_id=2102728234 instance=ExtResource("1_6i0dp")]
