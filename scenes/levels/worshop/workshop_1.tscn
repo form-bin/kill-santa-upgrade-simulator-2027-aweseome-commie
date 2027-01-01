@@ -1,20 +1,20 @@
 [gd_scene format=4 uid="uid://dvtju7nbi51me"]
 
-[ext_resource type="PackedScene" uid="uid://dglvvs45ctimg" path="res://scenes/visual_overlay.tscn" id="1_2ajor"]
-[ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="1_fwaf7"]
-[ext_resource type="PackedScene" uid="uid://duktgwrsu53pm" path="res://scenes/fps_count.tscn" id="1_tgomc"]
-[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_ydfpy"]
-[ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="2_udexl"]
-[ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_5for5"]
-[ext_resource type="Material" uid="uid://1txje77a47hm" path="res://assets/textures/special/clip.tres" id="5_5for5"]
-[ext_resource type="Material" uid="uid://ccfq8f84pae5p" path="res://assets/textures/special/skip.tres" id="5_fwaf7"]
-[ext_resource type="Material" uid="uid://blpitp8jpc4yn" path="res://assets/textures/world/Holiday_Glass_03-128x128.tres" id="8_7nqm0"]
-[ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="8_8thii"]
-[ext_resource type="AudioStream" uid="uid://b0k6f4mv2yww" path="res://music/Santa's Workshop 1.wav" id="10_xn2cx"]
-[ext_resource type="Texture2D" uid="uid://ii37af70ky4s" path="res://Textures/Logo2.png" id="12_dmnip"]
+[ext_resource type="PackedScene" uid="uid://dglvvs45ctimg" path="res://scenes/visual_overlay.tscn" id="1_4wr01"]
+[ext_resource type="PackedScene" uid="uid://duktgwrsu53pm" path="res://scenes/fps_count.tscn" id="2_fvacq"]
+[ext_resource type="PackedScene" uid="uid://b2fymvus0bmw2" path="res://Player/player.tscn" id="3_c7afr"]
+[ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_mhj01"]
+[ext_resource type="AudioStream" uid="uid://b0k6f4mv2yww" path="res://music/Santa's Workshop 1.wav" id="5_p00ts"]
+[ext_resource type="Texture2D" uid="uid://ii37af70ky4s" path="res://Textures/Logo2.png" id="6_8caqy"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="7_jk3qa"]
+[ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="8_wna26"]
+[ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="9_t6vui"]
+[ext_resource type="Material" uid="uid://1txje77a47hm" path="res://assets/textures/special/clip.tres" id="10_pw1ig"]
+[ext_resource type="Material" uid="uid://ccfq8f84pae5p" path="res://assets/textures/special/skip.tres" id="11_7uboj"]
+[ext_resource type="Material" uid="uid://blpitp8jpc4yn" path="res://assets/textures/world/Holiday_Glass_03-128x128.tres" id="12_sxr24"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0evd2"]
-panorama = ExtResource("12_dmnip")
+panorama = ExtResource("6_8caqy")
 
 [sub_resource type="Sky" id="Sky_ny4h2"]
 sky_material = SubResource("PanoramaSkyMaterial_0evd2")
@@ -30,7 +30,7 @@ agent_radius = 0.1
 agent_max_climb = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dmnip"]
-albedo_texture = ExtResource("4_5for5")
+albedo_texture = ExtResource("9_t6vui")
 metallic_specular = 0.0
 texture_filter = 2
 
@@ -53,7 +53,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA2ADcAOAA5ADoAOAA6ADsAPAA9AD4APAA+AD8AQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABaAFsAXABdAF4AXABeAF8AYABhAGIAYABiAGMAZABlAGYAZABmAGcAaABpAGoAaABqAGsAbABtAG4AbABuAG8AcABxAHIAcAByAHMAdAB1AHYAdAB2AHcAeAB5AHoAeAB6AHsAfAB9AH4AfAB+AH8AgACBAIIAgACCAIMAhACFAIYAhACGAIcAiACJAIoAiACKAIsAjACNAI4AjACOAI8A"),
-"material": ExtResource("5_5for5"),
+"material": ExtResource("10_pw1ig"),
 "name": "special/clip",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -65,7 +65,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8A"),
-"material": ExtResource("5_fwaf7"),
+"material": ExtResource("11_7uboj"),
 "name": "special/skip",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -77,7 +77,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 720,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA2ADcAOAA5ADoAOAA6ADsAPAA9AD4APAA+AD8AQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABaAFsAXABdAF4AXABeAF8AYABhAGIAYABiAGMAZABlAGYAZABmAGcAaABpAGoAaABqAGsAbABtAG4AbABuAG8AcABxAHIAcAByAHMAdAB1AHYAdAB2AHcAeAB5AHoAeAB6AHsAfAB9AH4AfAB+AH8AgACBAIIAgACCAIMAhACFAIYAhACGAIcAiACJAIoAiACKAIsAjACNAI4AjACOAI8AkACRAJIAkACSAJMAlACVAJYAlACWAJcAmACZAJoAmACaAJsAnACdAJ4AnACeAJ8AoAChAKIAoACiAKMApAClAKYApACmAKcAqACpAKoAqACqAKsArACtAK4ArACuAK8AsACxALIAsACyALMAtAC1ALYAtAC2ALcAuAC5ALoAuAC6ALsAvAC9AL4AvAC+AL8AwADBAMIAwADCAMMAxADFAMYAxADGAMcAyADJAMoAyADKAMsAzADNAM4AzADOAM8A0ADRANIA0ADSANMA1ADVANYA1ADWANcA2ADZANoA2ADaANsA3ADdAN4A3ADeAN8A4ADhAOIA4ADiAOMA5ADlAOYA5ADmAOcA6ADpAOoA6ADqAOsA7ADtAO4A7ADuAO8A8ADxAPIA8ADyAPMA9AD1APYA9AD2APcA+AD5APoA+AD6APsA/AD9AP4A/AD+AP8AAAEBAQIBAAECAQMBBAEFAQYBBAEGAQcBCAEJAQoBCAEKAQsBDAENAQ4BDAEOAQ8BEAERARIBEAESARMBFAEVARYBFAEWARcBGAEZARoBGAEaARsBHAEdAR4BHAEeAR8BIAEhASIBIAEiASMBJAElASYBJAEmAScBKAEpASoBKAEqASsBLAEtAS4BLAEuAS8BMAExATIBMAEyATMBNAE1ATYBNAE2ATcBOAE5AToBOAE6ATsBPAE9AT4BPAE+AT8BQAFBAUIBQAFCAUMBRAFFAUYBRAFGAUcBSAFJAUoBSAFKAUsBTAFNAU4BTAFOAU8BUAFRAVIBUAFSAVMBVAFVAVYBVAFWAVcBWAFZAVoBWAFaAVsBXAFdAV4BXAFeAV8BYAFhAWIBYAFiAWMBZAFlAWYBZAFmAWcBaAFpAWoBaAFqAWsBbAFtAW4BbAFuAW8BcAFxAXIBcAFyAXMBdAF1AXYBdAF2AXcBeAF5AXoBeAF6AXsBfAF9AX4BfAF+AX8BgAGBAYIBgAGCAYMBhAGFAYYBhAGGAYcBiAGJAYoBiAGKAYsBjAGNAY4BjAGOAY8BkAGRAZIBkAGSAZMBlAGVAZYBlAGWAZcBmAGZAZoBmAGaAZsBnAGdAZ4BnAGeAZ8BoAGhAaIBoAGiAaMBpAGlAaYBpAGmAacBqAGpAaoBqAGqAasBrAGtAa4BrAGuAa8BsAGxAbIBsAGyAbMBtAG1AbYBtAG2AbcBuAG5AboBuAG6AbsBvAG9Ab4BvAG+Ab8BwAHBAcIBwAHCAcMBxAHFAcYBxAHGAccByAHJAcoByAHKAcsBzAHNAc4BzAHOAc8B0AHRAdIB0AHSAdMB1AHVAdYB1AHWAdcB2AHZAdoB2AHaAdsB3AHdAd4B3AHeAd8B"),
-"material": ExtResource("8_7nqm0"),
+"material": ExtResource("12_sxr24"),
 "name": "world/Holiday_Glass_03-128x128",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -1053,161 +1053,161 @@ points = PackedVector3Array(-42.5, 9, 16.5, -42.5, 5.5, 16.5, -53, 9, 16.5, -53,
 
 [node name="Workshop1" type="Node3D" unique_id=933750025]
 
-[node name="VisualOverlay" parent="." unique_id=1392776971 instance=ExtResource("1_2ajor")]
+[node name="VisualOverlay" parent="." unique_id=1392776971 instance=ExtResource("1_4wr01")]
 
-[node name="fps count" parent="." unique_id=2102728234 instance=ExtResource("1_tgomc")]
+[node name="fps count" parent="." unique_id=2102728234 instance=ExtResource("2_fvacq")]
 
-[node name="Player" parent="." unique_id=1368745877 instance=ExtResource("1_fwaf7")]
+[node name="Player" parent="." unique_id=1368745877 instance=ExtResource("3_c7afr")]
 transform = Transform3D(0.017427245, 0, 0.9898466, 0, 0.99, 0, -0.9898466, 0, 0.017427245, 10.508039, 4.3362575, -0.28538108)
 
 [node name="Elves" type="Node3D" parent="." unique_id=1209620343]
 
-[node name="Elf1" parent="Elves" unique_id=319216035 instance=ExtResource("8_8thii")]
+[node name="Elf1" parent="Elves" unique_id=319216035 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -21.880547, 1.749627, 12.205256)
 
-[node name="Elf2" parent="Elves" unique_id=1652905997 instance=ExtResource("8_8thii")]
+[node name="Elf2" parent="Elves" unique_id=1652905997 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -21.880547, 1.749627, 5.8109694)
 
-[node name="Elf3" parent="Elves" unique_id=663888434 instance=ExtResource("8_8thii")]
+[node name="Elf3" parent="Elves" unique_id=663888434 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -21.880547, 1.749627, -3.362544)
 
-[node name="Elf4" parent="Elves" unique_id=596276881 instance=ExtResource("8_8thii")]
+[node name="Elf4" parent="Elves" unique_id=596276881 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -21.880547, 1.749627, -10.053812)
 
-[node name="Elf5" parent="Elves" unique_id=580651402 instance=ExtResource("8_8thii")]
+[node name="Elf5" parent="Elves" unique_id=580651402 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -21.880547, 1.749627, -13.00216)
 
-[node name="Elf7" parent="Elves" unique_id=108785503 instance=ExtResource("8_8thii")]
+[node name="Elf7" parent="Elves" unique_id=108785503 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -10.452648, 1.749627, 12.205256)
 
-[node name="Elf8" parent="Elves" unique_id=56930395 instance=ExtResource("8_8thii")]
+[node name="Elf8" parent="Elves" unique_id=56930395 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -1.3681774, 1.749627, 12.205256)
 
-[node name="Elf10" parent="Elves" unique_id=417146279 instance=ExtResource("8_8thii")]
+[node name="Elf10" parent="Elves" unique_id=417146279 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -10.452648, 1.749627, -10.053812)
 
-[node name="Elf12" parent="Elves" unique_id=446440750 instance=ExtResource("8_8thii")]
+[node name="Elf12" parent="Elves" unique_id=446440750 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -10.452648, 1.749627, -11.798107)
 
-[node name="Elf13" parent="Elves" unique_id=3664203 instance=ExtResource("8_8thii")]
+[node name="Elf13" parent="Elves" unique_id=3664203 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -6.796625, 1.749627, -13.00216)
 
-[node name="Elf6" parent="Elves" unique_id=1270323259 instance=ExtResource("8_8thii")]
+[node name="Elf6" parent="Elves" unique_id=1270323259 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -56.470158, 6.2496276, -7.0373464)
 
-[node name="Elf14" parent="Elves" unique_id=769138056 instance=ExtResource("8_8thii")]
+[node name="Elf14" parent="Elves" unique_id=769138056 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -37.69219, 1.968554, 53.409164)
 
-[node name="Elf36" parent="Elves" unique_id=967511198 instance=ExtResource("8_8thii")]
+[node name="Elf36" parent="Elves" unique_id=967511198 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -51.710335, 1.968554, 31.60176)
 
-[node name="Elf37" parent="Elves" unique_id=1805393589 instance=ExtResource("8_8thii")]
+[node name="Elf37" parent="Elves" unique_id=1805393589 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -51.625233, 6.3531785, 63.648808)
 
-[node name="Elf38" parent="Elves" unique_id=521759181 instance=ExtResource("8_8thii")]
+[node name="Elf38" parent="Elves" unique_id=521759181 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -41.1833, 6.3531785, 61.323544)
 
-[node name="Elf16" parent="Elves" unique_id=137880718 instance=ExtResource("8_8thii")]
+[node name="Elf16" parent="Elves" unique_id=137880718 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -37.54401, 1.9685545, 49.67101)
 
-[node name="Elf15" parent="Elves" unique_id=318654566 instance=ExtResource("8_8thii")]
+[node name="Elf15" parent="Elves" unique_id=318654566 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -37.058056, 1.9685543, 44.215828)
 
-[node name="Elf23" parent="Elves" unique_id=1013717683 instance=ExtResource("8_8thii")]
+[node name="Elf23" parent="Elves" unique_id=1013717683 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -36.643406, 1.9685543, 35.736008)
 
-[node name="Elf24" parent="Elves" unique_id=1970849358 instance=ExtResource("8_8thii")]
+[node name="Elf24" parent="Elves" unique_id=1970849358 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -45.824467, 7.362007, 36.845173)
 
-[node name="Elf25" parent="Elves" unique_id=1478152174 instance=ExtResource("8_8thii")]
+[node name="Elf25" parent="Elves" unique_id=1478152174 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -42.339615, 7.362007, 36.44628)
 
-[node name="Elf26" parent="Elves" unique_id=1137252296 instance=ExtResource("8_8thii")]
+[node name="Elf26" parent="Elves" unique_id=1137252296 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -42.169926, 10.259859, 19.590641)
 
-[node name="Elf27" parent="Elves" unique_id=1564350209 instance=ExtResource("8_8thii")]
+[node name="Elf27" parent="Elves" unique_id=1564350209 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -38.18432, 10.259859, 19.590641)
 
-[node name="Elf28" parent="Elves" unique_id=1546122766 instance=ExtResource("8_8thii")]
+[node name="Elf28" parent="Elves" unique_id=1546122766 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -52.321964, 11.443455, 22.265804)
 
-[node name="Elf29" parent="Elves" unique_id=1939340863 instance=ExtResource("8_8thii")]
+[node name="Elf29" parent="Elves" unique_id=1939340863 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -52.321964, 11.443455, 30.739452)
 
-[node name="Elf30" parent="Elves" unique_id=429381904 instance=ExtResource("8_8thii")]
+[node name="Elf30" parent="Elves" unique_id=429381904 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -52.321964, 11.443455, 35.89422)
 
-[node name="Elf31" parent="Elves" unique_id=1463601550 instance=ExtResource("8_8thii")]
+[node name="Elf31" parent="Elves" unique_id=1463601550 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -52.321964, 11.443455, 43.26982)
 
-[node name="Elf32" parent="Elves" unique_id=521188983 instance=ExtResource("8_8thii")]
+[node name="Elf32" parent="Elves" unique_id=521188983 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -52.321964, 11.443455, 52.769695)
 
-[node name="Elf33" parent="Elves" unique_id=138425611 instance=ExtResource("8_8thii")]
+[node name="Elf33" parent="Elves" unique_id=138425611 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -39.832123, 7.8724976, 69.76358)
 
-[node name="Elf34" parent="Elves" unique_id=1234486832 instance=ExtResource("8_8thii")]
+[node name="Elf34" parent="Elves" unique_id=1234486832 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -39.832123, 7.8724976, 71.89123)
 
-[node name="Elf35" parent="Elves" unique_id=118314445 instance=ExtResource("8_8thii")]
+[node name="Elf35" parent="Elves" unique_id=118314445 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -39.832123, 2.426383, 71.89123)
 
-[node name="Elf17" parent="Elves" unique_id=2102354540 instance=ExtResource("8_8thii")]
+[node name="Elf17" parent="Elves" unique_id=2102354540 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -45.100796, 1.9685543, 39.055733)
 
-[node name="Elf18" parent="Elves" unique_id=306969433 instance=ExtResource("8_8thii")]
+[node name="Elf18" parent="Elves" unique_id=306969433 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -42.69141, 1.9685544, 30.792362)
 
-[node name="Elf19" parent="Elves" unique_id=1426054194 instance=ExtResource("8_8thii")]
+[node name="Elf19" parent="Elves" unique_id=1426054194 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -52.32655, 1.9685544, 20.72651)
 
-[node name="Elf20" parent="Elves" unique_id=25071424 instance=ExtResource("8_8thii")]
+[node name="Elf20" parent="Elves" unique_id=25071424 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -46.88658, 1.9685544, 20.617985)
 
-[node name="Elf21" parent="Elves" unique_id=1671648592 instance=ExtResource("8_8thii")]
+[node name="Elf21" parent="Elves" unique_id=1671648592 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -42.11933, 1.9685544, 20.694319)
 
-[node name="Elf22" parent="Elves" unique_id=113088274 instance=ExtResource("8_8thii")]
+[node name="Elf22" parent="Elves" unique_id=113088274 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -38.259315, 1.9685544, 19.877268)
 
-[node name="Elf9" parent="Elves" unique_id=1964772908 instance=ExtResource("8_8thii")]
+[node name="Elf9" parent="Elves" unique_id=1964772908 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -56.22316, 1.7496275, -7.598357)
 
-[node name="Elf11" parent="Elves" unique_id=1192911699 instance=ExtResource("8_8thii")]
+[node name="Elf11" parent="Elves" unique_id=1192911699 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -71.657166, 10.309623, 3.7498245)
 
-[node name="Elf39" parent="Elves" unique_id=1894046503 instance=ExtResource("8_8thii")]
+[node name="Elf39" parent="Elves" unique_id=1894046503 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -63.07197, 1.7496275, 25.235596)
 
-[node name="Elf40" parent="Elves" unique_id=1004652133 instance=ExtResource("8_8thii")]
+[node name="Elf40" parent="Elves" unique_id=1004652133 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -63.12346, 1.7496275, 32.30482)
 
-[node name="Elf41" parent="Elves" unique_id=476188119 instance=ExtResource("8_8thii")]
+[node name="Elf41" parent="Elves" unique_id=476188119 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -75.64366, 1.7496275, 33.555008)
 
-[node name="Elf42" parent="Elves" unique_id=955553195 instance=ExtResource("8_8thii")]
+[node name="Elf42" parent="Elves" unique_id=955553195 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -67.119064, 1.7496275, 34.533726)
 
-[node name="Elf43" parent="Elves" unique_id=642233094 instance=ExtResource("8_8thii")]
+[node name="Elf43" parent="Elves" unique_id=642233094 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -79.94121, 1.7496275, 24.796276)
 
-[node name="Elf44" parent="Elves" unique_id=1873747061 instance=ExtResource("8_8thii")]
+[node name="Elf44" parent="Elves" unique_id=1873747061 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -67.643135, 1.7496275, 29.917877)
 
-[node name="Elf45" parent="Elves" unique_id=2020695131 instance=ExtResource("8_8thii")]
+[node name="Elf45" parent="Elves" unique_id=2020695131 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -97.49094, 3.7496276, 44.43526)
 
-[node name="Elf46" parent="Elves" unique_id=2011587814 instance=ExtResource("8_8thii")]
+[node name="Elf46" parent="Elves" unique_id=2011587814 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -93.31385, 3.7496276, 44.69904)
 
-[node name="Elf47" parent="Elves" unique_id=1635582302 instance=ExtResource("8_8thii")]
+[node name="Elf47" parent="Elves" unique_id=1635582302 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -97.99791, 3.7496276, 48.864162)
 
-[node name="Elf48" parent="Elves" unique_id=583413211 instance=ExtResource("8_8thii")]
+[node name="Elf48" parent="Elves" unique_id=583413211 instance=ExtResource("4_mhj01")]
 transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -94.70343, 3.7496276, 49.637833)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=311430482]
-stream = ExtResource("10_xn2cx")
+stream = ExtResource("5_p00ts")
 volume_db = 7.519
 pitch_scale = 1.08
 autoplay = true
@@ -1219,9 +1219,9 @@ environment = SubResource("Environment_f253b")
 navigation_mesh = SubResource("NavigationMesh_1mpct")
 
 [node name="FuncGodotMap" type="Node3D" parent="NavigationRegion3D" unique_id=362142622]
-script = ExtResource("1_ydfpy")
+script = ExtResource("7_jk3qa")
 local_map_file = "uid://dpcsyn3cmnxtp"
-map_settings = ExtResource("2_udexl")
+map_settings = ExtResource("8_wna26")
 metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
 
 [node name="entity_0_worldspawn" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=648199293]
