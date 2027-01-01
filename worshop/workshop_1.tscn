@@ -2690,6 +2690,7 @@ environment = SubResource("Environment_f253b")
 transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, -34.25552, 1.6023145, -2.314814)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=205976938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001329422, 0.026762962, -0.00025606155)
 navigation_mesh = SubResource("NavigationMesh_xcpso")
 
 [node name="FuncGodotMap" type="Node3D" parent="NavigationRegion3D" unique_id=362142622]
