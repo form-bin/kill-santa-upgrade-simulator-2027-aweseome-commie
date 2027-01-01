@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://cpaio6vcyrokr"
+path="res://.godot/imported/industrialDraft.map-4f93ae21c59fa9cc46a52a9cf0fb396c.tres"
+
+[deps]
+
+source_file="res://scenes/levels/industrial/industrialDraft.map"
+dest_files=["res://.godot/imported/industrialDraft.map-4f93ae21c59fa9cc46a52a9cf0fb396c.tres"]
+
+[params]
+

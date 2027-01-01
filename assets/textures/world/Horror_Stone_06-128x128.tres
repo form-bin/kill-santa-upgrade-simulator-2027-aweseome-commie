@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bwqru8mwpguox"]
+
+[ext_resource type="Texture2D" uid="uid://tlg085nooarl" path="res://assets/textures/world/Horror_Stone_06-128x128.png" id="1_d7b37"]
+
+[resource]
+albedo_texture = ExtResource("1_d7b37")
+metallic_specular = 0.0
+texture_filter = 2

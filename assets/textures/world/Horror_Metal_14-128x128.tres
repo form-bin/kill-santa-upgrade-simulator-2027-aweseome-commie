@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dc1cu5wbmq2wu"]
+
+[ext_resource type="Texture2D" uid="uid://dqtw6t62gyiif" path="res://assets/textures/world/Horror_Metal_14-128x128.png" id="1_mj53q"]
+
+[resource]
+albedo_texture = ExtResource("1_mj53q")
+metallic_specular = 0.0
+texture_filter = 2
