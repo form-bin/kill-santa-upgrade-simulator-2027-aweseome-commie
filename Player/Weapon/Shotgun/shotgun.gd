@@ -16,7 +16,7 @@ signal fired(ammo_used: int)
 @export var air_upward_boost_multiplier := 0.0
 @export var recoil_uses_camera_direction := true
 
-# Crosshair (matches the pistol script's setup)
+# crosshair matches the pistol scripts setup
 @export var crosshair: Control
 @export var crosshair_fallback_distance := 100.0
 @export var crosshair_smooth_speed := 25.0

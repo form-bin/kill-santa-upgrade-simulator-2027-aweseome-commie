@@ -509,7 +509,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 [physics]
 
 3d/physics_engine="Jolt Physics"
-3d/default_gravity=14.351999999999997
+3d/default_gravity=15.731000000000002
+3d/default_gravity_vector=Vector3(0, 0.334, 0)
 
 [rendering]
 
