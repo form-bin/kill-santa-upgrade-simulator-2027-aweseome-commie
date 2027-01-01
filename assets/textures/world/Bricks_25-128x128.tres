@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bcqicg3tr6k5d"]
+
+[ext_resource type="Texture2D" uid="uid://o54580whdd3a" path="res://assets/textures/world/Bricks_25-128x128.png" id="1_icfuv"]
+
+[resource]
+albedo_texture = ExtResource("1_icfuv")
+metallic_specular = 0.0
+texture_filter = 2

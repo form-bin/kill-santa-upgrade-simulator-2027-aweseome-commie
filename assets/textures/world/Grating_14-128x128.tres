@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bowmgm7ouox05"]
+
+[ext_resource type="Texture2D" uid="uid://ckijw2gpiju6o" path="res://assets/textures/world/Grating_14-128x128.png" id="1_cw2ot"]
+
+[resource]
+albedo_texture = ExtResource("1_cw2ot")
+metallic_specular = 0.0
+texture_filter = 2

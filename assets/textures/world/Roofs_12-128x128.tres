@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c8k3xullh1nkh"]
+
+[ext_resource type="Texture2D" uid="uid://b7l32owy6ye0f" path="res://assets/textures/world/Roofs_12-128x128.png" id="1_qbm7a"]
+
+[resource]
+albedo_texture = ExtResource("1_qbm7a")
+metallic_specular = 0.0
+texture_filter = 2

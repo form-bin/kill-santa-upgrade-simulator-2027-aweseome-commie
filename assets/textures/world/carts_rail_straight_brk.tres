@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dluuo270p71bk"]
+
+[ext_resource type="Texture2D" uid="uid://cjx7nfm0bjbgw" path="res://assets/textures/world/carts_rail_straight_brk.png" id="1_ep6nn"]
+
+[resource]
+albedo_texture = ExtResource("1_ep6nn")
+metallic_specular = 0.0
+texture_filter = 2

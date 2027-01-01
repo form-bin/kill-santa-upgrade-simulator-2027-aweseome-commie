@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dj1qa66afghry"]
+
+[ext_resource type="Texture2D" uid="uid://ba8bu2ua3ff3m" path="res://assets/textures/world/Gem_03-128x128.png" id="1_ossy1"]
+
+[resource]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.12156863)
+albedo_texture = ExtResource("1_ossy1")
+metallic_specular = 0.0
+texture_filter = 2

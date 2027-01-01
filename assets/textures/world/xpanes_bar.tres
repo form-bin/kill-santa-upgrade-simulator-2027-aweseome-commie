@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bttor3kaa66xm"]
+
+[ext_resource type="Texture2D" uid="uid://bt6grqe78k4jk" path="res://assets/textures/world/xpanes_bar.png" id="1_imq1s"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_imq1s")
+metallic_specular = 0.0
+texture_filter = 2

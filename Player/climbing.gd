@@ -16,6 +16,11 @@ extends Node
 @export var climb_air_boost := 0.85
 # changes endd
 
+# block climbing/grappling on collision layer 11 (bit 10)
+const NO_CLIMB_LAYER_BIT := 1 << 10
+@export var block_climb_layer_11 := true
+@export var climb_check_dist := 3.5
+
 # grapple rig stuff
 @export var grapple_body_scene: PackedScene
 @export var grapple_anchor_texture: Texture2D
@@ -47,8 +52,26 @@ var _g_body: RigidBody3D; var _g_anchor: Sprite3D
 var _g_pt := Vector3.ZERO; var _g_norm := Vector3.UP
 var _g_t := 0.0; var _g_locked := false
 
+func _is_blocked_by_layer_11(obj: Object) -> bool:
+	if not block_climb_layer_11 or not (obj is CollisionObject3D):
+		return false
+	return ((obj as CollisionObject3D).collision_layer & NO_CLIMB_LAYER_BIT) != 0
+
+func _is_aiming_at_no_climb() -> bool:
+	if not block_climb_layer_11 or not camera or not player:
+		return false
+	var from := camera.global_position
+	var to := from + (-camera.global_transform.basis.z * climb_check_dist)
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.exclude = [player.get_rid()]
+	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return false
+	return _is_blocked_by_layer_11(hit.get("collider"))
+
 func set_active(enabled: bool) -> void:
 	active = enabled
+
 	# 
 	for h in [left_hand, right_hand]:
 		if h: h.set_active(enabled)
@@ -93,15 +116,10 @@ func register_enemy_kill(amount := 1) -> void:
 func _emit_grapple_state() -> void:
 	grapple_charge_changed.emit(grapple_kills, grapple_kills_required, can_throw_grapple)
 
-#dude i dont friggin knowww i dont know any of this codeee 
-#either i copy from a youtube video and dont know how it works
-#or i use ai and i dont know how that works either
-#or i write it and i dont know how it works
-#code friggin sucks claude make me a game
-
 func _on_body_hit(other: Node) -> void:
-	# ignore self or random non stick layers
+	# ignore self, layer 11, or random non stick layers
 	if not is_instance_valid(_g_body) or other == player: return
+	if _is_blocked_by_layer_11(other): return
 	if not (other is CollisionObject3D) or (other.collision_layer & grapple_stick_layers) == 0: return
 	_g_pt = _g_body.global_position
 	# fake a surface normal from reverse velocity if it barely moved(???)
@@ -133,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	#new chunk for climb air stuff (changes here)
 	_fling_t = maxf(0.0, _fling_t - delta); _jcd = maxf(0.0, _jcd - delta); _air_boost_t = maxf(0.0, _air_boost_t - delta)
 	# changes endd
+
 	if not player: return
 
 	# only boost gravity after a wall-jump (compensating for player.gd's 1x gravity)
@@ -167,7 +186,8 @@ func _physics_process(delta: float) -> void:
 		# drop both hands and launch off the wall
 		var jump_norm := Vector3.ZERO; var hands := 0
 		for h in [left_hand, right_hand]:
-			if h and h.gripping: jump_norm += h.hold_normal; hands += 1; if h.has_method("force_reset"): h.force_reset()
+			if h and h.gripping:
+				jump_norm += h.hold_normal; hands += 1; if h.has_method("force_reset"): h.force_reset()
 		jump_norm = jump_norm.normalized() if jump_norm.length_squared() > 0.0001 else -camera.global_transform.basis.z
 		#new chunk for climb air stuff (changes here)
 		_jcd = jump_cd; _fling_t = fling_gravity_time; _air_boost_t = climb_air_boost
@@ -175,11 +195,16 @@ func _physics_process(delta: float) -> void:
 		player.velocity = Vector3(jump_norm.x * fling_back, fling_up * (dual_mult if hands == 2 else 1.0), jump_norm.z * fling_back); return
 
 	# poll left/right hand inputs
+	var aim_blocked := _is_aiming_at_no_climb()
 	for a in [["climb_left", left_hand], ["climb_right", right_hand]]:
 		var h = a[1]
 		if not h or _jcd > 0.0: continue
 		if Input.is_action_just_released(a[0]): h.release()
-		elif not h.gripping and Input.is_action_pressed(a[0]): h.try_grab(camera, player.get_rid())
+		elif not h.gripping and Input.is_action_pressed(a[0]) and not aim_blocked: h.try_grab(camera, player.get_rid())
+		if h.gripping and _is_blocked_by_layer_11(h.get("hold_collider")):
+			if h.has_method("force_reset"): h.force_reset()
+			else: h.release()
+
 	if not is_climbing(): return
 
 	# average held points/normals and cancel velocity pushing straight into the wall

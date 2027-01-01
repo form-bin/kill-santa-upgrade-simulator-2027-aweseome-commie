@@ -184,11 +184,8 @@ fire_rate = 0.1
 ammo = 70
 sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
 muzzle_light = NodePath("Muzzle Flash")
-muzzle_flash_duration = 0.1
 muzzle_light2d = NodePath("Control/CanvasLayer/MuzzleFlash2")
-muzzle_flash_2d_energy = 17.955
 tear_rect = NodePath("Control/ShaderLayer/ShaderRect")
-tear_strength = 5.08
 crosshair = NodePath("Control/CanvasLayer/Crosshair")
 
 [node name="Control" type="Control" parent="." unique_id=1619735114]

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bxtayylnvb0yg"]
+
+[ext_resource type="Shader" uid="uid://ck8pd7fjmh1he" path="res://Player/climb.gdshader" id="1_in28s"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_in28s")
+shader_parameter/tint = Color(1, 0.12, 0.35, 0.55)

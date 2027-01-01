@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dk7460sifl4wp"]
+
+[ext_resource type="Texture2D" uid="uid://dmi63gd1d5em0" path="res://assets/textures/world/default_fence_junglewood.png" id="1_2s8hf"]
+
+[resource]
+albedo_texture = ExtResource("1_2s8hf")
+metallic_specular = 0.0
+texture_filter = 2

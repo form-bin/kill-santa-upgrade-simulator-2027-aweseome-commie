@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://dhrrs2u0j5pmy"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_m6qsr"]
+
+[resource]
+script = ExtResource("1_m6qsr")
+collision_shape_type = 2
+collision_layer = 1025
+collision_mask = 1025
+classname = "Not_climb"
+node_class = "StaticBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

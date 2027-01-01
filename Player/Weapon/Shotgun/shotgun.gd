@@ -4,94 +4,44 @@ signal fired(ammo_used: int)
 
 @export var damage := 25
 @export var pellets := 1
-@export var spread := 0.00
+@export var spread := 0.0
 @export var fire_rate := 0.45
 @export var ammo := 20
 @export var ammo_cost := 1
-#@export var muzzle_ray: RayCast3D
-@onready var muzzle_ray: RayCast3D = $RayCast3D
-@export var sprite: AnimatedSprite2D
 
-#muzzle flash
-@export var muzzle_light: OmniLight3D
-@export var muzzle_flash_energy := 12.0
-@export var muzzle_flash_duration := 0.06
+@export var player_body: Node3D
+@export var recoil_force := 12.0
+@export var recoil_upward_boost := 2.0
+@export var air_recoil_multiplier := 0.35
+@export var air_upward_boost_multiplier := 0.0
+@export var recoil_uses_camera_direction := true
 
-@export var muzzle_light2d: PointLight2D
-@export var muzzle_flash_2d_energy := 4.0
-
-var flash_timer := 0.0
-
-#shader thing
-@export var tear_rect: ColorRect
-@export var tear_strength := 0.9
-
-# Crosshair
+# Crosshair (matches the pistol script's setup)
 @export var crosshair: Control
 @export var crosshair_fallback_distance := 100.0
 @export var crosshair_smooth_speed := 25.0
-var _camera: Camera3D
-
-var _cooldown := 0.0
-var _firing := false
-
-#crosshair color
 @export var crosshair_normal_color := Color.WHITE
 @export var crosshair_enemy_color := Color(1.0, 0.2, 0.2, 1.0)
 
+@export var sprite: AnimatedSprite2D
+@onready var muzzle_ray: RayCast3D = $RayCast3D
+
+var _camera: Camera3D
+var _cooldown := 0.0
+var _firing := false
 
 func _ready() -> void:
 	_camera = get_viewport().get_camera_3d()
-	if sprite and not sprite.animation_finished.is_connected(_on_sprite_animation_finished):
-		sprite.animation_finished.connect(_on_sprite_animation_finished)
-	_apply_flash(0.0)
+	if player_body == null:
+		player_body = _find_body()
+	if sprite and not sprite.animation_finished.is_connected(_on_anim_finished):
+		sprite.animation_finished.connect(_on_anim_finished)
 
 func _process(delta: float) -> void:
 	if _cooldown > 0.0:
 		_cooldown = maxf(0.0, _cooldown - delta)
 
 	_update_crosshair(delta)
-
-	#muzzle flash
-	if flash_timer > 0.0:
-		flash_timer = maxf(0.0, flash_timer - delta)
-		_apply_flash(flash_timer / maxf(muzzle_flash_duration, 0.001))
-
-
-#func for color
-func _find_damageable_target(collider: Object) -> Object:
-	var hit := collider
-	while hit and not hit.has_method("take_damage") and not hit.has_method("die"):
-		hit = hit.get_parent()
-	if hit and (hit.has_method("take_damage") or hit.has_method("die")):
-		return hit
-	return null
-
-
-#func for shader
-func _apply_flash(t: float) -> void:
-	var active := t > 0.001
-	# snap decay curve
-	var snap_t := t * t
-
-	if muzzle_light:
-		muzzle_light.visible = active
-		muzzle_light.light_energy = muzzle_flash_energy * t
-	if muzzle_light2d:
-		muzzle_light2d.visible = active
-		muzzle_light2d.energy = muzzle_flash_2d_energy * t
-	if tear_rect and tear_rect.material is ShaderMaterial:
-		var mat := tear_rect.material as ShaderMaterial
-		tear_rect.visible = active
-		mat.set_shader_parameter("intensity", tear_strength * snap_t)
-		if active and crosshair:
-			var vp_size := get_viewport().get_visible_rect().size
-			if vp_size.x > 0.0 and vp_size.y > 0.0:
-				var uv_center := (crosshair.global_position / vp_size).clamp(Vector2.ZERO, Vector2.ONE)
-				mat.set_shader_parameter("center", uv_center)
-				mat.set_shader_parameter("aspect_ratio", vp_size.x / vp_size.y)
-
-
 
 func _update_crosshair(delta: float) -> void:
 	if _camera == null or not _camera.current or not _camera.is_inside_tree():
@@ -118,51 +68,49 @@ func _update_crosshair(delta: float) -> void:
 	else:
 		crosshair.global_position = screen_pos
 
-	#crosshair color (runs regardless of smoothing)
 	var on_enemy := false
 	if muzzle_ray and muzzle_ray.is_colliding():
-		on_enemy = _find_damageable_target(muzzle_ray.get_collider()) != null
+		on_enemy = _find_target(muzzle_ray.get_collider()) != null
 
 	crosshair.modulate = crosshair_enemy_color if on_enemy else crosshair_normal_color
 
 func equip() -> void:
 	visible = true
 	_firing = false
-	_set_sprite_visible(true)
-	_play_anim(["equip", "idle"])
+	if sprite:
+		sprite.visible = true
+		if sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
+			sprite.play("idle")
 
 func unequip() -> void:
 	visible = false
 	_firing = false
-	_set_sprite_visible(false)
+	if sprite:
+		sprite.visible = false
 
 func try_fire() -> bool:
 	if _cooldown > 0.0 or _firing or ammo < ammo_cost:
-		#$OutOfAmmo.play()
 		return false
 
-	_firing = true
 	_cooldown = fire_rate
+	_firing = true
 	ammo -= ammo_cost
 
-	_trigger_muzzle_flash()
+	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("fire"):
+		sprite.play("fire")
+	else:
+		_firing = false
 
-	_play_anim(["fire"])
-	if has_node("AudioStreamPlayer"):
-		$AudioStreamPlayer.play()
+	var sfx := get_node_or_null("AudioStreamPlayer")
+	if sfx and sfx is AudioStreamPlayer:
+		(sfx as AudioStreamPlayer).play()
 
-	_apply_hitscan_3d()
+	_shoot()
+	_recoil()
 	fired.emit(ammo_cost)
 	return true
 
-#muzzle flash
-func _trigger_muzzle_flash() -> void:
-	if muzzle_light == null and muzzle_light2d == null and tear_rect == null:
-		return
-	flash_timer = muzzle_flash_duration
-	_apply_flash(1.0)
-
-func _apply_hitscan_3d() -> void:
+func _shoot() -> void:
 	if muzzle_ray == null:
 		return
 
@@ -175,19 +123,52 @@ func _apply_hitscan_3d() -> void:
 		)
 		muzzle_ray.force_raycast_update()
 		if muzzle_ray.is_colliding():
-			print("collide?")
-			var hit := _find_damageable_target(muzzle_ray.get_collider())
-			if hit and hit.has_method("take_damage"):
-				hit.take_damage(damage)
-			elif hit and hit.has_method("die"):
-				hit.die()
-				print("die")
+			var target := _find_target(muzzle_ray.get_collider())
+			if target and target.has_method("take_damage"):
+				target.take_damage(damage)
+			elif target and target.has_method("die"):
+				target.die()
 	muzzle_ray.rotation = base_rot
 
-func _on_sprite_animation_finished() -> void:
-	if sprite and sprite.animation == "fire":
-		_firing = false
-		_play_anim(["idle"])
+# fling yo playa
+func _recoil() -> void:
+	var body := player_body if player_body else _find_body()
+	if body == null or recoil_force == 0.0:
+		return
+
+	if _camera == null or not _camera.current:
+		_camera = get_viewport().get_camera_3d()
+
+	var is_grounded := true
+	if body is CharacterBody3D:
+		is_grounded = (body as CharacterBody3D).is_on_floor()
+
+	var horiz_scale: float = 1.0 if is_grounded else air_recoil_multiplier
+	var vert_scale: float = 1.0 if is_grounded else air_upward_boost_multiplier
+
+	var source: Node3D = self
+	if recoil_uses_camera_direction and _camera != null:
+		source = _camera
+
+	var back_dir: Vector3 = source.global_transform.basis.z
+
+	if is_grounded:
+		# Allow upward recoil when aiming down (+Y), but block downward self-push (-Y).
+		back_dir.y = maxf(back_dir.y, 0.0)
+	# In the air, keep full 3D back_dir.y so aiming up pushes down and aiming down pushes up.
+
+	if back_dir.length_squared() < 0.0001:
+		back_dir = Vector3(body.global_transform.basis.z.x, 0.0, body.global_transform.basis.z.z)
+	back_dir = back_dir.normalized()
+
+	var impulse: Vector3 = back_dir * (recoil_force * horiz_scale) + Vector3.UP * (recoil_upward_boost * vert_scale)
+
+	if body.has_method("apply_knockback"):
+		body.apply_knockback(impulse)
+	elif body is RigidBody3D:
+		(body as RigidBody3D).apply_central_impulse(impulse)
+	elif body is CharacterBody3D:
+		(body as CharacterBody3D).velocity += impulse
 
 func get_aim_world_point(fallback_distance := 100.0) -> Vector3:
 	if muzzle_ray == null:
@@ -199,14 +180,22 @@ func get_aim_world_point(fallback_distance := 100.0) -> Vector3:
 
 	return muzzle_ray.to_global(muzzle_ray.target_position)
 
-func _set_sprite_visible(v: bool) -> void:
-	if sprite:
-		sprite.visible = v
+func _find_body() -> Node3D:
+	var n := get_parent()
+	while n:
+		if n is CharacterBody3D or n is RigidBody3D:
+			return n
+		n = n.get_parent()
+	return null
 
-func _play_anim(names: Array[String]) -> void:
-	if not sprite or not sprite.sprite_frames:
-		return
-	for anim_name in names:
-		if sprite.sprite_frames.has_animation(anim_name):
-			sprite.play(anim_name)
-			return
+func _find_target(collider: Object) -> Object:
+	var hit := collider
+	while hit and not hit.has_method("take_damage") and not hit.has_method("die"):
+		hit = hit.get_parent()
+	return hit
+
+func _on_anim_finished() -> void:
+	if sprite and sprite.animation == "fire":
+		_firing = false
+		if sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
+			sprite.play("idle")

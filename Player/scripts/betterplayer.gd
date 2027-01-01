@@ -29,9 +29,13 @@ var was_on_floor := false
 @onready var climbing: Node = $Climbing
 
 #air movement. tweak these jawns.
-@export var air_cap := 0.85
-@export var air_accel := 500.0
-@export var air_move_speed := 900.0
+@export var air_cap := 2.0
+@export var air_accel := 14.0
+@export var air_move_speed := 20.0
+#shotgun
+@export var air_control := 6.0
+@export var rj_air_control_mult := 0.5
+#shotgun
 
 var wish_dir := Vector3.ZERO
 
@@ -61,6 +65,12 @@ var _dash_gust := Vector3.ZERO
 var _dash_mask := -1
 var _was_dashing := false
 
+#rocket jump knockback
+@export var rj_time := 0.25
+@export var rj_friction := 0.2
+var _rj_timer := 0.0
+#rocket jump knockback
+
 #dash dash oooooh yeah
 func is_dashing() -> bool:
 	return _dash_timer > 0.0
@@ -78,6 +88,14 @@ func _set_dash_pass(enabled: bool) -> void:
 
 func get_move_speed() -> float:
 	return walk_speed
+
+
+#rocket jump knockback
+func apply_knockback(impulse: Vector3) -> void:
+	velocity += impulse
+	_rj_timer = rj_time
+	_snapped_to_stairs_last_frame = false
+#rocket jump knockback
 
 
 # Called when the node enters the scene tree for the first time.
@@ -98,7 +116,8 @@ func _ready() -> void:
 	#
 
 func _on_weapon_fired(_ammo_used:int) -> void:
-	camera_shake.add_trauma(5.0)
+	if camera_shake:
+		camera_shake.add_trauma(5.0)
 	print("shake")
 
 func _on_player_health_damaged(amount: float) -> void:
@@ -110,16 +129,11 @@ func _on_player_health_damaged(amount: float) -> void:
 func _unhandled_input(event):
 	if event is InputEventMouseButton:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	#elif event.is_action_pressed("ui_cancel"):
-	#	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
 			rotate_y(-event.relative.x * Settings.look_sensitivity)
-			#this is supposed to fix funny error where player looses camera restrictions after leaving the shop
 			camera.rotation.x = clamp(camera.rotation.x - event.relative.y * Settings.look_sensitivity, deg_to_rad(-90), deg_to_rad(90))
-			#camera.rotate_x(-event.relative.y * Settings.look_sensitivity)
-			#camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
 func _headbob_effect(delta):
 	headbob_time += delta * self.velocity.length()
@@ -143,52 +157,59 @@ func _jump_sound() -> void:
 	if Settings.jump_sound:
 		$Boing.play()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	pass
 
-func _handle_air_physics(delta) -> void:
-	self.velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity") * delta
+func _handle_air_physics(delta: float) -> void:
+	var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
+	self.velocity.y -= gravity * delta
 	
-	#new chunk for climb air stuff
 	var m: float = climbing.get_air_control_mult() if climbing and climbing.has_method("get_air_control_mult") else 1.0
-	# changes endd
-	
-	#yeahhhhhh
-	var cur_speed_in_wish_dir = self.velocity.dot(wish_dir)
-	#wish speed (if wish_dir > 0 length) capped to air.cap
-	#commenting this because it seems important knowledge even though i dont really know what it means
-	#new chunk for climb air stuff 
-	var capped_speed = min((air_move_speed * wish_dir).length(), air_cap * m)
-	# changes endd
-	var add_speed_till_cap = capped_speed - cur_speed_in_wish_dir
-	if add_speed_till_cap > 0:
-		#new chunk for climb air stuff 
-		var accel_speed = air_accel * air_move_speed * m * delta
-		# changes end
-		accel_speed = min(accel_speed, add_speed_till_cap)
+	var horiz_wish := Vector3(wish_dir.x, 0.0, wish_dir.z)
+	if horiz_wish.length_squared() < 0.0001:
+		return
+
+	var wish_dir_norm: Vector3 = horiz_wish.normalized()
+	var wish_speed: float = air_cap * m
+	#shotgun
+	var horiz_vel := Vector3(velocity.x, 0.0, velocity.z)
+	var cur_speed_in_wish_dir: float = horiz_vel.dot(wish_dir_norm)
+	var add_speed_till_cap: float = wish_speed - cur_speed_in_wish_dir
+
+	if add_speed_till_cap > 0.0:
+		var accel_speed: float = air_accel * wish_speed * delta
+		accel_speed = minf(accel_speed, add_speed_till_cap)
+		horiz_vel += wish_dir_norm * accel_speed
+
+	var speed: float = horiz_vel.length()
+	if air_control > 0.0 and speed > 0.001:
+		var rj_scale: float = rj_air_control_mult if _rj_timer > 0.0 else 1.0
+		var dot: float = horiz_vel.normalized().dot(wish_dir_norm)
+		if dot > 0.0:
+			var k: float = air_control * m * rj_scale * dot * dot * delta
+			horiz_vel = horiz_vel.lerp(wish_dir_norm * speed, clampf(k, 0.0, 1.0))
+
+	self.velocity.x = horiz_vel.x
+	self.velocity.z = horiz_vel.z
+	#shotgun
+
+func _handle_ground_physics(delta: float) -> void:
+	var cur_speed_in_wish_dir: float = self.velocity.dot(wish_dir)
+	var add_speed_till_cap: float = get_move_speed() - cur_speed_in_wish_dir
+	if add_speed_till_cap > 0.0:
+		var accel_speed: float = minf(ground_accel * delta * get_move_speed(), add_speed_till_cap)
 		self.velocity += accel_speed * wish_dir
 
-func _handle_ground_physics(delta) -> void:
-	#kinda like air movement but on the ground guhhhhhh puibnubh based adrew tate
-	var cur_speed_in_wish_dir = self.velocity.dot(wish_dir)
-	var add_speed_till_cap = get_move_speed() - cur_speed_in_wish_dir
-	if add_speed_till_cap > 0:
-		var accel_speed = ground_accel * delta * get_move_speed()
-		accel_speed = min(accel_speed, add_speed_till_cap)
-		self.velocity += accel_speed * wish_dir
-	
-	#friction boiiii frick boiii
-	var control = max(self.velocity.length(), ground_decel)
-	var drop = control * ground_friction * delta
-	var new_speed = max(self.velocity.length() - drop, 0.0)
-	if self.velocity.length() > 0:
+	var mult: float = rj_friction if _rj_timer > 0.0 else 1.0
+	var control: float = maxf(self.velocity.length(), ground_decel)
+	var drop: float = control * ground_friction * mult * delta
+	var new_speed: float = maxf(self.velocity.length() - drop, 0.0)
+	if self.velocity.length() > 0.0:
 		new_speed /= self.velocity.length()
 	self.velocity *= new_speed
 	
 	_headbob_effect(delta)
 
-# NEW: stair & ladder helpers from FPSController
 func is_surface_too_steep(normal : Vector3) -> bool:
 	return normal.angle_to(Vector3.UP) > self.floor_max_angle
 
@@ -214,7 +235,7 @@ func _snap_down_to_stairs_check() -> void:
 		return
 	stairs_below.force_raycast_update()
 	var floor_below : bool = stairs_below.is_colliding() and not is_surface_too_steep(stairs_below.get_collision_normal())
-	var was_on_floor_last_frame = Engine.get_physics_frames() == _last_frame_was_on_floor
+	var was_on_floor_last_frame: bool = Engine.get_physics_frames() == _last_frame_was_on_floor
 	if not is_on_floor() and velocity.y <= 0 and (was_on_floor_last_frame or _snapped_to_stairs_last_frame) and floor_below:
 		var body_test_result = KinematicCollision3D.new()
 		if self.test_move(self.global_transform, Vector3(0,-MAX_STEP_HEIGHT,0), body_test_result):
@@ -300,8 +321,6 @@ func _handle_ladder_physics() -> bool:
 	move_and_slide()
 	return true
 
-##dash dash im having a blast!
-# not hhaving a blast
 func _handle_dash(delta: float, is_climbing: bool) -> void:
 	if _dash_charges < dash_charges:
 		_dash_cd -= delta
@@ -309,8 +328,6 @@ func _handle_dash(delta: float, is_climbing: bool) -> void:
 			_dash_charges += 1
 			_dash_cd = dash_cooldown
 
-#added more funny good dash easing
-#yeah
 	if Input.is_action_just_pressed("dash") and not is_climbing and _dash_timer <= 0.0 and _dash_charges > 0:
 		_dash_charges -= 1
 		if _dash_cd <= 0.0:
@@ -321,13 +338,13 @@ func _handle_dash(delta: float, is_climbing: bool) -> void:
 		_dash_dir = fwd.normalized()
 		_set_dash_pass(true)
 		$DashSound.play()
-		camera_shake.add_trauma(0.5)
+		if camera_shake:
+			camera_shake.add_trauma(0.5)
 
 	var active := _dash_timer > 0.0
 	var ratio := 1.0 if _dash_charges >= dash_charges else 1.0 - _dash_cd / dash_cooldown
 	dash_updated.emit(_dash_charges, dash_charges, ratio, active)
 
-	#added so that it eases out of the dash morer so it feels more gooder
 	_was_dashing = false
 	if active:
 		_dash_timer = maxf(_dash_timer - delta, 0.0)
@@ -339,43 +356,28 @@ func _handle_dash(delta: float, is_climbing: bool) -> void:
 			_set_dash_pass(false)
 	else:
 		_set_dash_pass(false)
-#
-
 
 func _physics_process(delta):
-	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames() # NEW
-	
-	# lord help me see if firing
+	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
+	#rocket jump knockback
+	_rj_timer = maxf(0.0, _rj_timer - delta)
+	#rocket jump knockback
+
 	if Input.is_action_pressed("fire") and weapon_manager:
 		weapon_manager.try_fire()
-		#print()
 
-	
-
-	# --- climbing state check (added) ---
-	# godot 4 cannot infer `:=` from `has_method(...) and obj.method()`, because
-	# `call()` / duck-typed calls return `Variant`. declare `: bool` explicitly
-	# check before ground/air physics so gravity, air accel, and ground friction
-	# cannot overwrite the climb velocity or cancel upward hoisting on this tick
-	#
 	var is_climbing: bool = climbing != null and climbing.has_method("is_climbing") and bool(climbing.call("is_climbing"))
 
 	if is_climbing:
-		# clear wish_dir and stop walk audio while anchored to a wall climbing stuff i hate lcimbing i hate
 		wish_dir = Vector3.ZERO
 		_walk_sound(false)
-		# dligate velocity calculation anchor pull + wasd hoist/strafe to climbing.gd
-		#climbing.apply_climb_velocity(delta)
-	elif not _handle_ladder_physics(): # NEW: run ladder physics before normal movement
-		# normal player movemen
+	elif not _handle_ladder_physics():
 		var input_dir = Input.get_vector("left", "right", "up", "down").normalized()
-		#may have to negate the imput directions
 		wish_dir = self.global_transform.basis * Vector3(input_dir.x, 0., input_dir.y)
-		#
 		_handle_dash(delta, is_climbing)
-		#
+
 		var jumped := false
-		if is_on_floor() or _snapped_to_stairs_last_frame: # NEW: allow floor logic on snapped stairs
+		if is_on_floor() or _snapped_to_stairs_last_frame:
 			if Input.is_action_just_pressed("jump") or (auto_bhop and Input.is_action_pressed("jump")):
 				self.velocity.y = jump_velocity
 				jumped = true
@@ -387,19 +389,11 @@ func _physics_process(delta):
 		else:
 			_walk_sound(false)
 			_handle_air_physics(delta)
-			
 
 		var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 		var moving_on_ground: bool = not jumped and is_on_floor() and horizontal_speed > 0.3 and wish_dir.length_squared() > 0.001
 		_walk_sound(moving_on_ground)
-	
-	#single move_and_slide pass there was like 4 it made movement lowkey reallyt fun
-	
 
-#something was changed here to fix dash
-
-
-#a LOT was changed here and im not really sure the concequences of this but it fixes it!
 	var was_on_floor_before_move := was_on_floor
 	var gust := Vector3.ZERO if is_climbing else _dash_gust
 	var snapped_up := false
@@ -413,6 +407,13 @@ func _physics_process(delta):
 			velocity += gust
 			move_and_slide()
 			velocity -= gust
+			#rocket jump knockback
+			if _rj_timer > 0.0:
+				for i in range(get_slide_collision_count()):
+					var n := get_slide_collision(i).get_normal()
+					if n.y < 0.7:
+						velocity = velocity.slide(n)
+			#rocket jump knockback
 			_snap_down_to_stairs_check()
 	was_on_floor = is_on_floor()
 	_slide_camera_smooth_back_to_origin(delta)
@@ -420,4 +421,5 @@ func _physics_process(delta):
 	var climbing_now: bool = climbing != null and climbing.has_method("is_climbing") and bool(climbing.call("is_climbing"))
 	if not climbing_now and not snapped_up and not is_dashing() and not _was_dashing and not _snapped_to_stairs_last_frame and not was_on_floor_before_move and is_on_floor():
 		$Landing.play()
-		camera_shake.add_trauma(0.3)
+		if camera_shake:
+			camera_shake.add_trauma(0.3)

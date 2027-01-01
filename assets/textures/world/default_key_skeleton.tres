@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dkyhqx0k7eusx"]
+
+[ext_resource type="Texture2D" uid="uid://bu7idv1suy6bp" path="res://assets/textures/world/default_key_skeleton.png" id="1_qokov"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_qokov")
+metallic_specular = 0.0
+texture_filter = 2

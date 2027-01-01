@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://w2t0u7fq6xhk"]
+
+[ext_resource type="Texture2D" uid="uid://c87v3ek86djos" path="res://assets/textures/world/default_cactus_side.png" id="1_s6wd2"]
+
+[resource]
+albedo_texture = ExtResource("1_s6wd2")
+metallic_specular = 0.0
+texture_filter = 2

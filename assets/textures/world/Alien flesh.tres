@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bmtcyvwvjxd6x"]
+
+[ext_resource type="Texture2D" uid="uid://blxtp5ds1o1es" path="res://assets/textures/world/Alien flesh.png" id="1_3dcmw"]
+
+[resource]
+albedo_texture = ExtResource("1_3dcmw")
+metallic_specular = 0.0
+texture_filter = 2

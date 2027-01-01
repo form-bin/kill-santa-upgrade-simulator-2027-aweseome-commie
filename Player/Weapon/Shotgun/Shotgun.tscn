@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://pr1kowqrltad" path="res://Player/Weapon/Shotgun/shotgun.gd" id="1_qkcqc"]
 [ext_resource type="Shader" uid="uid://d2l5uk6pk5fp5" path="res://Player/Weapon/Shotgun/WarpFart.gdshader" id="2_qkcqc"]
-[ext_resource type="Texture2D" uid="uid://brwd4e2xq2yca" path="res://Textures/LePistol/pistol_firing_animation.png" id="3_lf0ua"]
 [ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="4_4t4jx"]
+[ext_resource type="Texture2D" uid="uid://be3bp7eng2nfc" path="res://Textures/shotgun/Shotgun_fire_spritesheet.png" id="4_x3yor"]
 [ext_resource type="AudioStream" uid="uid://cisj3gfvcboru" path="res://sfx/gun/freesound_community-explosion-80108.mp3" id="5_0h8os"]
 [ext_resource type="AudioStream" uid="uid://bn158ag4fu7gr" path="res://sfx/gun/beetpro-fart-sound-effect-16-11093.mp3" id="6_frk7j"]
 
@@ -21,55 +21,39 @@ fill = 1
 fill_from = Vector2(0.517094, 0.51282054)
 fill_to = Vector2(0.7606838, 0)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d1bq5"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(0, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf0ua"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(0, 0, 94, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pbffy"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(0, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t4jx"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(94, 0, 94, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d1g88"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(0, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0h8os"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(188, 0, 94, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4r5t6"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(64, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_frk7j"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(282, 0, 94, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sdnu2"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(128, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q0as"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(376, 0, 94, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fw4l7"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(192, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x0kx"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(470, 0, 94, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8wuw2"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(256, 400, 64, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sj35a"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(320, 400, 64, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dtnba"]
-atlas = ExtResource("3_lf0ua")
-region = Rect2(0, 400, 64, 100)
+[sub_resource type="AtlasTexture" id="AtlasTexture_085ad"]
+atlas = ExtResource("4_x3yor")
+region = Rect2(0, 0, 94, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pbffy"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d1bq5")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pbffy")
+"texture": SubResource("AtlasTexture_lf0ua")
 }],
 "loop": 0,
 "name": &"equip",
@@ -77,29 +61,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d1g88")
+"texture": SubResource("AtlasTexture_4t4jx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4r5t6")
+"texture": SubResource("AtlasTexture_0h8os")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sdnu2")
+"texture": SubResource("AtlasTexture_frk7j")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fw4l7")
+"texture": SubResource("AtlasTexture_8q0as")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8wuw2")
+"texture": SubResource("AtlasTexture_5x0kx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sj35a")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dtnba")
+"texture": SubResource("AtlasTexture_085ad")
 }],
 "loop": 0,
 "name": &"fire",
-"speed": 20.0
+"speed": 14.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qpxwo"]
@@ -173,15 +154,13 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="Shotgun" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "tear_rect", "crosshair")]
+[node name="Shotgun" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("crosshair", "sprite")]
 script = ExtResource("1_qkcqc")
-pellets = 28
-spread = 0.3
-sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
-muzzle_light = NodePath("Muzzle Flash")
-muzzle_light2d = NodePath("Control/CanvasLayer/MuzzleFlash2")
-tear_rect = NodePath("Control/ShaderLayer/ShaderRect")
+pellets = 64
+spread = 1.05
+fire_rate = 2.755
 crosshair = NodePath("Control/CanvasLayer/Crosshair")
+sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
 
 [node name="Control" type="Control" parent="." unique_id=1619735114]
 layout_mode = 3
@@ -230,14 +209,12 @@ grow_vertical = 0
 scale = Vector2(3.585, 3.585)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/CanvasLayer/Control" unique_id=749730114]
-modulate = Color(1, 0.13, 0.13, 1)
 texture_filter = 1
 position = Vector2(0, -12.415)
 scale = Vector2(1.24, 1.24)
 sprite_frames = SubResource("SpriteFrames_pbffy")
 animation = &"fire"
-frame = 6
-frame_progress = 1.0
+autoplay = "equip"
 
 [node name="Crosshair" type="Control" parent="Control/CanvasLayer" unique_id=213508643]
 layout_mode = 3

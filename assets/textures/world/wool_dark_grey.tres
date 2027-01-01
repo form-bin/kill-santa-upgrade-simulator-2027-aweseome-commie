@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://odcf6k14gpo5"]
+
+[ext_resource type="Texture2D" uid="uid://cmmin8avi5b5p" path="res://assets/textures/world/wool_dark_grey.png" id="1_yt6i3"]
+
+[resource]
+albedo_texture = ExtResource("1_yt6i3")
+metallic_specular = 0.0
+texture_filter = 2
