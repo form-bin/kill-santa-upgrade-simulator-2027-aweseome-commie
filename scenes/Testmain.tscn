@@ -50,7 +50,7 @@ autoplay = true
 environment = SubResource("Environment_vje5r")
 
 [node name="wall1" type="StaticBody3D" parent="." unique_id=17292109]
-transform = Transform3D(20.59, 0, 0, 0, 20.59, 0, 0, 0, 20.59, -18.041378, 0, 0)
+transform = Transform3D(20.589998, 0, 0, 0, 20.59, 0, 0, 0, 20.589998, -18.041374, 0, 0)
 collision_layer = 513
 collision_mask = 513
 
@@ -63,7 +63,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0075530997, 0.020629864, 0
 mesh = SubResource("BoxMesh_2d3x8")
 
 [node name="wall2" type="StaticBody3D" parent="." unique_id=317031379]
-transform = Transform3D(20.59, 0, 0, 0, 156.67427, 0, 0, 0, 20.59, 16.027435, 0, 0)
+transform = Transform3D(20.589998, 0, 0, 0, 156.67427, 0, 0, 0, 20.589998, 16.027435, 0, 0)
 collision_layer = 513
 collision_mask = 513
 
@@ -76,7 +76,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0075530997, 0.020629864, 0
 mesh = SubResource("BoxMesh_2d3x8")
 
 [node name="wall4" type="StaticBody3D" parent="." unique_id=694181682]
-transform = Transform3D(20.59, 0, 0, 0, 156.67427, 0, 0, 0, 20.59, 48.121384, 0, 102.79314)
+transform = Transform3D(20.589998, 0, 0, 0, 156.67427, 0, 0, 0, 20.589998, 48.121384, 0, 102.79313)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall4" unique_id=1214498223 groups=["cimbable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018798847, 0.35214233)
@@ -369,7 +369,7 @@ transform = Transform3D(0.1011081, 0, 0.9948753, 0, 0.99999964, 0, -0.9948753, 0
 transform = Transform3D(0.1011081, 0, 0.9948752, 0, 0.9999995, 0, -0.9948752, 0, 0.1011081, -30.149405, 0, 28.17234)
 
 [node name="Elf72" parent="Elves" unique_id=509299636 instance=ExtResource("4_2d3x8")]
-transform = Transform3D(0.1011081, 0, 0.9948752, 0, 0.9999995, 0, -0.9948752, 0, 0.1011081, -29.502653, 1.1920929e-07, 22.51026)
+transform = Transform3D(0.2001942, 0, 1.9698534, 0, 1.98, 0, -1.9698534, 0, 0.2001942, -29.502653, 1.1920929e-07, 22.51026)
 
 [node name="Elf73" parent="Elves" unique_id=913629186 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.867882, 0, -0.49677, 0, 0.99999964, 0, 0.49677, 0, 0.867882, -19.602266, 0, 52.62203)
