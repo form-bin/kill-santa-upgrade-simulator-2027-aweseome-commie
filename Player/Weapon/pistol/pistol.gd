@@ -12,6 +12,18 @@ signal fired(ammo_used: int)
 @onready var muzzle_ray: RayCast3D = $RayCast3D
 @export var sprite: AnimatedSprite2D
 
+#ammooo 
+signal ammo_changed(current_ammo: int, max_ammo: int)
+
+@export var max_ammo := 60 # 0 or negative = uncapped
+
+#ammo hud
+@export var ammo_container: Control
+@export var ammo_label: Label
+@export var ammo_format := "%d / %d"
+@export var ammo_unlimited_format := "%d"
+@export var hide_hud_when_unequipped := true
+
 #muzzle flash
 @export var muzzle_light: OmniLight3D
 @export var muzzle_flash_energy := 12.0
@@ -44,7 +56,60 @@ func _ready() -> void:
 	_camera = get_viewport().get_camera_3d()
 	if sprite and not sprite.animation_finished.is_connected(_on_sprite_animation_finished):
 		sprite.animation_finished.connect(_on_sprite_animation_finished)
+	if has_node("/root/AmmoPool"):
+		var pool := get_node("/root/AmmoPool")
+		ammo = pool.ammo
+		if "max_ammo" in pool:
+			max_ammo = int(pool.get("max_ammo"))
+		if pool.has_signal("ammo_changed") and not pool.ammo_changed.is_connected(_on_shared_ammo_changed):
+			pool.ammo_changed.connect(_on_shared_ammo_changed)
 	_apply_flash(0.0)
+	_sync_ammo_hud(not hide_hud_when_unequipped or is_visible_in_tree())
+
+func _on_shared_ammo_changed(current_ammo: int, max_a: int) -> void:
+	ammo = current_ammo
+	if max_a > 0:
+		max_ammo = max_a
+	ammo_changed.emit(ammo, max_a)
+	_sync_ammo_hud()
+
+#ammo hud
+func _number_to_words(n: int) -> String:
+	if n <= 0:
+		return "ZERO"
+	var ones := ["", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"]
+	var teens := ["TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN", "FIFTEEN", "SIXTEEN", "SEVENTEEN", "EIGHTEEN", "NINETEEN"]
+	var tens := ["", "", "TWENTY", "THIRTY", "FORTY", "FIFTY", "SIXTY", "SEVENTY", "EIGHTY", "NINETY"]
+	var parts: Array[String] = []
+	var rem := n
+	if rem >= 1000:
+		parts.append("%s THOUSAND" % ones[rem / 1000])
+		rem %= 1000
+	if rem >= 100:
+		parts.append("%s HUNDRED" % ones[rem / 100])
+		rem %= 100
+	if rem >= 20:
+		var t : String = tens[rem / 10]
+		var o : String = ones[rem % 10]
+		parts.append("%s-%s" % [t, o] if o != "" else t)
+	elif rem >= 10:
+		parts.append(teens[rem - 10])
+	elif rem > 0:
+		parts.append(ones[rem])
+	return " ".join(parts)
+
+func _sync_ammo_hud(show_hud := true) -> void:
+	if ammo_container:
+		ammo_container.visible = show_hud
+	if ammo_label == null:
+		return
+	if not ammo_container:
+		ammo_label.visible = show_hud
+	var current_words := _number_to_words(ammo)
+	if max_ammo > 0:
+		ammo_label.text = "%s / %s" % [current_words, _number_to_words(max_ammo)]
+	else:
+		ammo_label.text = current_words
 
 func _process(delta: float) -> void:
 	if _cooldown > 0.0:
@@ -125,16 +190,48 @@ func _update_crosshair(delta: float) -> void:
 
 	crosshair.modulate = crosshair_enemy_color if on_enemy else crosshair_normal_color
 
+#yoo ammo 
+func add_ammo(amount: int) -> int:
+	if amount <= 0 or ammo_cost <= 0:
+		return 0
+	if has_node("/root/AmmoPool"):
+		var added := int(get_node("/root/AmmoPool").add(amount))
+		ammo = get_node("/root/AmmoPool").ammo
+		_sync_ammo_hud()
+		return added
+	if max_ammo > 0:
+		var space := max_ammo - ammo
+		if space <= 0:
+			return 0
+		var added := mini(amount, space)
+		ammo += added
+		ammo_changed.emit(ammo, max_ammo)
+		_sync_ammo_hud()
+		return added
+
+	ammo += amount
+	ammo_changed.emit(ammo, max_ammo)
+	_sync_ammo_hud()
+	return amount
+
+
 func equip() -> void:
 	visible = true
 	_firing = false
+	if has_node("/root/AmmoPool"):
+		var pool := get_node("/root/AmmoPool")
+		ammo = pool.ammo
+		if "max_ammo" in pool:
+			max_ammo = int(pool.get("max_ammo"))
 	_set_sprite_visible(true)
 	_play_anim(["equip", "idle"])
+	_sync_ammo_hud(true)
 
 func unequip() -> void:
 	visible = false
 	_firing = false
 	_set_sprite_visible(false)
+	_sync_ammo_hud(not hide_hud_when_unequipped)
 
 func try_fire() -> bool:
 	if _cooldown > 0.0 or _firing or ammo < ammo_cost:
@@ -143,7 +240,17 @@ func try_fire() -> bool:
 
 	_firing = true
 	_cooldown = fire_rate
-	ammo -= ammo_cost
+	if has_node("/root/AmmoPool"):
+		var pool := get_node("/root/AmmoPool")
+		if not pool.spend(ammo_cost):
+			_firing = false
+			return false
+		ammo = pool.ammo
+		_sync_ammo_hud(true)
+	else:
+		ammo -= ammo_cost
+		ammo_changed.emit(ammo, max_ammo)
+		_sync_ammo_hud(true)
 
 	_trigger_muzzle_flash()
 

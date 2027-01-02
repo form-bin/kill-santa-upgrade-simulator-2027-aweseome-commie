@@ -1,6 +1,57 @@
 extends CharacterBody3D
 
+signal speed_updated(horizontal_speed: float, vertical_speed: float)
 signal dash_updated(charges: int, max_charges: int, ratio: float, dashing: bool)
+
+#stamina
+signal energy_updated(ratio: float, exhausted: bool)
+
+@export var max_energy := 100.0
+@export var energy_regen_rate := 22.0
+@export var lockout_duration := 5.0
+@export var dash_energy_cost := 35.0
+@export var jump_energy_cost := 8.0
+
+var energy := 100.0
+var energy_used := 0.0
+var _lockout := 0.0
+var _exhausted := false
+
+func is_exhausted() -> bool:
+	return _exhausted
+
+func trigger_exhaustion(duration: float, _from_fist := false) -> void:
+	energy = 0.0
+	energy_used = max_energy
+	_exhausted = true
+	_lockout = maxf(_lockout, duration)
+	energy_updated.emit(0.0, true)
+
+func try_consume_energy(amount: float) -> bool:
+	if _exhausted or amount <= 0.0:
+		return false
+	energy_used = minf(max_energy, energy_used + amount)
+	energy = maxf(0.0, max_energy - energy_used)
+	if energy_used >= max_energy:
+		trigger_exhaustion(lockout_duration, false)
+	else:
+		energy_updated.emit(energy / maxf(max_energy, 0.001), false)
+	return true
+
+func _tick_energy(delta: float) -> void:
+	if _exhausted:
+		_lockout = maxf(0.0, _lockout - delta)
+		if _lockout <= 0.0:
+			_exhausted = false
+			energy_used = 0.0
+			energy = max_energy
+		energy_updated.emit(energy / maxf(max_energy, 0.001), _exhausted)
+		return
+	if energy_used > 0.0:
+		energy_used = maxf(0.0, energy_used - energy_regen_rate * delta)
+		energy = max_energy - energy_used
+	energy_updated.emit(energy / maxf(max_energy, 0.001), false)
+#stamina
 
 @export var look_sensitivity : float = 0.004
 @export var jump_velocity := 6.0
@@ -87,8 +138,14 @@ func _ready() -> void:
 		weapon_manager.weapon_changed.connect(func(w: Node3D) -> void:
 			climbing.set_active(w == ice_pick)
 		)
+	
 	_dash_charges = dash_charges
 	dash_updated.emit(_dash_charges, dash_charges, 1.0, false)
+	#stamina
+	energy = max_energy
+	energy_used = 0.0
+	energy_updated.emit(1.0, false)
+	#stamina
 
 func _on_weapon_fired(_ammo_used:int) -> void:
 	if camera_shake:
@@ -298,6 +355,9 @@ func _handle_ladder_physics() -> bool:
 	self.global_position = ladder_gtransform * pos_rel_to_ladder
 	
 	move_and_slide()
+	var real_vel := get_real_velocity()
+	var horiz_speed := Vector2(real_vel.x, real_vel.z).length()
+	speed_updated.emit(horiz_speed, real_vel.y)
 	return true
 
 func _handle_dash(delta: float, is_climbing: bool) -> void:
@@ -307,7 +367,9 @@ func _handle_dash(delta: float, is_climbing: bool) -> void:
 			_dash_charges += 1
 			_dash_cd = dash_cooldown
 
-	if Input.is_action_just_pressed("dash") and not is_climbing and _dash_timer <= 0.0 and _dash_charges > 0:
+	#stamina
+	if Input.is_action_just_pressed("dash") and not is_climbing and _dash_timer <= 0.0 and _dash_charges > 0 and try_consume_energy(dash_energy_cost):
+	#stamina
 		_dash_charges -= 1
 		if _dash_cd <= 0.0:
 			_dash_cd = dash_cooldown
@@ -337,6 +399,9 @@ func _handle_dash(delta: float, is_climbing: bool) -> void:
 		_set_dash_pass(false)
 
 func _physics_process(delta):
+	#stamina
+	_tick_energy(delta)
+	#stamina
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
 	_rj_timer = maxf(0.0, _rj_timer - delta)
 
@@ -357,6 +422,7 @@ func _physics_process(delta):
 		var jumped := false
 		if is_on_floor() or _snapped_to_stairs_last_frame:
 			if Input.is_action_just_pressed("jump") or (auto_bhop and Input.is_action_pressed("jump")):
+				try_consume_energy(jump_energy_cost)
 				self.velocity.y = jump_velocity
 				jumped = true
 				_walk_sound(false)
@@ -403,4 +469,7 @@ func _physics_process(delta):
 	# reset camera yaw back to zero after awhile.
 	if absf(camera.rotation.y) > 0.0001:
 		camera.rotation.y = lerpf(camera.rotation.y, 0.0, 1.0 - exp(-16.0 * delta))
-	
+
+	var real_vel := get_real_velocity()
+	var horiz_speed := Vector2(real_vel.x, real_vel.z).length()
+	speed_updated.emit(horiz_speed, real_vel.y)

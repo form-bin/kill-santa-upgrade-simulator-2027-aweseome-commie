@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cqpwukhoa6if6" path="res://sfx/button/universfield-broken-glass-impact-454859.mp3" id="2_8oiv4"]
 [ext_resource type="AudioStream" uid="uid://c8v00hp3gqtnv" path="res://sfx/button/dragon-studio-braam-463208.mp3" id="3_h4hsc"]
 [ext_resource type="AudioStream" uid="uid://ffq054oqw0gs" path="res://sfx/button/cartoon_music-ho-ho-ho-santa-voice-533204.mp3" id="4_2bevp"]
+[ext_resource type="FontFile" uid="uid://chuc876uhng7m" path="res://fonts/5Computers-In-Love.ttf" id="6_h4hsc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87juo"]
 resource_name = "Material.001"
@@ -334,6 +335,10 @@ shadow_mesh = SubResource("ArrayMesh_uumoe")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2bevp"]
 points = PackedVector3Array(-0.4577281, -0.77763605, -1.3068784, -0.6556252, -0.77763605, -1.2963097, -0.4854707, 0.625422, -0.5274767, 0.6939856, 0.047003627, 0.22508371, 0.67403734, 0.0054790378, 0.22424495, 0.2923786, -0.77763605, 0.20881128, -0.6556252, 0.6459056, -0.50701034, -0.6556252, -0.77763605, 0.40693295, -0.48520648, 0.61622524, -0.49426073, 0.54496825, 0.25560212, 0.22927773, 0.55566895, 0.20418406, 0.40693295, 0.56557703, 0.19011027, 0.40693295, 0.56319904, 0.18523324, 0.40693295, 0.65778804, -0.027824223, 0.22374165, 0.072815835, -0.77763605, 0.40693295, -0.6556252, 0.38993, 0.40693295)
 
+[sub_resource type="LabelSettings" id="LabelSettings_u7yrx"]
+font = ExtResource("6_h4hsc")
+font_size = 154
+
 [node name="keycase2" type="Node3D" unique_id=1440174748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_alowv")
@@ -459,3 +464,22 @@ mesh = SubResource("ArrayMesh_d6yj8")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D8" unique_id=1801468682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9341705, -0.47590047, 0.8910124)
 shape = SubResource("ConvexPolygonShape3D_2bevp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=89734210]
+layer = 7
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1968861204]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "SOMETHING 
+OPENED!!"
+label_settings = SubResource("LabelSettings_u7yrx")

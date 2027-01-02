@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://bg6vj24ty8kdo" path="res://Textures/LePistol/crosshair.png" id="3_4r5t6"]
 [ext_resource type="AudioStream" uid="uid://cisj3gfvcboru" path="res://sfx/gun/freesound_community-explosion-80108.mp3" id="3_d1g88"]
 [ext_resource type="AudioStream" uid="uid://bn158ag4fu7gr" path="res://sfx/gun/beetpro-fart-sound-effect-16-11093.mp3" id="5_sdnu2"]
+[ext_resource type="Shader" uid="uid://c7b6hhljpnxe0" path="res://Player/Weapon/pistol/pistoltext.gdshader" id="7_ywpa8"]
+[ext_resource type="FontFile" uid="uid://deg3yug6kkc1u" path="res://fonts/AMERD___.TTF" id="8_hhltn"]
+[ext_resource type="FontFile" uid="uid://bypwhv2m6l6gy" path="res://fonts/KerstKaarten.ttf" id="9_hhltn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sdnu2"]
 shader = ExtResource("2_fw4l7")
@@ -178,11 +181,35 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="Pistol" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "muzzle_light", "muzzle_light2d", "tear_rect", "crosshair")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ik0sv"]
+shader = ExtResource("7_ywpa8")
+shader_parameter/shake_strength = 2.7610001311475
+shader_parameter/shake_speed = 32.0
+shader_parameter/glitch_chance = 0.22
+shader_parameter/glitch_speed = 16.0
+shader_parameter/glitch_slices = 10.0
+shader_parameter/glitch_offset = 0.06
+shader_parameter/rgb_split = 0.008
+
+[sub_resource type="LabelSettings" id="LabelSettings_2jrub"]
+font = ExtResource("8_hhltn")
+font_size = 67
+outline_size = 19
+outline_color = Color(0.1671799, 0.1612, 0.52, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_choun"]
+font = ExtResource("9_hhltn")
+font_size = 38
+outline_size = 14
+outline_color = Color(1, 0, 0, 1)
+
+[node name="Pistol" type="Node3D" unique_id=1098244461 node_paths=PackedStringArray("sprite", "ammo_container", "ammo_label", "muzzle_light", "muzzle_light2d", "tear_rect", "crosshair")]
 script = ExtResource("1_d1bq5")
 fire_rate = 0.1
 ammo = 70
 sprite = NodePath("Control/CanvasLayer/Control/AnimatedSprite2D")
+ammo_container = NodePath("CanvasLayer/Control")
+ammo_label = NodePath("CanvasLayer/Control/Label")
 muzzle_light = NodePath("Muzzle Flash")
 muzzle_light2d = NodePath("Control/CanvasLayer/MuzzleFlash2")
 tear_rect = NodePath("Control/ShaderLayer/ShaderRect")
@@ -288,3 +315,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2592235)
 light_color = Color(0.9999998, 0.9028147, 0.47849226, 1)
 light_energy = 0.0
 omni_range = 35.635
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1089606326]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=311951133]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 189.76
+offset_top = -94.77002
+offset_right = 229.7602
+offset_bottom = -54.769287
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=895004326]
+material = SubResource("ShaderMaterial_ik0sv")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "teast"
+label_settings = SubResource("LabelSettings_2jrub")
+
+[node name="goopy" type="Label" parent="CanvasLayer/Control" unique_id=937358379]
+material = SubResource("ShaderMaterial_ik0sv")
+layout_mode = 0
+offset_left = 100.100006
+offset_top = -88.88501
+offset_right = 413.1
+offset_bottom = 31.11499
+text = "ammo"
+label_settings = SubResource("LabelSettings_choun")

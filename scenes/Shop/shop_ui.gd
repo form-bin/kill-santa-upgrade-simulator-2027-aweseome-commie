@@ -47,4 +47,4 @@ func buy(item):
 	show_price(item)
 
 func leave():
-	get_tree().change_scene_to_file("res://scenes/Testmain.tscn")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")

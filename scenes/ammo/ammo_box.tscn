@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://dc70mi71ogvc8"]
+
+[ext_resource type="Script" uid="uid://bvslfcr1ueqrp" path="res://scenes/ammo/ammo_box.gd" id="1_eisot"]
+[ext_resource type="Texture2D" uid="uid://ciudu1c3rlwms" path="res://Textures/Collectables/ammo.png" id="2_pq281"]
+[ext_resource type="AudioStream" uid="uid://lg6lxopbeaxe" path="res://sfx/SoundsOther/dragon-studio-jingle-bells-christmas-439615.mp3" id="3_yyx06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyx06"]
+atlas = ExtResource("2_pq281")
+region = Rect2(0, 0, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2oj1"]
+atlas = ExtResource("2_pq281")
+region = Rect2(156, 0, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe3k8"]
+atlas = ExtResource("2_pq281")
+region = Rect2(312, 0, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8lfo"]
+atlas = ExtResource("2_pq281")
+region = Rect2(468, 0, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0hk6"]
+atlas = ExtResource("2_pq281")
+region = Rect2(624, 0, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vueru"]
+atlas = ExtResource("2_pq281")
+region = Rect2(0, 143, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b346e"]
+atlas = ExtResource("2_pq281")
+region = Rect2(156, 143, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tu04"]
+atlas = ExtResource("2_pq281")
+region = Rect2(312, 143, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so77w"]
+atlas = ExtResource("2_pq281")
+region = Rect2(468, 143, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxt6s"]
+atlas = ExtResource("2_pq281")
+region = Rect2(624, 143, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54qx5"]
+atlas = ExtResource("2_pq281")
+region = Rect2(0, 286, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqwq8"]
+atlas = ExtResource("2_pq281")
+region = Rect2(156, 286, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cheyi"]
+atlas = ExtResource("2_pq281")
+region = Rect2(312, 286, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlvy8"]
+atlas = ExtResource("2_pq281")
+region = Rect2(468, 286, 156, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf06x"]
+atlas = ExtResource("2_pq281")
+region = Rect2(624, 286, 156, 143)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eisot"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyx06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2oj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qe3k8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8lfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0hk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vueru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b346e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tu04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so77w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxt6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54qx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqwq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cheyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlvy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf06x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nbqbe"]
+
+[node name="AmmoBox" type="Node3D" unique_id=324479022 node_paths=PackedStringArray("audio_player")]
+script = ExtResource("1_eisot")
+ammo_amount = 4
+audio_player = NodePath("AudioStreamPlayer3D")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1575828501]
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_eisot")
+autoplay = "default"
+frame_progress = 0.39232865
+
+[node name="Area3D" type="Area3D" parent="." unique_id=607036476]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1986297048]
+transform = Transform3D(1.285, 0, 0, 0, 1.285, 0, 0, 0, 1.285, 0, 0, 0)
+shape = SubResource("BoxShape3D_nbqbe")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1041894247]
+light_color = Color(1, 0.95, 0, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=679354743]
+stream = ExtResource("3_yyx06")
+pitch_scale = 1.05

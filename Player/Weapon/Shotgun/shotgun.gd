@@ -1,6 +1,7 @@
 extends Node3D
 
 signal fired(ammo_used: int)
+signal ammo_changed(current_ammo: int, shots_remaining: float)
 
 @export_category("Combat")
 @export var damage := 25
@@ -8,7 +9,10 @@ signal fired(ammo_used: int)
 @export var spread := 0.12 
 @export var fire_rate := 0.65
 @export var ammo := 20
-@export var ammo_cost := 1
+@export_range(1, 999, 1) var ammo_cost := 10
+@export var allow_partial_shot := false
+@export var scale_effects_with_ammo := false
+@export var pierce_enemies := 3
 
 @export_category("Movement & Recoil")
 @export var player_body: Node3D
@@ -28,8 +32,9 @@ var _hitstop_timer := 0.0
 
 @export_category("Crosshair")
 @export var crosshair: Control
-@export var crosshair_sprite: AnimatedSprite2D # animations "1".."15" (or "0" if empty)
+@export var crosshair_sprite: AnimatedSprite2D # animations "1".."15" (or "0" if empty), or "0"..chunk_size (default "0".."10")
 @export var crosshair_plus_label: Label # unused when sprite addition is active, kept for scene compatibility
+@export var crosshair_chunk_size := 0 # 0 = match ammo_cost (10 per shot)
 @export var crosshair_chunk_spacing := 44.0
 @export var crosshair_fallback_distance := 100.0
 @export var crosshair_smooth_speed := 25.0
@@ -37,6 +42,7 @@ var _hitstop_timer := 0.0
 @export var crosshair_enemy_color := Color(1.0, 0.2, 0.2, 1.0)
 
 var _last_ammo_shown := -1
+var _last_chunk_size_shown := -1
 var _ammo_parts_root: Node2D
 
 @export_category("Visuals & Sprite")
@@ -69,6 +75,7 @@ var _current_shake := 0.0
 var _original_sprite_pos := Vector2.ZERO
 var _base_fov := 75.0
 var _fov_kick := 0.0
+var _shot_power_scale := 1.0
 
 func _ready() -> void:
 	_camera = get_viewport().get_camera_3d()
@@ -90,7 +97,50 @@ func _ready() -> void:
 			sprite.animation_finished.connect(_on_anim_finished)
 	if muzzle_flash_light:
 		muzzle_flash_light.visible = false
+	if has_node("/root/AmmoPool"):
+		var pool := get_node("/root/AmmoPool")
+		ammo = pool.ammo
+		if pool.has_signal("ammo_changed") and not pool.ammo_changed.is_connected(_on_shared_ammo_changed):
+			pool.ammo_changed.connect(_on_shared_ammo_changed)
 	_sync_crosshair_ammo()
+
+func _on_shared_ammo_changed(current_ammo: int, _max_ammo: int) -> void:
+	ammo = maxi(0, current_ammo)
+	_last_ammo_shown = -1
+	_sync_crosshair_ammo()
+	ammo_changed.emit(ammo, get_shots_remaining())
+
+func get_ammo_cost() -> int:
+	return maxi(1, ammo_cost)
+
+func get_shots_remaining() -> float:
+	return float(maxi(0, ammo)) / float(get_ammo_cost())
+
+func get_full_shots_remaining() -> int:
+	return maxi(0, ammo) / get_ammo_cost()
+
+func can_fire() -> bool:
+	if _cooldown > 0.0 or _firing:
+		return false
+	if allow_partial_shot:
+		return ammo > 0
+	return ammo >= get_ammo_cost()
+
+func set_ammo(new_ammo: int) -> void:
+	ammo = maxi(0, new_ammo)
+	if has_node("/root/AmmoPool"):
+		var pool := get_node("/root/AmmoPool")
+		pool.ammo = ammo
+		pool.ammo_changed.emit(ammo, pool.max_ammo)
+	_last_ammo_shown = -1
+	_sync_crosshair_ammo()
+	ammo_changed.emit(ammo, get_shots_remaining())
+
+func add_ammo(amount: int) -> void:
+	if has_node("/root/AmmoPool"):
+		get_node("/root/AmmoPool").add(amount)
+	else:
+		set_ammo(ammo + amount)
 
 func _process(delta: float) -> void:
 	if _hitstop_timer > 0.0:
@@ -140,10 +190,17 @@ func _process(delta: float) -> void:
 
 	_update_crosshair(delta)
 
+func _get_crosshair_chunk_size() -> int:
+	if crosshair_chunk_size > 0:
+		return crosshair_chunk_size
+	return get_ammo_cost()
+
 func _sync_crosshair_ammo() -> void:
-	if ammo == _last_ammo_shown:
+	var chunk_size := _get_crosshair_chunk_size()
+	if ammo == _last_ammo_shown and chunk_size == _last_chunk_size_shown:
 		return
 	_last_ammo_shown = ammo
+	_last_chunk_size_shown = chunk_size
 
 	if _ammo_parts_root:
 		for child in _ammo_parts_root.get_children():
@@ -152,14 +209,14 @@ func _sync_crosshair_ammo() -> void:
 	if crosshair_sprite == null or crosshair_sprite.sprite_frames == null:
 		return
 
-	# Break ammo into 15-sized sprite chunks (e.g., 30 -> [15, 15], 20 -> [15, 5])
+	# Break ammo into chunk_size sprite chunks (default 10 per shot; e.g., 30 -> [15, 15], 20 -> [15, 5] if chunk_size=15)
 	var chunks: Array[int] = []
 	var remaining := maxi(0, ammo)
 	if remaining == 0:
 		chunks.append(0)
 	else:
 		while remaining > 0:
-			var chunk := mini(15, remaining)
+			var chunk := mini(chunk_size, remaining)
 			chunks.append(chunk)
 			remaining -= chunk
 
@@ -200,13 +257,25 @@ func _trigger_white_flash() -> void:
 		flash_rect.modulate = c
 
 func try_fire() -> bool:
-	if _cooldown > 0.0 or _firing or ammo < ammo_cost:
+	if not can_fire():
 		return false
+
+	var cost := get_ammo_cost()
+	var spent := mini(ammo, cost) if allow_partial_shot else cost
+	_shot_power_scale = (float(spent) / float(cost)) if scale_effects_with_ammo else 1.0
 
 	_cooldown = fire_rate
 	_firing = true
-	ammo -= ammo_cost
+	if has_node("/root/AmmoPool"):
+		var pool := get_node("/root/AmmoPool")
+		if not pool.spend(spent):
+			_firing = false
+			return false
+		ammo = pool.ammo
+	else:
+		ammo = maxi(0, ammo - spent)
 	_sync_crosshair_ammo()
+	ammo_changed.emit(ammo, get_shots_remaining())
 
 	# kick 2d sprite
 	if sprite:
@@ -225,7 +294,7 @@ func try_fire() -> bool:
 
 	# Trigger Explosion Visuals
 	_trigger_white_flash()
-	_fov_kick = 10.0
+	_fov_kick = 10.0 * _shot_power_scale
 	_trigger_explosion_vfx()
 	_shoot()
 	_recoil()
@@ -235,14 +304,14 @@ func try_fire() -> bool:
 		Engine.time_scale = 0.05
 		_hitstop_timer = hitstop_duration
 
-	fired.emit(ammo_cost)
+	fired.emit(spent)
 	return true
 
 func _trigger_explosion_vfx() -> void:
 	
 	if muzzle_flash_light:
 		muzzle_flash_light.visible = true
-		muzzle_flash_light.light_energy = flash_intensity
+		muzzle_flash_light.light_energy = flash_intensity * _shot_power_scale
 		_flash_timer = flash_duration
 
 	
@@ -255,12 +324,12 @@ func _trigger_explosion_vfx() -> void:
 
 	
 	_shake_timer = camera_shake_duration
-	_current_shake = camera_shake_strength
+	_current_shake = camera_shake_strength * _shot_power_scale
 
 	if _camera:
-		_camera.rotation.x += camera_kick_angle.x
-		_camera.rotation.y += randf_range(-camera_kick_angle.y, camera_kick_angle.y)
-		_camera.rotation.z += randf_range(-0.045, 0.045)
+		_camera.rotation.x += camera_kick_angle.x * _shot_power_scale
+		_camera.rotation.y += randf_range(-camera_kick_angle.y, camera_kick_angle.y) * _shot_power_scale
+		_camera.rotation.z += randf_range(-0.045, 0.045) * _shot_power_scale
 
 func _apply_camera_shake(delta: float) -> void:
 	if _camera == null or not _camera.current:
@@ -278,36 +347,83 @@ func _shoot() -> void:
 	if muzzle_ray == null:
 		return
 
-	var base_rot := muzzle_ray.rotation
-	for _i in range(pellets):
-		muzzle_ray.rotation = base_rot + Vector3(
-			randf_range(-spread, spread),
-			randf_range(-spread, spread),
-			0.0
+	var space_state := get_world_3d().direct_space_state
+	var origin := muzzle_ray.global_position
+	var base_basis := muzzle_ray.global_transform.basis
+	var max_dist := muzzle_ray.target_position.length()
+	if is_zero_approx(max_dist):
+		max_dist = crosshair_fallback_distance
+
+	var pellet_count := maxi(1, int(round(float(pellets) * _shot_power_scale)))
+	for _i in range(pellet_count):
+		var spread_basis := base_basis.rotated(base_basis.x, randf_range(-spread, spread))
+		spread_basis = spread_basis.rotated(spread_basis.y, randf_range(-spread, spread))
+		var dir := (-spread_basis.z).normalized()
+
+		_fire_piercing_pellet(space_state, origin, dir, max_dist)
+
+func _fire_piercing_pellet(
+	space_state: PhysicsDirectSpaceState3D,
+	origin: Vector3,
+	dir: Vector3,
+	max_dist: float
+) -> void:
+	var excluded: Array[RID] = []
+	var hit_targets: Array[Object] = []
+	var enemies_pierced := 0
+	var current_origin := origin
+	var remaining_dist := max_dist
+	var pellet_damage := int(round(float(damage) * _shot_power_scale))
+
+	while remaining_dist > 0.01:
+		var query := PhysicsRayQueryParameters3D.create(
+			current_origin,
+			current_origin + dir * remaining_dist,
+			muzzle_ray.collision_mask,
+			excluded
 		)
-		muzzle_ray.force_raycast_update()
-		if muzzle_ray.is_colliding():
-			var hit_pos = muzzle_ray.get_collision_point()
-			var hit_norm = muzzle_ray.get_collision_normal()
+		query.collide_with_bodies = muzzle_ray.collide_with_bodies
+		query.collide_with_areas = muzzle_ray.collide_with_areas
 
-			# Spawn impact explosions
-			if impact_explosion_vfx and randf() < 0.75:
-				var imp = impact_explosion_vfx.instantiate()
-				get_tree().current_scene.add_child(imp)
-				imp.global_position = hit_pos
-				if hit_norm.length_squared() > 0.01:
-					imp.look_at(hit_pos + hit_norm, Vector3.UP)
+		var result := space_state.intersect_ray(query)
+		if result.is_empty():
+			break
 
-			var collider := muzzle_ray.get_collider()
-			if collider is RigidBody3D:
-				(collider as RigidBody3D).apply_impulse(-hit_norm * 18.0, hit_pos - collider.global_position)
+		var hit_pos: Vector3 = result.position
+		var hit_norm: Vector3 = result.normal
+		var collider: Object = result.collider
+		var rid: RID = result.rid
 
-			var target := _find_target(collider)
-			if target and target.has_method("take_damage"):
-				target.take_damage(damage)
-			elif target and target.has_method("die"):
-				target.die()
-	muzzle_ray.rotation = base_rot
+		if impact_explosion_vfx and randf() < 0.75:
+			var imp = impact_explosion_vfx.instantiate()
+			get_tree().current_scene.add_child(imp)
+			imp.global_position = hit_pos
+			if hit_norm.length_squared() > 0.01:
+				imp.look_at(hit_pos + hit_norm, Vector3.UP)
+
+		if collider is RigidBody3D:
+			(collider as RigidBody3D).apply_impulse(-hit_norm * 18.0 * _shot_power_scale, hit_pos - collider.global_position)
+
+		var target := _find_target(collider)
+		if target != null:
+			if target not in hit_targets:
+				hit_targets.append(target)
+				if target.has_method("take_damage"):
+					target.take_damage(pellet_damage)
+				elif target.has_method("die"):
+					target.die()
+				enemies_pierced += 1
+
+			if enemies_pierced >= pierce_enemies:
+				break
+
+			var traveled := current_origin.distance_to(hit_pos)
+			remaining_dist -= maxf(traveled, 0.05)
+			current_origin = hit_pos + dir * 0.05
+			if rid.is_valid():
+				excluded.append(rid)
+		else:
+			break
 
 func _recoil() -> void:
 	var body := player_body if player_body else _find_body()
@@ -337,7 +453,9 @@ func _recoil() -> void:
 		back_dir = Vector3(body.global_transform.basis.z.x, 0.0, body.global_transform.basis.z.z)
 	back_dir = back_dir.normalized()
 
-	var impulse: Vector3 = back_dir * (recoil_force * horiz_scale) + Vector3.UP * (recoil_upward_boost * vert_scale)
+	var scaled_force := recoil_force * _shot_power_scale
+	var scaled_up := recoil_upward_boost * _shot_power_scale
+	var impulse: Vector3 = back_dir * (scaled_force * horiz_scale) + Vector3.UP * (scaled_up * vert_scale)
 
 	if body.has_method("apply_knockback"):
 		body.apply_knockback(impulse)
@@ -380,7 +498,10 @@ func _update_crosshair(delta: float) -> void:
 func equip() -> void:
 	visible = true
 	_firing = false
+	if has_node("/root/AmmoPool"):
+		ammo = get_node("/root/AmmoPool").ammo
 	_last_ammo_shown = -1
+	_last_chunk_size_shown = -1
 	_sync_crosshair_ammo()
 	if sprite:
 		sprite.visible = true

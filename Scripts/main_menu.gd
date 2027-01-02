@@ -19,7 +19,7 @@ func _on_start_pressed() -> void:
 	#mat.set_shader_parameter("hue_speed", 9.0)
 
 	await get_tree().create_timer(0.7).timeout
-	get_tree().change_scene_to_file("res://scenes/Testmain.tscn")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_start_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menus/Options.tscn")

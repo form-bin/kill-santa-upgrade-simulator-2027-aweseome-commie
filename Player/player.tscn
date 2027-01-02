@@ -2,16 +2,20 @@
 
 [ext_resource type="Script" uid="uid://bdv48fp2dh7va" path="res://Player/scripts/betterplayer.gd" id="1_n471f"]
 [ext_resource type="PackedScene" uid="uid://bilduvmrq1v7h" path="res://Player/overlay/screen_overlay.tscn" id="2_4ntmi"]
+[ext_resource type="Script" uid="uid://ckshdjlnt1pfa" path="res://Player/speedometer.gd" id="2_76lrf"]
 [ext_resource type="Script" uid="uid://n3u7lxc7hbi4" path="res://Player/climbing.gd" id="2_b1ygp"]
 [ext_resource type="Script" uid="uid://bjqmyne4jloh8" path="res://Player/scripts/camera_shake.gd" id="2_p5o4e"]
+[ext_resource type="Texture2D" uid="uid://52berosx3xwc" path="res://Textures/ui/QPMmeter.png" id="3_bbimk"]
 [ext_resource type="AudioStream" uid="uid://nxkwvyuog6a1" path="res://sfx/SoundsOther/freesound_community-harse-gallop-loop2-103633.mp3" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://bkvn4kekbntsk" path="res://Player/Weapon/IcePick/grapple_projectile.tscn" id="3_n471f"]
 [ext_resource type="Script" uid="uid://bd3ig7g5hoe3j" path="res://Player/ClimbingHand.gd" id="3_o28un"]
 [ext_resource type="Script" uid="uid://m7yq4voa0f80" path="res://Player/death.gd" id="3_od3ui"]
 [ext_resource type="Script" uid="uid://c27dn4ar3q1on" path="res://Player/attack.gd" id="3_vtle1"]
 [ext_resource type="PackedScene" uid="uid://b6xi2u7r15h32" path="res://Player/deer.tscn" id="4_00tjw"]
+[ext_resource type="FontFile" uid="uid://b04ttlhjtgy0o" path="res://fonts/segoeprint.ttf" id="4_755ss"]
 [ext_resource type="AudioStream" uid="uid://crtvrbp72jt2s" path="res://sfx/SoundsOther/humordome-boing-boing-bounce-454474.mp3" id="4_gwnis"]
 [ext_resource type="Texture2D" uid="uid://ii37af70ky4s" path="res://Textures/Logo2.png" id="4_n471f"]
+[ext_resource type="Texture2D" uid="uid://uofsl1iraf7w" path="res://Textures/ui/blood.png" id="5_bbimk"]
 [ext_resource type="AudioStream" uid="uid://dqs6yh42ioxcp" path="res://sfx/SoundsOther/universfield-character-fall-impact-250069.mp3" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://x5lpiomkmbr3" path="res://scenes/Shop/shop.tscn" id="5_x3vf3"]
 [ext_resource type="Script" uid="uid://bmdsrjjsmpxjh" path="res://Player/scripts/PlayerHealth.gd" id="6_n471f"]
@@ -27,6 +31,61 @@
 [ext_resource type="Shader" uid="uid://cf0tq80yywpmb" path="res://Player/trailfeedback.gdshader" id="25_qemgg"]
 [ext_resource type="AudioStream" uid="uid://du7pgdtl5fc5b" path="res://sfx/player/stereogenicstudio-swish-swoosh-woosh-sfx-07-357187.mp3" id="25_sm0op"]
 [ext_resource type="Shader" uid="uid://cuc1p44pstxxu" path="res://Player/fadefarttrail.gdshader" id="26_8viyr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_efx54"]
+font = ExtResource("4_755ss")
+font_size = 38
+font_color = Color(0.70000005, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0h3t"]
+atlas = ExtResource("5_bbimk")
+region = Rect2(0, 0, 93, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4o1l"]
+atlas = ExtResource("5_bbimk")
+region = Rect2(93, 0, 93, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2n6q"]
+atlas = ExtResource("5_bbimk")
+region = Rect2(186, 0, 93, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6x0f"]
+atlas = ExtResource("5_bbimk")
+region = Rect2(279, 0, 93, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp1hh"]
+atlas = ExtResource("5_bbimk")
+region = Rect2(372, 0, 93, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs4pp"]
+atlas = ExtResource("5_bbimk")
+region = Rect2(0, 62, 93, 62)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_755ss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0h3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4o1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2n6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6x0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp1hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qs4pp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tphje"]
 
@@ -132,21 +191,121 @@ shader_parameter/drift = Vector2(0.012, -0.006)
 transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, 0, 0)
 collision_layer = 2
 script = ExtResource("1_n471f")
-jump_velocity = 14.51
-walk_speed = 10.17
-ground_accel = 14.24
-ground_decel = 9.89
-ground_friction = 7.77
-air_cap = 1.55
-air_accel = 40.0
-air_move_speed = 54.46
-air_control = 6.97
-rj_air_control_mult = 37.145
-dash_speed = 71.71
+max_energy = 129.715
+energy_regen_rate = 25.485
+lockout_duration = 8.725
+jump_energy_cost = 9.475
+jump_velocity = 8.905
+walk_speed = 10.19
+ground_accel = 7.665
+ground_decel = 4.705
+ground_friction = 6.895
+air_cap = 7.325
+air_control = 7.0
 dash_duration = 0.565
-dash_cooldown = 1.45
+dash_cooldown = 1.475
 dash_charges = 1
-rj_time = 0.88
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1963458203 node_paths=PackedStringArray("needle_pivot", "exhausted_label", "super_exhausted_container", "super_exhausted_sprite")]
+layer = 4
+script = ExtResource("2_76lrf")
+preview_stamina = 0.0
+pivot_uv = Vector2(0.435, 0.65)
+min_angle_deg = -92.56
+max_angle_deg = 91.85
+invert_stamina_needle = true
+stamina_needle_color = Color(0, 0, 0, 1)
+exhausted_needle_color = Color(0, 0, 0, 1)
+exhausted_jitter_boost = 0.0
+jitter_speed = 28.89
+jitter_max_scale = 2.055
+needle_pivot = NodePath("SpeedLabel/VBoxContainer/TextureRect/needlePivot")
+exhausted_label = NodePath("Control/Label")
+super_exhausted_container = NodePath("fist ouch")
+super_exhausted_sprite = NodePath("fist ouch/AnimatedSprite2D")
+
+[node name="SpeedLabel" type="MarginContainer" parent="CanvasLayer" unique_id=770513447]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -438.0
+offset_top = -355.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 23
+theme_override_constants/margin_bottom = 29
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SpeedLabel" unique_id=991940292]
+layout_mode = 2
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/SpeedLabel/VBoxContainer" unique_id=199754331]
+modulate = Color(1, 1, 1, 0.76862746)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("3_bbimk")
+
+[node name="needlePivot" type="Control" parent="CanvasLayer/SpeedLabel/VBoxContainer/TextureRect" unique_id=390861826]
+custom_minimum_size = Vector2(180, 110)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.155, 1.155)
+size_flags_horizontal = 8
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1819128986]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -312.0
+offset_top = -370.0
+offset_right = -272.0
+offset_bottom = -330.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1473867417]
+layout_mode = 0
+offset_left = -51.0
+offset_top = -100.0
+offset_right = 318.0
+offset_bottom = 191.0
+text = "tired!
+reindeer cant
+move all day!"
+label_settings = SubResource("LabelSettings_efx54")
+
+[node name="fist ouch" type="Control" parent="CanvasLayer" unique_id=2137397534]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -221.0
+offset_top = 179.0
+offset_right = -181.0
+offset_bottom = 219.0
+grow_horizontal = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/fist ouch" unique_id=970049471]
+scale = Vector2(3.965, 3.965)
+sprite_frames = SubResource("SpriteFrames_755ss")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="CanvasLayer/fist ouch/AnimatedSprite2D" unique_id=364120678]
+offset_left = -34.04792
+offset_top = 29.508196
+offset_right = 5.95208
+offset_bottom = 52.508194
+text = "hurt!"
 
 [node name="Climbing" type="Node" parent="." unique_id=1893596218 node_paths=PackedStringArray("player", "camera", "left_hand", "right_hand", "grapple_marker") groups=["climbing_controller"]]
 script = ExtResource("2_b1ygp")
@@ -156,10 +315,13 @@ left_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/LeftHand")
 right_hand = NodePath("../Head/Camera3D/WeaponManager/IcePick/RightHand")
 pull_speed = 5.775
 climb_speed = 6.92
-fling_up = 18.49
+dual_mult = 1.32
+fling_up = 9.71
+fling_back = 4.295
 fling_gravity_mult = 1.055
 fling_gravity_time = 0.185
 climb_air_boost = 0.935
+climb_energy_per_sec = 71.355
 grapple_body_scene = ExtResource("3_n471f")
 grapple_anchor_texture = ExtResource("4_n471f")
 grapple_marker = NodePath("../Head/Camera3D/WeaponManager/IcePick/Sprite3D")
@@ -289,38 +451,23 @@ visible = false
 texture = ExtResource("4_n471f")
 
 [node name="Shotgun" parent="Head/Camera3D/WeaponManager" unique_id=1663623540 node_paths=PackedStringArray("player_body") instance=ExtResource("15_n471f")]
+pellets = 12
+spread = 0.12
+fire_rate = 0.65
+ammo = 20
 player_body = NodePath("../../../..")
-recoil_force = 44.005
-recoil_upward_boost = 5.18
-air_recoil_multiplier = 0.905
-air_upward_boost_multiplier = 0.475
+recoil_force = 48.805
+flash_peak = 0.85
+flash_decay = 14.0
+muzzle_explosion_vfx = null
+flash_intensity = 12.0
+flash_duration = 0.15
+camera_shake_strength = 0.8
+camera_shake_duration = 0.35
+hitstop_duration = 0.05
 
 [node name="screenOverlay" parent="Head" unique_id=356785627 instance=ExtResource("2_4ntmi")]
 follow_viewport_enabled = false
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1836776927]
-stream = ExtResource("3_btcbx")
-volume_db = -0.987
-pitch_scale = 1.56
-
-[node name="Boing" type="AudioStreamPlayer" parent="." unique_id=679870600]
-stream = ExtResource("4_gwnis")
-volume_db = -2.08
-pitch_scale = 1.24
-
-[node name="Landing" type="AudioStreamPlayer" parent="." unique_id=1865689612]
-stream = ExtResource("5_k53q1")
-pitch_scale = 1.06
-
-[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=198563268]
-stream = ExtResource("11_apopc")
-pitch_scale = 0.69
-
-[node name="DashSound" type="AudioStreamPlayer" parent="." unique_id=914163073]
-stream = ExtResource("25_sm0op")
-pitch_scale = 4.0
-mix_target = 2
-bus = &"UltraSound"
 
 [node name="BehindMessage" type="Node" parent="." unique_id=857481384]
 
@@ -369,6 +516,30 @@ target_position = Vector3(0, -0.75, 0)
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51954454, -0.52521706)
 target_position = Vector3(0, -0.55, 0)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1836776927]
+stream = ExtResource("3_btcbx")
+volume_db = -0.987
+pitch_scale = 1.56
+
+[node name="Boing" type="AudioStreamPlayer" parent="." unique_id=679870600]
+stream = ExtResource("4_gwnis")
+volume_db = -2.08
+pitch_scale = 1.24
+
+[node name="Landing" type="AudioStreamPlayer" parent="." unique_id=1865689612]
+stream = ExtResource("5_k53q1")
+pitch_scale = 1.06
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=198563268]
+stream = ExtResource("11_apopc")
+pitch_scale = 0.69
+
+[node name="DashSound" type="AudioStreamPlayer" parent="." unique_id=914163073]
+stream = ExtResource("25_sm0op")
+pitch_scale = 4.0
+mix_target = 2
+bus = &"UltraSound"
 
 [connection signal="damaged" from="PlayerHealth" to="." method="_on_player_health_damaged"]
 [connection signal="died" from="PlayerHealth" to="Death" method="_on_player_health_died"]

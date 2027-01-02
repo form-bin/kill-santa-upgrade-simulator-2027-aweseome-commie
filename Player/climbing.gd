@@ -16,6 +16,10 @@ extends Node
 @export var climb_air_boost := 0.85
 # changes endd
 
+#stamina
+@export var climb_energy_per_sec := 18.0
+#stamina
+
 # block climbing/grappling on collision layer 11 (bit 10)
 const NO_CLIMB_LAYER_BIT := 1 << 10
 @export var block_climb_layer_11 := true
@@ -194,18 +198,34 @@ func _physics_process(delta: float) -> void:
 		# changes endd
 		player.velocity = Vector3(jump_norm.x * fling_back, fling_up * (dual_mult if hands == 2 else 1.0), jump_norm.z * fling_back); return
 
+	#stamina
+	var exhausted := player.has_method("is_exhausted") and bool(player.call("is_exhausted"))
+	#stamina
+
 	# poll left/right hand inputs
 	var aim_blocked := _is_aiming_at_no_climb()
 	for a in [["climb_left", left_hand], ["climb_right", right_hand]]:
 		var h = a[1]
 		if not h or _jcd > 0.0: continue
 		if Input.is_action_just_released(a[0]): h.release()
-		elif not h.gripping and Input.is_action_pressed(a[0]) and not aim_blocked: h.try_grab(camera, player.get_rid())
+		#stamina
+		elif not exhausted and not h.gripping and Input.is_action_pressed(a[0]) and not aim_blocked: h.try_grab(camera, player.get_rid())
+		#stamina
 		if h.gripping and _is_blocked_by_layer_11(h.get("hold_collider")):
 			if h.has_method("force_reset"): h.force_reset()
 			else: h.release()
 
 	if not is_climbing(): return
+
+	#stamina
+	if climb_energy_per_sec > 0.0 and player.has_method("try_consume_energy"):
+		if not bool(player.call("try_consume_energy", climb_energy_per_sec * delta)):
+			for h in [left_hand, right_hand]:
+				if h and h.gripping:
+					if h.has_method("force_reset"): h.force_reset()
+					else: h.release()
+			return
+	#stamina
 
 	# average held points/normals and cancel velocity pushing straight into the wall
 	var pt := Vector3.ZERO; var norm := Vector3.ZERO; var n := 0

@@ -72,6 +72,7 @@
 [ext_resource type="Texture2D" uid="uid://b40unu24tj1ak" path="res://assets/textures/world/Elements_04-128x128.png" id="71_32t20"]
 [ext_resource type="Shader" uid="uid://c53ewvgj4mef6" path="res://worshop/heat.gdshader" id="72_xmug5"]
 [ext_resource type="PackedScene" uid="uid://bxhgo18qebwiu" path="res://Models/fakewall/evilbrick.tscn" id="73_32t20"]
+[ext_resource type="PackedScene" uid="uid://dc70mi71ogvc8" path="res://scenes/ammo/ammo_box.tscn" id="74_waa4l"]
 [ext_resource type="PackedScene" uid="uid://dld15bypda4tm" path="res://Models/chandelier/chandelier.tscn" id="75_dqwto"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_1rui3"]
@@ -8515,6 +8516,15 @@ transform = Transform3D(0.33206546, 0, 0, 0, 0.2965811, 0, 0, 0, 0.31, -35.99437
 [node name="Chandelier" parent="Enviorment" unique_id=91456620 node_paths=PackedStringArray("button_target") instance=ExtResource("75_dqwto")]
 transform = Transform3D(-1.36, 2.053543e-07, 0, -2.053543e-07, -1.36, 0, 0, 0, 1.36, 34.922398, 23.97596, 242.45718)
 button_target = NodePath("../../GoodNodeDoor/chandelierButton")
+
+[node name="AmmoBox" parent="." unique_id=324479022 instance=ExtResource("74_waa4l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.803974, 5.6988544, -7.3175783)
+
+[node name="AmmoBox2" parent="." unique_id=824002493 instance=ExtResource("74_waa4l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.602234, 1.289156, 25.629658)
+
+[node name="AmmoBox3" parent="." unique_id=1238588035 instance=ExtResource("74_waa4l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.030827, 1.289156, 24.44919)
 
 [connection signal="body_entered" from="Enviorment/heat" to="Enviorment/heat" method="_on_body_entered"]
 [connection signal="body_entered" from="Enviorment/heat2" to="Enviorment/heat2" method="_on_body_entered"]
