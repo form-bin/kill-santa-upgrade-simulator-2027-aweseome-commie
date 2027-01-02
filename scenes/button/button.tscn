@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dscscj1rfdvdx"]
+
+[ext_resource type="Script" uid="uid://8r5sddx18jsl" path="res://scenes/button/button.gd" id="1_u7yrx"]
+[ext_resource type="PackedScene" uid="uid://cqncvmg2j07ur" path="res://Models/chandelier/keycaseBroken.tscn" id="2_u7yrx"]
+[ext_resource type="PackedScene" uid="uid://cpuo26v28bc0q" path="res://Models/chandelier/keycaseIntact.tscn" id="3_q2jlx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3p44"]
+size = Vector3(2.3328552, 2.4223633, 2.139038)
+
+[node name="Button" type="Node3D" unique_id=917867560]
+script = ExtResource("1_u7yrx")
+broken_debris_scene = ExtResource("2_u7yrx")
+debris_y_offset = 0.405
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1512359423]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1535717723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013626099, -0.030517578, 0.0040893555)
+shape = SubResource("BoxShape3D_s3p44")
+
+[node name="keycase3" parent="." unique_id=634640558 instance=ExtResource("3_q2jlx")]

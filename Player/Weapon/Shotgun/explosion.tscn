@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cmw48an1etswe"]
+
+[ext_resource type="Script" uid="uid://cthscaslqdlia" path="res://Player/Weapon/Shotgun/explosion.gd" id="1_50uvg"]
+[ext_resource type="Shader" uid="uid://c7q72v21qfjnj" path="res://Player/Weapon/Shotgun/explosion.gdshader" id="2_ggxc2"]
+
+[sub_resource type="Gradient" id="Gradient_50uvg"]
+colors = PackedColorArray(1, 0.6175, 0.14999998, 1, 1.3021463, 1.2920696, 0.6975409, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uxso6"]
+gradient = SubResource("Gradient_50uvg")
+
+[sub_resource type="Curve" id="Curve_ggxc2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1880342, 0.8876405), 0.0, 0.0, 0, 0, Vector2(0.73504275, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_a6gt8"]
+curve = SubResource("Curve_ggxc2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a6gt8"]
+particle_flag_inherit_emitter_scale = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 68.906
+initial_velocity_min = 9.26
+initial_velocity_max = 24.0
+scale_min = 0.59999996
+scale_max = 1.4499999
+scale_curve = SubResource("CurveTexture_a6gt8")
+color_ramp = SubResource("GradientTexture1D_uxso6")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a6gt8"]
+render_priority = 0
+shader = ExtResource("2_ggxc2")
+shader_parameter/brightness = 4.5
+shader_parameter/core_softness = 0.2
+shader_parameter/wobble_strength = 0.14
+
+[sub_resource type="QuadMesh" id="QuadMesh_ggxc2"]
+material = SubResource("ShaderMaterial_a6gt8")
+size = Vector2(5.52, 5.595)
+
+[node name="Explosion" type="Node3D" unique_id=1149189360]
+script = ExtResource("1_50uvg")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=193734426]
+emitting = false
+amount = 49
+lifetime = 0.93
+one_shot = true
+speed_scale = 5.83
+explosiveness = 1.0
+randomness = 0.1
+process_material = SubResource("ParticleProcessMaterial_a6gt8")
+draw_pass_1 = SubResource("QuadMesh_ggxc2")

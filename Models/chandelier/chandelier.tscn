@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dld15bypda4tm"]
+
+[ext_resource type="Script" uid="uid://cipoxyw42oqiq" path="res://Models/chandelier/chandelier.gd" id="1_jgkan"]
+[ext_resource type="PackedScene" uid="uid://bvnmeahulwav0" path="res://Models/chandelier/chandelier2.tscn" id="2_dwhkh"]
+[ext_resource type="PackedScene" uid="uid://b7k08wao28xp7" path="res://Models/chandelier/chandelier1.tscn" id="3_y7ebp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwhkh"]
+size = Vector3(9.870605, 17.658691, 9.799805)
+
+[node name="Chandelier" type="Node3D" unique_id=91456620 node_paths=PackedStringArray("chandelier_mesh", "punch_area")]
+script = ExtResource("1_jgkan")
+rigid_body_scene = ExtResource("2_dwhkh")
+chandelier_mesh = NodePath("chandelier")
+punch_area = NodePath("Area3D")
+fall_impulse = 2.4699999999999998
+
+[node name="chandelier" parent="." unique_id=1789581172 instance=ExtResource("3_y7ebp")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 18.350647, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=148838238]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 19.638126, 0)
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1633444745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.111083984, 8.329346, -0.06298828)
+shape = SubResource("BoxShape3D_dwhkh")

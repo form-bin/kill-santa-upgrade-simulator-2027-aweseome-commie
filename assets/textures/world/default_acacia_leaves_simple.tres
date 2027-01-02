@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c3yiiidp226pd"]
+
+[ext_resource type="Texture2D" uid="uid://wmey4603a1fk" path="res://assets/textures/world/default_acacia_leaves_simple.png" id="1_d5vx7"]
+
+[resource]
+albedo_texture = ExtResource("1_d5vx7")
+metallic_specular = 0.0
+texture_filter = 2

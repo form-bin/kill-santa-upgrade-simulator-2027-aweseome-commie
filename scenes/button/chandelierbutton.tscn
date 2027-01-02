@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d21xnmuj0k2w6"]
+
+[ext_resource type="PackedScene" uid="uid://cqncvmg2j07ur" path="res://Models/chandelier/keycaseBroken.tscn" id="2_021i5"]
+[ext_resource type="PackedScene" uid="uid://cpuo26v28bc0q" path="res://Models/chandelier/keycaseIntact.tscn" id="3_lsrqg"]
+
+[sub_resource type="GDScript" id="GDScript_ahfhn"]
+script/source = "extends Node3D
+
+signal broken(button: Node3D)
+
+@export var broken_debris_scene: PackedScene
+@export var spawn_parent: Node3D # optional; defaults to get_parent()
+@export var spawn_point: Node3D # optional; defaults to self
+@export var debris_y_offset := 0.0 # shifts along local Y in origin_xform space
+@export var sfx_break: AudioStreamPlayer3D # optional
+
+var _is_broken := false
+
+func chandelierpunch() -> void:
+	if _is_broken:
+		return
+	_is_broken = true
+	print(\"broke\")
+
+	var origin_xform := spawn_point.global_transform if spawn_point else global_transform
+	var parent := spawn_parent if spawn_parent else get_parent()
+
+	_spawn_broken_debris(parent, origin_xform)
+	_play_break_sfx(parent, origin_xform)
+
+	broken.emit(self)
+	queue_free()
+
+func _spawn_broken_debris(parent: Node, origin_xform: Transform3D) -> void:
+	if not broken_debris_scene or not parent:
+		return
+
+	var replacement := broken_debris_scene.instantiate()
+	parent.add_child(replacement)
+
+	if replacement is Node3D:
+		var offset_xform := origin_xform * Transform3D(Basis.IDENTITY, Vector3(0.0, debris_y_offset, 0.0))
+		replacement.global_transform = offset_xform
+
+func _play_break_sfx(parent: Node, origin_xform: Transform3D) -> void:
+	if sfx_break and sfx_break.stream:
+		var player := AudioStreamPlayer3D.new()
+		player.stream = sfx_break.stream
+		player.bus = sfx_break.bus
+		parent.add_child(player)
+		player.global_transform = origin_xform
+		player.play()
+		player.finished.connect(player.queue_free)
+
+	for node_name in [\"AudioStreamPlayer\", \"AudioStreamPlayer2\", \"AudioStreamPlayer3\"]:
+		var existing := get_node_or_null(node_name)
+		if existing and existing.has_method(\"play\"):
+			existing.play()
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3p44"]
+size = Vector3(2.3328552, 2.4223633, 2.139038)
+
+[node name="chandelierButton" type="Node3D" unique_id=917867560]
+script = SubResource("GDScript_ahfhn")
+broken_debris_scene = ExtResource("2_021i5")
+debris_y_offset = 0.405
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1512359423]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1535717723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013626099, -0.030517578, 0.0040893555)
+shape = SubResource("BoxShape3D_s3p44")
+
+[node name="keycase3" parent="." unique_id=634640558 instance=ExtResource("3_lsrqg")]

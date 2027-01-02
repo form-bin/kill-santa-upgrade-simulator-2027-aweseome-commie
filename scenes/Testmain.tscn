@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://nb6nrj200jwr" path="res://Enemies/Elf/elf_1.tscn" id="4_2d3x8"]
 [ext_resource type="PackedScene" uid="uid://duktgwrsu53pm" path="res://scenes/fps_count.tscn" id="7_0drm2"]
 [ext_resource type="PackedScene" uid="uid://bgptt4ltqabkf" path="res://scenes/pause_menu.tscn" id="7_2d3x8"]
+[ext_resource type="Script" uid="uid://ctlj11ax70s8d" path="res://Enemies/Elf/hateElf.gd" id="9_xuddg"]
+[ext_resource type="Texture2D" uid="uid://dbxhuh6sbc5nc" path="res://Textures/gore/splat_1.png" id="10_q7fsm"]
+[ext_resource type="Texture2D" uid="uid://bfqwte4r7564" path="res://Textures/gore/splat_2.png" id="11_bbjg0"]
+[ext_resource type="Texture2D" uid="uid://c01afvq5wbrw4" path="res://Textures/gore/splat_3.png" id="12_1xgtg"]
+[ext_resource type="Texture2D" uid="uid://cdux0svs0201d" path="res://Textures/gore/splat_4.png" id="13_nwcug"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_y5ahm"]
 panorama = ExtResource("2_iqgn3")
@@ -163,375 +168,1000 @@ transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, -22.28555, 1.5070025
 
 [node name="Elf1" parent="Elves" unique_id=319216035 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 7.1489353, 0, -17.133263)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf2" parent="Elves" unique_id=1527266925 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 12.847394, 1.1920929e-07, -17.062302)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf3" parent="Elves" unique_id=1348575187 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -10.1117, 0, -38.859154)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf4" parent="Elves" unique_id=17875387 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -4.4132442, 1.1920929e-07, -38.788193)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf5" parent="Elves" unique_id=913331703 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.69031495, 0, -0.7235088, 0, 0.9999998, 0, 0.7235088, 0, 0.69031495, 29.711365, 0, -16.303692)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf6" parent="Elves" unique_id=1451833125 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.69031495, 0, -0.7235088, 0, 0.9999998, 0, 0.7235088, 0, 0.69031495, 33.59375, 1.1920929e-07, -12.131828)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf7" parent="Elves" unique_id=786400321 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.6903149, 0, -0.72350866, 0, 0.9999997, 0, 0.72350866, 0, 0.6903149, 33.51496, 0, -43.789623)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf8" parent="Elves" unique_id=373427021 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.6903149, 0, -0.72350866, 0, 0.9999997, 0, 0.72350866, 0, 0.6903149, 37.397354, 1.1920929e-07, -39.617756)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf9" parent="Elves" unique_id=2022270418 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.94163793, 0, -0.33662683, 0, 0.9999998, 0, 0.33662683, 0, -0.94163793, 8.079215, 0, -51.666946)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf10" parent="Elves" unique_id=45431751 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.94163793, 0, -0.33662683, 0, 0.9999998, 0, 0.33662683, 0, -0.94163793, 2.6894407, 1.1920929e-07, -49.815514)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf11" parent="Elves" unique_id=821169555 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9416378, 0, -0.3366268, 0, 0.9999997, 0, 0.3366268, 0, -0.9416378, 31.646002, 0, -37.019417)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf12" parent="Elves" unique_id=2008495338 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9416378, 0, -0.3366268, 0, 0.9999997, 0, 0.3366268, 0, -0.9416378, 26.25623, 1.1920929e-07, -35.167984)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf13" parent="Elves" unique_id=547723593 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8935792, 0, 0.44890478, 0, 0.9999997, 0, -0.44890478, 0, -0.8935792, -13.445684, 0, -44.852985)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf14" parent="Elves" unique_id=818375931 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8935792, 0, 0.44890478, 0, 0.9999997, 0, -0.44890478, 0, -0.8935792, -18.505848, 1.1920929e-07, -47.47446)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf15" parent="Elves" unique_id=1210680887 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8935792, 0, 0.44890478, 0, 0.9999996, 0, -0.44890478, 0, -0.8935792, -7.7747955, 0, -17.690798)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf16" parent="Elves" unique_id=209272340 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8935792, 0, 0.44890478, 0, 0.9999996, 0, -0.44890478, 0, -0.8935792, -12.834965, 1.1920929e-07, -20.312267)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf17" parent="Elves" unique_id=788468073 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.72737455, 0, 0.68624043, 0, 0.99999976, 0, -0.68624043, 0, 0.72737455, 29.634184, 0, -31.976555)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf18" parent="Elves" unique_id=1146665036 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.72737455, 0, 0.68624043, 0, 0.99999976, 0, -0.68624043, 0, 0.72737455, 33.827797, 1.1920929e-07, -35.835457)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf19" parent="Elves" unique_id=2010136853 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.72737443, 0, 0.6862403, 0, 0.99999964, 0, -0.6862403, 0, 0.72737443, 2.1700487, 0, -35.934467)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf20" parent="Elves" unique_id=1773292211 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.72737443, 0, 0.6862403, 0, 0.99999964, 0, -0.6862403, 0, 0.72737443, 6.3636575, 1.1920929e-07, -39.793365)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf21" parent="Elves" unique_id=1468994645 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99861866, 0, -0.052539777, 0, 0.99999964, 0, 0.052539777, 0, 0.99861866, 46.6148, 0, -46.856407)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf22" parent="Elves" unique_id=1748014786 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.99861866, 0, -0.052539777, 0, 0.99999964, 0, 0.052539777, 0, 0.99861866, 52.30165, 1.1920929e-07, -46.486145)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf23" parent="Elves" unique_id=1958679002 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9986185, 0, -0.052539807, 0, 0.9999995, 0, 0.052539807, 0, 0.9986185, 30.51949, 0, -69.459145)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf24" parent="Elves" unique_id=1456438056 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9986185, 0, -0.052539807, 0, 0.9999995, 0, 0.052539807, 0, 0.9986185, 36.206345, 1.1920929e-07, -69.0889)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf25" parent="Elves" unique_id=1740111476 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.45391646, 0, -0.891044, 0, 0.99999964, 0, 0.891044, 0, -0.45391646, 6.6124325, 0, -57.73387)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf26" parent="Elves" unique_id=1595809836 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.45391646, 0, -0.891044, 0, 0.99999964, 0, 0.891044, 0, -0.45391646, 3.9625735, 1.1920929e-07, -52.688507)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf27" parent="Elves" unique_id=2105368649 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.45391646, 0, -0.89104396, 0, 0.99999964, 0, 0.89104396, 0, -0.45391646, 33.806038, 0, -63.25212)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf28" parent="Elves" unique_id=2010820850 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.45391646, 0, -0.89104396, 0, 0.99999964, 0, 0.89104396, 0, -0.45391646, 31.156189, 1.1920929e-07, -58.206757)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf29" parent="Elves" unique_id=1595093562 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9580235, 0, -0.28668833, 0, 0.99999964, 0, 0.28668833, 0, -0.9580235, -4.3682146, 0, -38.006313)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf30" parent="Elves" unique_id=346441097 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9580235, 0, -0.28668833, 0, 0.99999964, 0, 0.28668833, 0, -0.9580235, -9.84782, 1.1920929e-07, -36.44062)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf31" parent="Elves" unique_id=1920325712 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9580235, 0, -0.28668833, 0, 0.9999995, 0, 0.28668833, 0, -0.9580235, 18.396437, 0, -22.140823)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf32" parent="Elves" unique_id=115337797 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9580235, 0, -0.28668833, 0, 0.9999995, 0, 0.28668833, 0, -0.9580235, 12.916841, 1.1920929e-07, -20.57512)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf33" parent="Elves" unique_id=1399424467 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.09072431, 0, 0.9958758, 0, 0.9999997, 0, -0.9958758, 0, 0.09072431, 53.540916, 0, 55.168087)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf34" parent="Elves" unique_id=1786843181 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.09072431, 0, 0.9958758, 0, 0.9999997, 0, -0.9958758, 0, 0.09072431, 54.12857, 1.1920929e-07, 49.499573)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf35" parent="Elves" unique_id=928741685 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.090724275, 0, 0.99587566, 0, 0.9999996, 0, -0.99587566, 0, 0.090724275, 30.338657, 0, 70.386475)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf36" parent="Elves" unique_id=869653081 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.090724275, 0, 0.99587566, 0, 0.9999996, 0, -0.99587566, 0, 0.090724275, 30.926317, 1.1920929e-07, 64.71796)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf37" parent="Elves" unique_id=1823887852 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.7831533, 0, 0.62182814, 0, 0.9999996, 0, -0.62182814, 0, 0.7831533, 56.414017, 0, 32.773975)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf38" parent="Elves" unique_id=352137298 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.7831533, 0, 0.62182814, 0, 0.9999996, 0, -0.62182814, 0, 0.7831533, 60.920906, 1.1920929e-07, 29.28609)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf39" parent="Elves" unique_id=1889901615 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.7831533, 0, 0.6218282, 0, 0.99999946, 0, -0.6218282, 0, 0.7831533, 29.386528, 0, 26.49242)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf40" parent="Elves" unique_id=835588282 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.7831533, 0, 0.6218282, 0, 0.99999946, 0, -0.6218282, 0, 0.7831533, 33.89341, 1.1920929e-07, 23.004536)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf41" parent="Elves" unique_id=1434094331 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.24980906, 0, -0.96829474, 0, 0.99999946, 0, 0.96829474, 0, 0.24980906, 19.234053, 0, 51.108604)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf42" parent="Elves" unique_id=2130578723 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.24980906, 0, -0.96829474, 0, 0.99999946, 0, 0.96829474, 0, 0.24980906, 20.58886, 1.1920929e-07, 56.644115)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf43" parent="Elves" unique_id=605771901 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.24980912, 0, -0.96829474, 0, 0.9999996, 0, 0.96829474, 0, 0.24980912, 35.959248, 0, 28.967892)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf44" parent="Elves" unique_id=2016058295 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.24980912, 0, -0.96829474, 0, 0.9999996, 0, 0.96829474, 0, 0.24980912, 37.314064, 1.1920929e-07, 34.50341)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf45" parent="Elves" unique_id=1100039714 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.5281229, 0, -0.84916735, 0, 0.99999946, 0, 0.84916735, 0, -0.5281229, 24.067072, 0, 73.162926)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf46" parent="Elves" unique_id=1178620627 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.5281229, 0, -0.84916735, 0, 0.99999946, 0, 0.84916735, 0, -0.5281229, 20.997328, 1.1920929e-07, 77.96438)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf47" parent="Elves" unique_id=67545979 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.5281229, 0, -0.84916735, 0, 0.99999934, 0, 0.84916735, 0, -0.5281229, 51.63173, 0, 69.97969)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf48" parent="Elves" unique_id=791374976 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.5281229, 0, -0.84916735, 0, 0.99999934, 0, 0.84916735, 0, -0.5281229, 48.561996, 1.1920929e-07, 74.781166)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf49" parent="Elves" unique_id=342713874 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6174196, 0, 0.7866337, 0, 0.99999946, 0, -0.7866337, 0, -0.6174196, 40.79879, 0, 31.428928)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf50" parent="Elves" unique_id=1614630723 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6174196, 0, 0.7866337, 0, 0.99999946, 0, -0.7866337, 0, -0.6174196, 37.336266, 1.1920929e-07, 26.902504)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf51" parent="Elves" unique_id=1614200763 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6174196, 0, 0.7866335, 0, 0.99999946, 0, -0.7866335, 0, -0.6174196, 34.365536, 0, 58.420715)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf52" parent="Elves" unique_id=1284718471 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6174196, 0, 0.7866335, 0, 0.99999946, 0, -0.7866335, 0, -0.6174196, 30.90302, 1.1920929e-07, 53.894302)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf55" parent="Elves" unique_id=293803723 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.14292212, 0, 0.9897335, 0, 0.99999934, 0, -0.9897335, 0, 0.14292212, 3.551103, 0, 27.146687)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf56" parent="Elves" unique_id=1363897195 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.14292212, 0, 0.9897335, 0, 0.99999934, 0, -0.9897335, 0, 0.14292212, 4.4357586, 1.1920929e-07, 21.51688)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf57" parent="Elves" unique_id=370475572 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.846188, 0, -0.5328838, 0, 0.99999934, 0, 0.5328838, 0, 0.846188, 13.059071, 0, 52.01892)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf58" parent="Elves" unique_id=504522814 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.846188, 0, -0.5328838, 0, 0.99999934, 0, 0.5328838, 0, 0.846188, 17.843227, 1.1920929e-07, 55.115585)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf59" parent="Elves" unique_id=533544597 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.84618795, 0, -0.5328838, 0, 0.99999934, 0, 0.5328838, 0, 0.84618795, 10.030694, 0, 24.43682)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf60" parent="Elves" unique_id=2080660889 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.84618795, 0, -0.5328838, 0, 0.99999934, 0, 0.5328838, 0, 0.84618795, 14.814848, 1.1920929e-07, 27.533478)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf61" parent="Elves" unique_id=550068643 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.19858997, 0, -0.9800822, 0, 0.99999946, 0, 0.9800822, 0, 0.19858997, 31.709057, 0, 64.74405)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf62" parent="Elves" unique_id=1835385316 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.19858997, 0, -0.9800822, 0, 0.99999946, 0, 0.9800822, 0, 0.19858997, 32.771164, 1.1920929e-07, 70.3431)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf63" parent="Elves" unique_id=1589549774 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.19858997, 0, -0.9800822, 0, 0.99999934, 0, 0.9800822, 0, 0.19858997, 49.574432, 0, 43.512665)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf64" parent="Elves" unique_id=416785967 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.19858997, 0, -0.9800822, 0, 0.99999934, 0, 0.9800822, 0, 0.19858997, 50.636536, 1.1920929e-07, 49.111713)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf65" parent="Elves" unique_id=595069757 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6500046, 0, 0.7599299, 0, 0.99999976, 0, -0.7599299, 0, -0.6500046, 7.2456045, 0, 30.881912)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf66" parent="Elves" unique_id=1937316092 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6500046, 0, 0.7599299, 0, 0.99999976, 0, -0.7599299, 0, -0.6500046, 3.5955043, 1.1920929e-07, 26.50536)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf67" parent="Elves" unique_id=1241617569 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6500045, 0, 0.75992984, 0, 0.99999964, 0, -0.75992984, 0, -0.6500045, 1.954937, 0, 58.120728)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf68" parent="Elves" unique_id=747049575 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6500045, 0, 0.75992984, 0, 0.99999964, 0, -0.75992984, 0, -0.6500045, -1.6951599, 1.1920929e-07, 53.74417)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf69" parent="Elves" unique_id=1266905247 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.1011081, 0, 0.9948753, 0, 0.99999964, 0, -0.9948753, 0, 0.1011081, -6.789667, 0, 13.196823)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf70" parent="Elves" unique_id=99788031 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.1011081, 0, 0.9948753, 0, 0.99999964, 0, -0.9948753, 0, 0.1011081, -6.14291, 1.1920929e-07, 7.5347495)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf71" parent="Elves" unique_id=12341314 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.1011081, 0, 0.9948752, 0, 0.9999995, 0, -0.9948752, 0, 0.1011081, -30.149405, 0, 28.17234)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf72" parent="Elves" unique_id=509299636 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.2001942, 0, 1.9698534, 0, 1.98, 0, -1.9698534, 0, 0.2001942, -29.502653, 1.1920929e-07, 22.51026)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf73" parent="Elves" unique_id=913629186 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.867882, 0, -0.49677, 0, 0.99999964, 0, 0.49677, 0, 0.867882, -19.602266, 0, 52.62203)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf74" parent="Elves" unique_id=261772863 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.867882, 0, -0.49677, 0, 0.99999964, 0, 0.49677, 0, 0.867882, -14.691931, 1.1920929e-07, 55.51444)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf75" parent="Elves" unique_id=1615717167 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.867882, 0, -0.4967699, 0, 0.99999964, 0, 0.4967699, 0, 0.867882, -23.789694, 0, 25.191952)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf76" parent="Elves" unique_id=1246601979 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.867882, 0, -0.4967699, 0, 0.99999964, 0, 0.4967699, 0, 0.867882, -18.879358, 1.1920929e-07, 28.084362)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf77" parent="Elves" unique_id=1273053529 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.2396945, 0, -0.970848, 0, 0.99999964, 0, 0.970848, 0, 0.2396945, -0.43284702, 0, 64.55034)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf78" parent="Elves" unique_id=589383756 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.2396945, 0, -0.970848, 0, 0.99999964, 0, 0.970848, 0, 0.2396945, 0.8641434, 1.1920929e-07, 70.099686)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf79" parent="Elves" unique_id=206015912 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.2396945, 0, -0.970848, 0, 0.9999995, 0, 0.970848, 0, 0.2396945, 16.522415, 0, 42.58531)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf80" parent="Elves" unique_id=777170554 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.2396945, 0, -0.970848, 0, 0.9999995, 0, 0.970848, 0, 0.2396945, 17.819416, 1.1920929e-07, 48.13465)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf81" parent="Elves" unique_id=662743666 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.99429166, 0, 0.106694266, 0, 0.99999964, 0, -0.106694266, 0, -0.99429166, -18.649778, 0, 23.44291)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf82" parent="Elves" unique_id=1678254891 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.99429166, 0, 0.106694266, 0, 0.99999964, 0, -0.106694266, 0, -0.99429166, -24.308146, 1.1920929e-07, 22.76436)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf83" parent="Elves" unique_id=456106226 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.99429154, 0, 0.10669424, 0, 0.9999995, 0, -0.10669424, 0, -0.99429154, -3.8056984, 0, 46.886395)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf84" parent="Elves" unique_id=1139626064 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.99429154, 0, 0.10669424, 0, 0.9999995, 0, -0.10669424, 0, -0.99429154, -9.464054, 1.1920929e-07, 46.207844)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf85" parent="Elves" unique_id=1096641955 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.60918033, 0, 0.7930315, 0, 0.9999995, 0, -0.7930315, 0, -0.60918033, -40.99491, 0, 20.210808)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf86" parent="Elves" unique_id=127548355 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.60918033, 0, 0.7930315, 0, 0.9999995, 0, -0.7930315, 0, -0.60918033, -44.41001, 1.1920929e-07, 15.648525)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf87" parent="Elves" unique_id=1540717822 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6091802, 0, 0.79303133, 0, 0.9999994, 0, -0.79303133, 0, -0.6091802, -47.70939, 0, 47.134007)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf88" parent="Elves" unique_id=1481625821 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.6091802, 0, 0.79303133, 0, 0.9999994, 0, -0.79303133, 0, -0.6091802, -51.124504, 1.1920929e-07, 42.571728)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf89" parent="Elves" unique_id=1408188868 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.97217906, 0, 0.23423803, 0, 0.9999994, 0, -0.23423803, 0, 0.97217906, -23.25929, 0, 57.680206)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf90" parent="Elves" unique_id=522708510 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.97217906, 0, 0.23423803, 0, 0.9999994, 0, -0.23423803, 0, 0.97217906, -17.702744, 1.1920929e-07, 56.414406)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf91" parent="Elves" unique_id=1954296623 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.972179, 0, 0.23423803, 0, 0.9999994, 0, -0.23423803, 0, 0.972179, -45.128746, 0, 40.601856)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf92" parent="Elves" unique_id=1203930849 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.972179, 0, 0.23423803, 0, 0.9999994, 0, -0.23423803, 0, 0.972179, -39.572212, 1.1920929e-07, 39.336044)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf93" parent="Elves" unique_id=1961824167 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.8405829, 0, -0.5416821, 0, 0.9999995, 0, 0.5416821, 0, 0.8405829, -1.1302528, 0, 53.201725)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf94" parent="Elves" unique_id=705830299 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.8405829, 0, -0.5416821, 0, 0.9999995, 0, 0.5416821, 0, 0.8405829, 3.6213331, 1.1920929e-07, 56.348137)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf95" parent="Elves" unique_id=1169964992 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.8405829, 0, -0.5416821, 0, 0.9999994, 0, 0.5416821, 0, 0.8405829, -3.8707209, 0, 25.589535)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf96" parent="Elves" unique_id=2010934419 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.8405829, 0, -0.5416821, 0, 0.9999994, 0, 0.5416821, 0, 0.8405829, 0.88086605, 1.1920929e-07, 28.735935)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf97" parent="Elves" unique_id=1145171940 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8157671, 0, -0.57837987, 0, 0.9999995, 0, 0.57837987, 0, -0.8157671, 32.03456, 0, -51.36896)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf98" parent="Elves" unique_id=1712687940 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8157671, 0, -0.57837987, 0, 0.9999995, 0, 0.57837987, 0, -0.8157671, 27.344913, 1.1920929e-07, -48.130985)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf99" parent="Elves" unique_id=1279854165 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8157671, 0, -0.57838, 0, 0.9999995, 0, 0.57838, 0, -0.8157671, 58.681053, 0, -43.628895)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf100" parent="Elves" unique_id=798899332 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8157671, 0, -0.57838, 0, 0.9999995, 0, 0.57838, 0, -0.8157671, 53.9914, 1.1920929e-07, -40.390915)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf101" parent="Elves" unique_id=1438297982 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9815993, 0, 0.1909505, 0, 0.9999994, 0, -0.1909505, 0, -0.9815993, 13.149079, 0, -38.99604)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf102" parent="Elves" unique_id=1566415340 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.9815993, 0, 0.1909505, 0, 0.9999994, 0, -0.1909505, 0, -0.9815993, 7.5690274, 1.1920929e-07, -40.153824)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf103" parent="Elves" unique_id=530773439 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.98159933, 0, 0.19095038, 0, 0.9999994, 0, -0.19095038, 0, -0.98159933, 25.94353, 0, -14.374001)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf104" parent="Elves" unique_id=1177902769 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.98159933, 0, 0.19095038, 0, 0.9999994, 0, -0.19095038, 0, -0.98159933, 20.363483, 1.1920929e-07, -15.5317745)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf105" parent="Elves" unique_id=1984936898 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.57345927, 0, 0.8192336, 0, 0.9999994, 0, -0.8192336, 0, 0.57345927, 51.249268, 0, -22.659468)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf106" parent="Elves" unique_id=1522416933 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.57345927, 0, 0.8192336, 0, 0.9999994, 0, -0.8192336, 0, 0.57345927, 54.57524, 1.1920929e-07, -27.287132)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf107" parent="Elves" unique_id=30292095 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.5734592, 0, 0.81923366, 0, 0.9999995, 0, -0.81923366, 0, 0.5734592, 23.55242, 0, -20.977877)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf108" parent="Elves" unique_id=669184175 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.5734592, 0, 0.81923366, 0, 0.9999995, 0, -0.81923366, 0, 0.5734592, 26.878384, 1.1920929e-07, -25.605556)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf109" parent="Elves" unique_id=1529268561 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9885901, 0, 0.15062636, 0, 0.9999993, 0, -0.15062636, 0, 0.9885901, 64.867516, 0, -40.667633)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf110" parent="Elves" unique_id=1306145337 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.9885901, 0, 0.15062636, 0, 0.9999993, 0, -0.15062636, 0, 0.9885901, 70.511635, 1.1920929e-07, -41.455814)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf111" parent="Elves" unique_id=1513899380 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.98859024, 0, 0.15062623, 0, 0.99999917, 0, -0.15062623, 0, 0.98859024, 44.531326, 0, -59.54573)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf112" parent="Elves" unique_id=290434378 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.98859024, 0, 0.15062623, 0, 0.99999917, 0, -0.15062623, 0, 0.98859024, 50.175453, 1.1920929e-07, -60.33393)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf113" parent="Elves" unique_id=534547295 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.19646095, 0, -0.9805114, 0, 0.9999994, 0, 0.9805114, 0, -0.19646095, 22.276905, 0, -26.255278)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf114" parent="Elves" unique_id=1536432659 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.19646095, 0, -0.9805114, 0, 0.9999994, 0, 0.9805114, 0, -0.19646095, 21.087801, 1.1920929e-07, -20.681803)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf115" parent="Elves" unique_id=1630896677 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.19646078, 0, -0.9805113, 0, 0.9999993, 0, 0.9805113, 0, -0.19646078, 46.97043, 0, -38.911243)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf116" parent="Elves" unique_id=1236376308 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.19646078, 0, -0.9805113, 0, 0.9999993, 0, 0.9805113, 0, -0.19646078, 45.78131, 1.1920929e-07, -33.337784)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf119" parent="Elves" unique_id=1877369591 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8450284, 0, -0.5347207, 0, 0.9999993, 0, 0.5347207, 0, -0.8450284, 43.23387, 0, 4.83384)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf120" parent="Elves" unique_id=1820719131 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.8450284, 0, -0.5347207, 0, 0.9999993, 0, 0.5347207, 0, -0.8450284, 38.380585, 1.1920929e-07, 7.8209653)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf121" parent="Elves" unique_id=561098621 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.14507177, 0, 0.98942065, 0, 0.99999917, 0, -0.98942065, 0, -0.14507177, 55.954803, 0, -18.558624)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf122" parent="Elves" unique_id=2051139005 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.14507177, 0, 0.98942065, 0, 0.99999917, 0, -0.98942065, 0, -0.14507177, 55.198326, 1.1920929e-07, -24.207094)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf123" parent="Elves" unique_id=1023620860 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.14507177, 0, 0.98942065, 0, 0.99999917, 0, -0.98942065, 0, -0.14507177, 36.962807, 0, 1.6712298)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf124" parent="Elves" unique_id=1180695242 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(-0.14507177, 0, 0.98942065, 0, 0.99999917, 0, -0.98942065, 0, -0.14507177, 36.206314, 1.1920929e-07, -3.9772336)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf125" parent="Elves" unique_id=807502901 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.6157095, 0, 0.7879725, 0, 0.9999993, 0, -0.7879725, 0, 0.6157095, 53.50244, 0, -41.002705)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf126" parent="Elves" unique_id=1376528294 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.6157095, 0, 0.7879725, 0, 0.9999993, 0, -0.7879725, 0, 0.6157095, 57.066956, 1.1920929e-07, -45.449238)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf127" parent="Elves" unique_id=1147756930 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.61570936, 0, 0.7879725, 0, 0.99999917, 0, -0.7879725, 0, 0.61570936, 25.755493, 0, -40.778633)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf128" parent="Elves" unique_id=1562063290 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.61570936, 0, 0.7879725, 0, 0.99999917, 0, -0.7879725, 0, 0.61570936, 29.320011, 1.1920929e-07, -45.22517)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])
 
 [node name="Elf129" parent="Elves" unique_id=1204989020 instance=ExtResource("4_2d3x8")]
 transform = Transform3D(0.61570936, 0, 0.7879725, 0, 0.99999917, 0, -0.7879725, 0, 0.61570936, 29.320011, 1.1920929e-07, -45.22517)
+script = ExtResource("9_xuddg")
+speed = 8.375
+attack_windup = 0.23
+attack_cooldown = 0.055
+blood_textures = Array[Texture2D]([ExtResource("10_q7fsm"), ExtResource("11_bbjg0"), ExtResource("12_1xgtg"), ExtResource("13_nwcug")])

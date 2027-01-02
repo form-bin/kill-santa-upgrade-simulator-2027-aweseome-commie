@@ -1,8 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://bbn7b51has4dn"]
 
-[ext_resource type="Texture2D" uid="uid://bvcebrojo288w" path="res://assets/textures/world/default_brick.png" id="1_8f3we"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nubkg"]
+load_path = "res://.godot/imported/default_brick.png-d0861af69db2bcab064bb8a9e5d14174.s3tc.ctex"
 
 [resource]
-albedo_texture = ExtResource("1_8f3we")
+albedo_texture = SubResource("CompressedTexture2D_nubkg")
 metallic_specular = 0.0
 texture_filter = 2

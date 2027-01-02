@@ -504,13 +504,14 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 3d_render/layer_1="world"
 3d_physics/layer_2="player"
+3d_physics/layer_10="sticky"
 3d_physics/layer_16="Dashable"
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
-3d/default_gravity=15.731000000000002
-3d/default_gravity_vector=Vector3(0, 0.334, 0)
+3d/default_gravity=32.0
+3d/default_gravity_vector=Vector3(0, -0.6, 0)
 
 [rendering]
 

@@ -1,8 +1,6 @@
 extends CharacterBody3D
 
-#
 signal dash_updated(charges: int, max_charges: int, ratio: float, dashing: bool)
-#
 
 @export var look_sensitivity : float = 0.004
 @export var jump_velocity := 6.0
@@ -12,30 +10,23 @@ const HEADBOB_MOVE_AMOUNT = 0.08
 const HEADBOB_FREQ = 3.0
 var headbob_time := 0.0
 
-#ground movement
 @export var walk_speed := 20.0
 @export var ground_accel := 4.2
 @export var ground_decel := 5.0
 @export var ground_friction := 10.0
 
-#weapons lord help me
 @onready var weapon_manager: WeaponManager = $Head/Camera3D/WeaponManager
 @onready var camera_shake: CameraShake = $CameraShake
 
-
 var was_on_floor := false
 
-#climbing lord help me really
 @onready var climbing: Node = $Climbing
 
-#air movement. tweak these jawns.
 @export var air_cap := 2.0
 @export var air_accel := 14.0
 @export var air_move_speed := 20.0
-#shotgun
 @export var air_control := 6.0
 @export var rj_air_control_mult := 0.5
-#shotgun
 
 var wish_dir := Vector3.ZERO
 
@@ -43,7 +34,6 @@ var wish_dir := Vector3.ZERO
 @onready var move_sound: AudioStreamPlayer = $AudioStreamPlayer
 @onready var health: PlayerHealth = $PlayerHealth
 
-# NEW: stair & ladder state from FPSController
 @export var climb_speed := 7.0
 const MAX_STEP_HEIGHT = 0.5
 var _snapped_to_stairs_last_frame := false
@@ -51,7 +41,6 @@ var _last_frame_was_on_floor = -INF
 var _saved_camera_global_pos = null
 var _cur_ladder_climbing : Area3D = null
 
-# dash
 @export var dash_speed := 42.0
 @export var dash_duration := 0.16
 @export var dash_cooldown := 0.8
@@ -65,16 +54,12 @@ var _dash_gust := Vector3.ZERO
 var _dash_mask := -1
 var _was_dashing := false
 
-#rocket jump knockback
 @export var rj_time := 0.25
 @export var rj_friction := 0.2
 var _rj_timer := 0.0
-#rocket jump knockback
 
-#dash dash oooooh yeah
 func is_dashing() -> bool:
 	return _dash_timer > 0.0
-#
 
 func _set_dash_pass(enabled: bool) -> void:
 	if enabled:
@@ -85,35 +70,25 @@ func _set_dash_pass(enabled: bool) -> void:
 		collision_mask = _dash_mask
 		_dash_mask = -1
 
-
 func get_move_speed() -> float:
 	return walk_speed
 
-
-#rocket jump knockback
 func apply_knockback(impulse: Vector3) -> void:
 	velocity += impulse
 	_rj_timer = rj_time
 	_snapped_to_stairs_last_frame = false
-#rocket jump knockback
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#camera shake
 	if weapon_manager and not weapon_manager.weapon_fired.is_connected(_on_weapon_fired):
 		weapon_manager.weapon_fired.connect(_on_weapon_fired)
-	#climbing im so sorry this is such a mess
 	if weapon_manager and climbing:
 		var ice_pick := $Head/Camera3D/WeaponManager/IcePick
 		climbing.set_active(weapon_manager.weapons.size() > 0 and weapon_manager.weapons[weapon_manager.current_index] == ice_pick)
 		weapon_manager.weapon_changed.connect(func(w: Node3D) -> void:
 			climbing.set_active(w == ice_pick)
 		)
-	#
 	_dash_charges = dash_charges
 	dash_updated.emit(_dash_charges, dash_charges, 1.0, false)
-	#
 
 func _on_weapon_fired(_ammo_used:int) -> void:
 	if camera_shake:
@@ -151,7 +126,6 @@ func _walk_sound(is_moving_on_ground: bool) -> void:
 		if move_sound.playing:
 			move_sound.stop()
 
-
 func _jump_sound() -> void:
 	$Boing.pitch_scale = randf_range(0.5, 2.3)
 	if Settings.jump_sound:
@@ -171,7 +145,6 @@ func _handle_air_physics(delta: float) -> void:
 
 	var wish_dir_norm: Vector3 = horiz_wish.normalized()
 	var wish_speed: float = air_cap * m
-	#shotgun
 	var horiz_vel := Vector3(velocity.x, 0.0, velocity.z)
 	var cur_speed_in_wish_dir: float = horiz_vel.dot(wish_dir_norm)
 	var add_speed_till_cap: float = wish_speed - cur_speed_in_wish_dir
@@ -191,7 +164,6 @@ func _handle_air_physics(delta: float) -> void:
 
 	self.velocity.x = horiz_vel.x
 	self.velocity.z = horiz_vel.z
-	#shotgun
 
 func _handle_ground_physics(delta: float) -> void:
 	var cur_speed_in_wish_dir: float = self.velocity.dot(wish_dir)
@@ -282,25 +254,32 @@ func _handle_ladder_physics() -> bool:
 	
 	var ladder_gtransform : Transform3D = _cur_ladder_climbing.global_transform
 	var pos_rel_to_ladder := ladder_gtransform.affine_inverse() * self.global_position
+	var ladder_basis := ladder_gtransform.affine_inverse().basis
 	
 	var forward_move := Input.get_action_strength("up") - Input.get_action_strength("down")
 	var side_move := Input.get_action_strength("right") - Input.get_action_strength("left")
-	var ladder_forward_move = ladder_gtransform.affine_inverse().basis * camera.global_transform.basis * Vector3(0, 0, -forward_move)
-	var ladder_side_move = ladder_gtransform.affine_inverse().basis * camera.global_transform.basis * Vector3(side_move, 0, 0)
+	var ladder_forward_move = ladder_basis * camera.global_transform.basis * Vector3(0, 0, -forward_move)
+	var ladder_side_move = ladder_basis * camera.global_transform.basis * Vector3(side_move, 0, 0)
+	
+	var cam_fwd := -camera.global_transform.basis.z
+	var ladder_fwd := -ladder_gtransform.basis.z
+	var cam_forward_amount := cam_fwd.dot(ladder_fwd)
 	
 	var ladder_strafe_vel : float = climb_speed * (ladder_side_move.x + ladder_forward_move.x)
 	var ladder_climb_vel : float = climb_speed * -ladder_side_move.z
-	var up_wish := Vector3.UP.rotated(Vector3(1,0,0), deg_to_rad(-45)).dot(ladder_forward_move)
+	var pitch_deg := -45.0 if cam_forward_amount >= 0.0 else 45.0
+	var up_wish := Vector3.UP.rotated(Vector3(1,0,0), deg_to_rad(pitch_deg)).dot(ladder_forward_move)
 	ladder_climb_vel += climb_speed * up_wish
 	
 	var should_dismount = false
 	if not was_climbing_ladder:
-		var mounting_from_top = pos_rel_to_ladder.y > _cur_ladder_climbing.get_node("TopOfLadder").position.y
+		var top_node := _cur_ladder_climbing.get_node_or_null("TopOfLadder")
+		var mounting_from_top = top_node != null and pos_rel_to_ladder.y > top_node.position.y
 		if mounting_from_top:
 			if ladder_climb_vel > 0: should_dismount = true
 		else:
-			if (ladder_gtransform.affine_inverse().basis * wish_dir).z >= 0: should_dismount = true
-		if abs(pos_rel_to_ladder.z) > 0.1: should_dismount = true
+			if (ladder_basis * wish_dir).z >= 0: should_dismount = true
+		if abs(pos_rel_to_ladder.z) > 0.75: should_dismount = true
 	
 	if is_on_floor() and ladder_climb_vel <= 0: should_dismount = true
 	
@@ -359,12 +338,13 @@ func _handle_dash(delta: float, is_climbing: bool) -> void:
 
 func _physics_process(delta):
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
-	#rocket jump knockback
 	_rj_timer = maxf(0.0, _rj_timer - delta)
-	#rocket jump knockback
 
 	if Input.is_action_pressed("fire") and weapon_manager:
 		weapon_manager.try_fire()
+
+	var input_dir = Input.get_vector("left", "right", "up", "down").normalized()
+	wish_dir = (self.global_transform.basis * Vector3(input_dir.x, 0., input_dir.y)).normalized()
 
 	var is_climbing: bool = climbing != null and climbing.has_method("is_climbing") and bool(climbing.call("is_climbing"))
 
@@ -372,8 +352,6 @@ func _physics_process(delta):
 		wish_dir = Vector3.ZERO
 		_walk_sound(false)
 	elif not _handle_ladder_physics():
-		var input_dir = Input.get_vector("left", "right", "up", "down").normalized()
-		wish_dir = self.global_transform.basis * Vector3(input_dir.x, 0., input_dir.y)
 		_handle_dash(delta, is_climbing)
 
 		var jumped := false
@@ -407,13 +385,11 @@ func _physics_process(delta):
 			velocity += gust
 			move_and_slide()
 			velocity -= gust
-			#rocket jump knockback
 			if _rj_timer > 0.0:
 				for i in range(get_slide_collision_count()):
 					var n := get_slide_collision(i).get_normal()
 					if n.y < 0.7:
 						velocity = velocity.slide(n)
-			#rocket jump knockback
 			_snap_down_to_stairs_check()
 	was_on_floor = is_on_floor()
 	_slide_camera_smooth_back_to_origin(delta)

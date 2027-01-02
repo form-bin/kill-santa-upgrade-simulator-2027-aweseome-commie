@@ -31,7 +31,7 @@ func unequip() -> void:
 		sprite.visible = false
 
 func try_fire() -> bool:
-	print("FIST try_fire") # remove once confirmed
+	#print("FIST try_fire") 
 	if _cd > 0.0 or _punching:
 		return false
 
@@ -40,7 +40,7 @@ func try_fire() -> bool:
 
 	if sprite:
 		sprite.play("punch")
-		# Safety reset in case "punch" is looping or missing
+		# safety reset in case "punch" is looping or missing
 		get_tree().create_timer(fire_rate).timeout.connect(_reset_punch, CONNECT_ONE_SHOT)
 
 	$NormalPunch.play()
@@ -54,7 +54,13 @@ func try_fire() -> bool:
 			var target := _find_target(body)
 			if target and not hit_ids.has(target.get_instance_id()):
 				hit_ids[target.get_instance_id()] = true
-				if target.has_method("take_damage"):
+				if target.has_method("punch"):
+					
+					print("HIT TARGET:", target)
+					print("OVERLAPS:", punch_area.get_overlapping_bodies(), punch_area.get_overlapping_areas())
+					
+					target.punch()
+				elif target.has_method("take_damage"):
 					target.take_damage(damage)
 				elif target.has_method("die"):
 					target.die()
@@ -64,7 +70,7 @@ func try_fire() -> bool:
 
 func _find_target(node: Object) -> Object:
 	while node:
-		if node.has_method("take_damage") or node.has_method("die"):
+		if node.has_method("take_damage") or node.has_method("punch") or node.has_method("die"):
 			return node
 		node = node.get_parent() if node is Node else null
 	return null

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bxhgo18qebwiu"]
+
+[ext_resource type="Script" uid="uid://be66j8t4mvgua" path="res://Models/fakewall/evilbrick.gd" id="1_nubkg"]
+[ext_resource type="PackedScene" uid="uid://yws0lav04qr6" path="res://Models/fakewall/deeps/evilbrickwalldie.tscn" id="2_nubkg"]
+[ext_resource type="PackedScene" uid="uid://b1pdo6s4wvv4e" path="res://Models/fakewall/deeps/evilbrickwall.tscn" id="3_nubkg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ab0pn"]
+size = Vector3(9.172119, 11.863281, 2.0969238)
+
+[node name="evilbrick" type="Node3D" unique_id=1593229821]
+script = ExtResource("1_nubkg")
+broken_debris_scene = ExtResource("2_nubkg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=221018356]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=536460891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010864258, -0.00390625, -0.044067383)
+shape = SubResource("BoxShape3D_ab0pn")
+
+[node name="evilbrickwall" parent="." unique_id=27895828 instance=ExtResource("3_nubkg")]

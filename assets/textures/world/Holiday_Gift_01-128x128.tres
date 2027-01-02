@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bcjhl8ratv5l"]
+
+[ext_resource type="Texture2D" uid="uid://b4a2jhq1jx4ws" path="res://assets/textures/world/Holiday_Gift_01-128x128.png" id="1_r17q8"]
+
+[resource]
+albedo_texture = ExtResource("1_r17q8")
+metallic_specular = 0.0
+texture_filter = 2
