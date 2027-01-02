@@ -399,3 +399,8 @@ func _physics_process(delta):
 		$Landing.play()
 		if camera_shake:
 			camera_shake.add_trauma(0.3)
+			
+	# reset camera yaw back to zero after awhile.
+	if absf(camera.rotation.y) > 0.0001:
+		camera.rotation.y = lerpf(camera.rotation.y, 0.0, 1.0 - exp(-16.0 * delta))
+	

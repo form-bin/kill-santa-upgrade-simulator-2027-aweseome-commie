@@ -28,7 +28,12 @@ var windup_timer: float = 0.3
 @export var splatter_rays: int = 14
 @export var splatter_radius: float = 4.5
 
+const MAX_STEP_HEIGHT = 0.5
+var _snapped_to_stairs_last_frame := false
+var _last_frame_was_on_floor = -INF
+
 var attack_timer = 1.0
+var _attack_cancel_range: float = 2.6
 
 @onready var nav_agent = $NavigationAgent3D
 @onready var player = get_tree().get_first_node_in_group("player")
@@ -40,15 +45,21 @@ func _physics_process(delta: float) -> void:
 	if not player:
 		player = get_tree().get_first_node_in_group("player")
 		return
+	
+	if is_on_floor():
+		_last_frame_was_on_floor = Engine.get_physics_frames()
 		
-	if not is_on_floor():
+	if not is_on_floor() and not _snapped_to_stairs_last_frame:
 		velocity += get_gravity() * delta
 
 	velocity.x = 0
 	velocity.z = 0
 	attack_timer -= delta
 	
-	var distance = global_position.distance_to(player.global_position)
+	var flat_offset = player.global_position - global_position
+	var height_ok = abs(flat_offset.y) <= attack_height
+	flat_offset.y = 0
+	var distance = flat_offset.length()
 		
 	match state:
 		State.IDLE:
@@ -63,17 +74,54 @@ func _physics_process(delta: float) -> void:
 			velocity.x = direction.x * speed
 			velocity.z = direction.z * speed
 			
-			if distance < attack_range:
+			if distance < attack_range and height_ok:
 				change_state(State.ATTACK)
 			elif distance > sight_range:
 				change_state(State.IDLE)
 		State.ATTACK:
-			if distance > attack_range:
-				change_state(State.CHASE)
-			elif attack_timer <= 0:
+			if attack_timer <= 0:
 				attack()
+				if distance > attack_range or not height_ok:
+					change_state(State.CHASE)
+			elif distance > max(_attack_cancel_range, attack_range * 1.6):
+				change_state(State.CHASE)
 	
-	move_and_slide()
+	if not _snap_up_stairs_check(delta):
+		move_and_slide()
+		_snap_down_to_stairs_check()
+
+func is_surface_too_steep(normal : Vector3) -> bool:
+	return normal.angle_to(Vector3.UP) > self.floor_max_angle
+
+func _snap_down_to_stairs_check() -> void:
+	var did_snap := false
+	var was_on_floor_last_frame: bool = Engine.get_physics_frames() == _last_frame_was_on_floor
+	if not is_on_floor() and velocity.y <= 0 and (was_on_floor_last_frame or _snapped_to_stairs_last_frame):
+		var body_test_result = KinematicCollision3D.new()
+		if self.test_move(self.global_transform, Vector3(0, -MAX_STEP_HEIGHT, 0), body_test_result):
+			if not is_surface_too_steep(body_test_result.get_normal()):
+				self.position.y += body_test_result.get_travel().y
+				apply_floor_snap()
+				did_snap = true
+	_snapped_to_stairs_last_frame = did_snap
+
+func _snap_up_stairs_check(delta) -> bool:
+	if not is_on_floor() and not _snapped_to_stairs_last_frame: return false
+	var horiz := self.velocity * Vector3(1, 0, 1)
+	if self.velocity.y > 0 or horiz.length() == 0: return false
+	var expected_move_motion = horiz * delta
+	var step_pos_with_clearance = self.global_transform.translated(expected_move_motion + Vector3(0, MAX_STEP_HEIGHT * 2, 0))
+	var down_check_result = KinematicCollision3D.new()
+	if (self.test_move(step_pos_with_clearance, Vector3(0, -MAX_STEP_HEIGHT * 2, 0), down_check_result)
+	and (down_check_result.get_collider().is_class("StaticBody3D") or down_check_result.get_collider().is_class("CSGShape3D"))):
+		var step_height = ((step_pos_with_clearance.origin + down_check_result.get_travel()) - self.global_position).y
+		if step_height > MAX_STEP_HEIGHT or step_height <= 0.01 or (down_check_result.get_position() - self.global_position).y > MAX_STEP_HEIGHT: return false
+		if not is_surface_too_steep(down_check_result.get_normal()):
+			self.global_position = step_pos_with_clearance.origin + down_check_result.get_travel()
+			apply_floor_snap()
+			_snapped_to_stairs_last_frame = true
+			return true
+	return false
 
 func attack():
 	#sad
@@ -86,7 +134,7 @@ func change_state(new_state):
 	print(State.keys()[state])
 	
 	if state == State.ATTACK:
-		attack_timer = windup_timer
+		attack_timer = min(windup_timer, attack_windup)
 	
 
 #placing die and spawn blood spatter functions here as well

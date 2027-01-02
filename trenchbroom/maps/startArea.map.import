@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://ckydydlt08g2o"
+path="res://.godot/imported/startArea.map-61a32c97b4ff7ba378963df561c9d477.tres"
+
+[deps]
+
+source_file="res://trenchbroom/maps/startArea.map"
+dest_files=["res://.godot/imported/startArea.map-61a32c97b4ff7ba378963df561c9d477.tres"]
+
+[params]
+
